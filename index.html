@@ -77,19 +77,19 @@
   /* ── tabs ── */
   .tabs{
     position:sticky;top:0;z-index:20;
-    display:grid;grid-template-columns:repeat(5,1fr);gap:7px;
-    padding:8px 14px 12px;
+    display:grid;grid-template-columns:repeat(6,1fr);gap:5px;
+    padding:8px 10px 12px;
     background:linear-gradient(180deg,rgba(250,246,240,.98) 60%,rgba(250,246,240,.86) 100%);
     backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   }
   .tab{
     border:1px solid var(--line);background:#FFFCF8;border-radius:14px;
-    padding:9px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;
-    font:inherit;font-size:10.5px;font-weight:700;color:#7A6455;cursor:pointer;
+    padding:8px 1px 7px;display:flex;flex-direction:column;align-items:center;gap:3px;
+    font:inherit;font-size:9.8px;font-weight:700;color:#7A6455;cursor:pointer;letter-spacing:-.2px;
     transition:transform .12s ease,background .18s ease,color .18s ease,box-shadow .18s ease;
     box-shadow:0 1px 0 rgba(255,255,255,.8) inset;
   }
-  .tab .ic{font-size:18px;line-height:1}
+  .tab .ic{font-size:17px;line-height:1}
   .tab:active{transform:scale(.96)}
   .tab.on{
     background:linear-gradient(160deg,#8C5A34,#7C4D2B);
@@ -352,6 +352,72 @@
     box-shadow:0 8px 22px rgba(0,0,0,.22);white-space:nowrap;max-width:88vw;overflow:hidden;text-overflow:ellipsis;
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ── hot keywords ── */
+  .hot-hero{
+    margin-top:2px;border-radius:22px;padding:16px;
+    background:
+      radial-gradient(110% 130% at 100% 0%, #FFEBD2 0%, rgba(255,235,210,0) 62%),
+      var(--card);
+    border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  }
+  .hot-hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .hot-hero .pill{
+    display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#7A5535;
+    background:#FBF0E0;border:1px solid #F0DFC8;padding:5px 10px;border-radius:999px;
+  }
+  .hot-live{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;color:#B4573A;background:#FDEDE6;border:1px solid #F6D9CB;padding:4px 8px;border-radius:999px}
+  .hot-live i{width:6px;height:6px;border-radius:50%;background:#D2653F;animation:pulse 2.2s ease-in-out infinite}
+  body.motion-off .hot-live i{animation:none}
+  .hot-hero h2{margin:11px 0 6px;font-size:17px;font-weight:800;letter-spacing:-.4px;color:#33241B;line-height:1.35}
+  .hot-hero h2 span{color:#B4573A}
+  .hot-hero p{margin:0;font-size:11.5px;line-height:1.65;color:#907A6A}
+  .hot-stats{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+  .hstat{font-size:10.5px;font-weight:800;color:#7A5535;background:#FBF6EF;border:1px solid #EFE2D2;border-radius:999px;padding:4px 9px}
+  .hstat b{color:#B4573A}
+  .filters{display:flex;gap:6px;overflow-x:auto;margin-top:13px;padding:2px 1px 4px;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .fchip{
+    flex:0 0 auto;font:inherit;font-size:11px;font-weight:800;color:#7A6455;
+    background:#FFFCF8;border:1px solid var(--line);border-radius:999px;padding:7px 12px;
+    cursor:pointer;white-space:nowrap;transition:all .15s ease;
+  }
+  .fchip .n{font-weight:700;color:#BCA895;margin-left:4px}
+  .fchip:active{transform:scale(.96)}
+  .fchip.on{background:linear-gradient(160deg,#8C5A34,#7C4D2B);border-color:#6E4425;color:#FFF8F0;box-shadow:0 5px 12px rgba(110,68,37,.22)}
+  .fchip.on .n{color:#F2DAC1}
+  .hotlist{display:grid;gap:9px;margin-top:6px}
+  .hotcard{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:13px 14px;box-shadow:var(--shadow-sm)}
+  .hotcard-top{display:flex;align-items:center;gap:6px;margin-bottom:7px}
+  .hotcat{font-size:10px;font-weight:800;color:#8A5A33;background:#FBF0E0;border:1px solid #F1E0C9;padding:3px 7px;border-radius:999px;white-space:nowrap}
+  .hb{font-size:10px;font-weight:800;padding:3px 7px;border-radius:999px;border:1px solid;white-space:nowrap}
+  .hb.lv3{color:#B4432A;background:#FDECE6;border-color:#F5D3C6}
+  .hb.lv2{color:#A96B23;background:#FFF4E3;border-color:#F2DFC4}
+  .hb.lv1{color:#7A6553;background:#F5F0E8;border-color:#E7DACC}
+  .hotcard .src{margin-left:auto;font-size:9.5px;color:#B7A492;white-space:nowrap}
+  .hotcard h3{margin:0 0 5px;font-size:13.5px;font-weight:800;letter-spacing:-.3px;color:#34251C;line-height:1.42}
+  .hotcard .why{margin:0;font-size:11.5px;color:#7F6B5C;line-height:1.62}
+  .hotcard .num{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+  .hotcard .num span{font-size:10.5px;font-weight:700;color:#7C5A3D;background:#FBF6EF;border:1px solid #EFE2D2;border-radius:8px;padding:3px 7px}
+  .hotcard-foot{display:flex;align-items:center;gap:7px;margin-top:10px}
+  .hotcard-foot .btn{flex:1;padding:8px 10px;font-size:11px}
+  .hotcard-foot .mini{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#9A8575;background:#FFFCF8;border:1px solid var(--line);border-radius:10px;padding:8px 9px;text-decoration:none}
+  .hotmine{display:grid;gap:8px}
+  .hotmine-item{position:relative;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:11px 12px;box-shadow:var(--shadow-sm)}
+  .hotmine-item b{display:block;font-size:12.5px;font-weight:800;color:#3B2A1F;line-height:1.45;padding-right:22px}
+  .hotmine-item p{margin:4px 0 0;font-size:11px;color:#95806F;line-height:1.55}
+  .hotmine-item .acts{display:flex;align-items:center;gap:6px;margin-top:8px}
+  .hotmine-item .acts .btn{font-size:10.5px;padding:6px 9px}
+  .hotmine-item .acts time{font-size:9.5px;color:#B7A492;margin-left:auto}
+  .hotmine-item .x{position:absolute;right:9px;top:9px}
+  .linkgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+  .linkbtn{
+    display:flex;flex-direction:column;gap:3px;text-align:left;text-decoration:none;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 12px;box-shadow:var(--shadow-sm);
+  }
+  .linkbtn b{font-size:11.5px;font-weight:800;color:#3B2A1F;display:flex;align-items:center;gap:5px}
+  .linkbtn b .go{margin-left:auto;color:#C2AE9B;font-weight:400}
+  .linkbtn small{font-size:10px;color:#9A8577;line-height:1.45}
 </style>
 </head>
 <body>
@@ -369,6 +435,7 @@
   <nav class="tabs" id="tabs" role="tablist" aria-label="메뉴">
     <button class="tab on" data-tab="map" role="tab" aria-selected="true"><span class="ic">🗺️</span>오피스 맵</button>
     <button class="tab" data-tab="meeting" role="tab" aria-selected="false"><span class="ic">💬</span>회의실</button>
+    <button class="tab" data-tab="hot" role="tab" aria-selected="false"><span class="ic">🔥</span>핫 키워드</button>
     <button class="tab" data-tab="work" role="tab" aria-selected="false"><span class="ic">📋</span>작업실</button>
     <button class="tab" data-tab="status" role="tab" aria-selected="false"><span class="ic">📊</span>비서현황</button>
     <button class="tab" data-tab="memo" role="tab" aria-selected="false"><span class="ic">📝</span>메모</button>
@@ -379,14 +446,14 @@
     <section class="view on" id="view-map" role="tabpanel">
       <div class="banner">
         <span class="pill">👑 상이 비서실 본부</span>
-        <h2>대표님, 4개 파트가 대기 중이에요</h2>
+        <h2>대표님, 5개 파트가 대기 중이에요</h2>
         <p>방이나 캐릭터를 눌러 보세요. 파트별 최근 보고와 진행 상황을 바로 볼 수 있어요.</p>
       </div>
 
       <div class="chips">
         <button class="chip" id="motionChip">✨ 움직임 ON</button>
-        <button class="chip green" data-goto="status">🟢 4개 파트 가동</button>
-        <button class="chip" data-goto="status">👥 피클 외 3파트</button>
+        <button class="chip green" data-goto="status">🟢 5개 파트 가동</button>
+        <button class="chip" data-goto="status">👥 피클 외 4파트</button>
       </div>
 
       <div class="map-card">
@@ -406,6 +473,9 @@
         <button class="pin" style="left:77%;top:78%;--d:.7s" data-part="lounge">
           <span class="bub"><span class="e">☕</span>라운지</span>
         </button>
+        <button class="pin" style="left:86%;top:41%;--d:1.1s" data-part="hot">
+          <span class="bub"><span class="e">🔥</span>핫 키워드실</span>
+        </button>
       </div>
       <div class="map-hint">👆 핀을 누르면 파트별 보고가 열려요</div>
 
@@ -418,6 +488,48 @@
       </div>
 
       <p class="foot">상이 비서실 v1 · 이상이님 전용 대시보드<br>기기 캘린더·블로그 계정을 연결하면 보고가 자동으로 채워져요</p>
+    </section>
+
+    <!-- ══════════ 핫 키워드실 ══════════ -->
+    <section class="view" id="view-hot" role="tabpanel">
+      <div class="sec-title"><h2>🔥 핫 키워드실</h2><span id="hotDate">오늘</span></div>
+
+      <div class="hot-hero">
+        <div class="hot-hero-top">
+          <span class="pill">📡 트렌드 레이더</span>
+          <span class="hot-live"><i></i>LIVE</span>
+        </div>
+        <h2>오늘의 경제 핫 키워드 <span id="hotCount">8</span>개</h2>
+        <p>2026년 11월 28일(토) 장 마감 기준으로 정리했어요. 마음에 드는 키워드는 버튼 한 번으로 작업실 ‘내 글감’에 담깁니다.</p>
+        <div class="hot-stats">
+          <span class="hstat">담은 글감 <b id="hotAdded">0</b></span>
+          <span class="hstat">내 키워드 <b id="hotMineCount">0</b></span>
+          <span class="hstat">카테고리 <b>4</b></span>
+        </div>
+      </div>
+
+      <div class="filters" id="hotFilters"></div>
+      <div class="hotlist" id="hotList"></div>
+
+      <div class="sec-title"><h2>🔎 내가 찾는 키워드</h2><span>직접 추가·메모</span></div>
+      <div class="hotmine" id="hotMine"></div>
+      <button class="btn wide ghost" id="toggleHotForm" style="margin-top:9px">＋ 키워드 직접 추가</button>
+      <div class="form hidden" id="hotForm">
+        <div class="field"><label for="hotKw">찾는 키워드</label><input id="hotKw" placeholder="예: 로봇 ETF, 12월 FOMC"></div>
+        <div class="field"><label for="hotKwMemo">메모 (선택)</label><input id="hotKwMemo" placeholder="예: 금리 발표와 같이 보기"></div>
+        <button class="btn primary" id="addHotKw" style="margin-top:2px">키워드 저장</button>
+      </div>
+
+      <div class="sec-title"><h2>📈 실시간 트렌드 바로가기</h2><span>새 탭에서 열림</span></div>
+      <div class="linkgrid">
+        <a class="linkbtn" href="https://datalab.naver.com/" target="_blank" rel="noopener"><b>📊 네이버 데이터랩<span class="go">↗</span></b><small>키워드 검색량 추이 비교</small></a>
+        <a class="linkbtn" href="https://trends.google.co.kr/trends/trendingsearches/daily?geo=KR" target="_blank" rel="noopener"><b>🌐 구글 트렌드<span class="go">↗</span></b><small>한국 실시간 인기 검색어</small></a>
+        <a class="linkbtn" href="https://finance.naver.com/sise/lastsearch2.naver" target="_blank" rel="noopener"><b>💹 증권 인기검색<span class="go">↗</span></b><small>네이버 증권 인기검색 종목</small></a>
+        <a class="linkbtn" href="https://finance.naver.com/news/" target="_blank" rel="noopener"><b>📰 증권 뉴스<span class="go">↗</span></b><small>네이버 금융 주요 뉴스</small></a>
+      </div>
+
+      <div class="note"><span>🗓️</span><p>수치는 11월 28일(토) 국내외 장 마감과 당일 보도 기준이에요. 실시간 검색 순위는 위 링크에서 바로 확인할 수 있어요.</p></div>
+      <p class="foot">키워드는 매일 아침 새로 정리해 두는 자리예요</p>
     </section>
 
     <!-- ══════════ 회의실 ══════════ -->
@@ -527,6 +639,16 @@
 
       <div class="part card">
         <div class="part-top">
+          <div class="ava">🔥</div>
+          <div class="nm"><b>핫 키워드실</b><span>트렌드 파트</span></div>
+          <span class="state on">가동 중</span>
+        </div>
+        <div class="bar"><i id="barHot" style="width:0%"></i></div>
+        <div class="report" id="reportHot">오늘의 키워드 정리 중</div>
+      </div>
+
+      <div class="part card">
+        <div class="part-top">
           <div class="ava">🗓️</div>
           <div class="nm"><b>일정 정리</b><span>스케줄 파트</span></div>
           <span class="state on" id="stateSch">가동 중</span>
@@ -537,7 +659,7 @@
 
       <div class="note">
         <span>👥</span>
-        <p>피클(총괄)과 3개 파트가 함께 움직여요. 진행률은 작업실에 저장된 글감·일정 기준으로 실시간 계산됩니다.</p>
+        <p>피클(총괄)과 4개 파트가 함께 움직여요. 진행률은 작업실에 저장된 글감·일정 기준으로 실시간 계산됩니다.</p>
       </div>
       <p class="foot">파트가 늘어나면 여기에서 한눈에 볼 수 있어요</p>
     </section>
@@ -675,6 +797,99 @@
     {k:"done", label:"발행 완료"}
   ];
 
+  /* ─────────── hot keywords (2026-11-28 기준) ─────────── */
+  var HOT_STAMP = "2026년 11월 28일(토) 장 마감 기준";
+  var HOT_CATS = [
+    {k:"all", label:"전체"},
+    {k:"market", label:"증시·반도체"},
+    {k:"fx", label:"환율·원자재"},
+    {k:"policy", label:"정책·부동산"},
+    {k:"tech", label:"빅테크"}
+  ];
+  var HOT = [
+    {
+      id:"kospi", cat:"market", hot:3, src:"한국거래소 · 11/28",
+      kw:"코스피 4,900선 탈환",
+      why:"외국인·기관 쌍끌이 매수로 하루 만에 4.34% 급등 — 반도체 투톱 반등이 지수를 끌어올렸어요.",
+      nums:["코스피 4,915.68 (+4.34%)","코스닥 708.99 (+8.13%)","외국인 +1조1,358억"],
+      title:"코스피 4,900선 탈환 — 반도체 투톱이 살린 하루",
+      memo:"3거래일 만에 4,900선 회복. 코스닥은 장중 매수 사이드카까지 발동. 29일 증안펀드 투자관리위원회(약정 10조7,600억), 30일 금융권 긴급회의가 다음 변수."
+    },
+    {
+      id:"dividend", cat:"market", hot:2, src:"공시 · 11/27 지급",
+      kw:"삼전닉스 연말 배당 44조",
+      why:"삼성전자 30조·SK하이닉스 14조가 한 달 새 지급 — ‘주주환원’이 다시 검색 키워드로 올라왔어요.",
+      nums:["삼성전자 30조 (주당 4,601원)","SK하이닉스 14조1,000억 (주당 2만원)","SK하이닉스 올해 100조 환원"],
+      title:"삼전닉스 연말 배당 44조 — 주주환원 읽는 법",
+      memo:"삼성전자는 올해 최대 110조(배당+자사주), SK하이닉스는 100조(배당 30조+자사주 60조) 계획. 삼성 잔여 재원 55조~75조는 내년 1월 말 이사회에서 확정."
+    },
+    {
+      id:"gold", cat:"fx", hot:3, src:"bnt·KRX · 11/28",
+      kw:"금값, 15개월 최저 뒤 반등",
+      why:"장중 온스당 3,427달러까지 밀렸다가 저가 매수·숏 청산으로 되돌림 — 금리 인상 우려가 아직 변수예요.",
+      nums:["국제 금 $3,652/oz (전주 +3.38%)","국내 순금 1돈 팔때 60만3,000원","KRX 1g 157,040원"],
+      title:"금값 15개월 최저 뒤 반등 — 지금 금 살까",
+      memo:"국제 금은 3,500달러 아래로 내려간 뒤 반등. 국내 순금 1돈 살때 68만5,000원·팔때 60만3,000원, KRX 금시장 1g 157,040원(+1.86%)."
+    },
+    {
+      id:"btc", cat:"fx", hot:3, src:"토큰포스트 · 11/28 16시",
+      kw:"비트코인 6만달러 붕괴",
+      why:"한 달 새 26% 하락 — 美 현물 ETF에서 11월에만 57억 달러가 빠져나가며 하락 압력을 키웠어요.",
+      nums:["BTC $59,723 (-3.0%)","한 달 -26.3%","ETF 11월 순유출 57.8억 달러"],
+      title:"비트코인 6만달러 붕괴 — ETF 이탈이 만든 조정",
+      memo:"11/2~27 미 현물 비트코인 ETF 순유출 57억8,010만 달러로 6월 한 달치를 넘어섰어. 2022년 6월 이후 최악의 월간 성적 가능성."
+    },
+    {
+      id:"mortgage", cat:"policy", hot:3, src:"한은·은행권 · 11/28",
+      kw:"주담대 7% 시대 재진입",
+      why:"한은이 올해 세 번째로 기준금리를 올리면서 5대 은행 주담대 상단이 다시 7%를 넘볼 수 있게 됐어요.",
+      nums:["기준금리 3.25% (+25bp)","주담대 상단 7% 가능성","마이너스통장 7.5%"],
+      title:"주담대 7% 재진입 — 금리 인상이 가계에 오는 길",
+      memo:"11/26 금통위에서 기준금리 3.00→3.25% 인상(올해 세 번째). 한은은 내년 성장률 전망을 2.9→4.1%로 올리고 물가 전망도 2.3→2.4%로 높여 추가 인상 여지를 남겼어."
+    },
+    {
+      id:"property-tax", cat:"policy", hot:2, src:"국세청 · 11/28 보도",
+      kw:"종부세 고지 72.6만명",
+      why:"12월 납부를 앞두고 고지서가 나갔는데, 서울이 63.2%를 차지하며 전체 고지액이 35% 늘었어요.",
+      nums:["주택분 72만6,000명 (+18만7,000)","서울 46만명 (63.2%)","총 고지액 2조3,000억 (+35.3%)"],
+      title:"종부세 72.6만명 — 서울 쏠림이 만든 세 부담",
+      memo:"올해 주택분 종부세 고지 인원 72만6,000명, 지난해보다 18만7,000명 증가. 국회에서는 1주택 실거주 기본공제 14억원(비거주 12억원) 개편안을 심사 중."
+    },
+    {
+      id:"anthropic", cat:"tech", hot:3, src:"뉴욕증시 · 11/27",
+      kw:"앤트로픽, 공모가 사수",
+      why:"상장 나흘 만에 공모가(83달러)를 밑돌았다가 하루 만에 11% 급등 — AI 거품론의 바로미터로 떠올랐어요.",
+      nums:["앤트로픽 +10.98% · $83 상회","2045년까지 컴퓨팅 9,000억 달러 약정","나스닥 +2.31%"],
+      title:"앤트로픽 공모가 사수 — AI 거품론의 시험대",
+      memo:"11/19 상장 후 나흘 만에 81.90달러로 공모가 아래로 내려갔다가 27일 10.98% 올라 83달러를 회복. 12개월 내 인프라 지출 예정액만 707억 달러(올해 1~9월 매출의 두 배)."
+    },
+    {
+      id:"nvidia", cat:"tech", hot:2, src:"로이터·WSJ · 11월",
+      kw:"엔비디아 회계조사 리스크",
+      why:"SEC가 회계처리 공시를 들여다본다는 보도로 14% 급락 — ‘AI 순환금융’ 논쟁의 진앙이에요.",
+      nums:["SEC 회계처리 조사 보도","11/20 -14% → 복귀 +31.5%","필라델피아 반도체 +4.69%"],
+      title:"엔비디아 회계조사 — AI 순환금융 논쟁의 진앙",
+      memo:"로이터·WSJ가 SEC의 엔비디아 회계처리 조사 보도를 전하며 11/20 14% 급락. 젠슨 황 복귀로 31.5% 반등했다가 다시 조정, 27일은 0.88% 상승에 그쳤어."
+    }
+  ];
+  var hotFilter = "all";
+
+  function hotCatLabel(k){
+    for(var i=0;i<HOT_CATS.length;i++){ if(HOT_CATS[i].k===k) return HOT_CATS[i].label; }
+    return "키워드";
+  }
+  function hotBadge(lv){
+    if(lv >= 3) return "🔥 화제성 최상";
+    if(lv === 2) return "🔥 화제성 높음";
+    return "📌 관심 키워드";
+  }
+  function hotAdded(id){
+    return S.ideas.some(function(i){ return i.from === "hot:" + id; });
+  }
+  function hotNewsLink(q){
+    return "https://search.naver.com/search.naver?where=news&query=" + encodeURIComponent(q);
+  }
+
   function defaults(){
     return {
       v:1,
@@ -688,7 +903,8 @@
       ],
       memos:[
         { id:uid(), text:"12월 글감 캘린더 초안 — 금시세 / 연말정산 / HBM / 환율", c:0, at:Date.now() }
-      ]
+      ],
+      hotCustom: []
     };
   }
 
@@ -702,6 +918,7 @@
           if(!Array.isArray(o.ideas)) o.ideas = [];
           if(!Array.isArray(o.schedules)) o.schedules = [];
           if(!Array.isArray(o.memos)) o.memos = [];
+          if(!Array.isArray(o.hotCustom)) o.hotCustom = [];
           if(typeof o.motion !== "boolean") o.motion = true;
           return o;
         }
@@ -856,6 +1073,129 @@
     toast("글감을 추가했어요");
   });
 
+  /* ─────────── hot keywords ─────────── */
+  function renderHotFilters(){
+    var counts = {};
+    HOT.forEach(function(k){ counts[k.cat] = (counts[k.cat] || 0) + 1; });
+    $("#hotFilters").innerHTML = HOT_CATS.map(function(c){
+      var n = c.k === "all" ? HOT.length : (counts[c.k] || 0);
+      return '<button class="fchip' + (hotFilter === c.k ? " on" : "") + '" data-cat="' + c.k + '" aria-pressed="' + (hotFilter === c.k) + '">' +
+        c.label + '<span class="n">' + n + '</span></button>';
+    }).join("");
+  }
+
+  function renderHotList(){
+    var list = HOT.filter(function(k){ return hotFilter === "all" || k.cat === hotFilter; });
+    if(!list.length){
+      $("#hotList").innerHTML = '<div class="empty"><span class="big">🔥</span>이 카테고리에 담긴 키워드가 없어요.</div>';
+      return;
+    }
+    $("#hotList").innerHTML = list.map(function(k){
+      var added = hotAdded(k.id);
+      var lv = k.hot >= 3 ? 3 : (k.hot === 2 ? 2 : 1);
+      return '<article class="hotcard">' +
+        '<div class="hotcard-top">' +
+          '<span class="hotcat">' + hotCatLabel(k.cat) + '</span>' +
+          '<span class="hb lv' + lv + '">' + hotBadge(k.hot) + '</span>' +
+          '<span class="src">' + esc(k.src) + '</span>' +
+        '</div>' +
+        '<h3>' + esc(k.kw) + '</h3>' +
+        '<p class="why">' + esc(k.why) + '</p>' +
+        '<div class="num">' + k.nums.map(function(n){ return '<span>' + esc(n) + '</span>'; }).join("") + '</div>' +
+        '<div class="hotcard-foot">' +
+          '<button class="btn ' + (added ? "added" : "") + '" data-hot-add="' + k.id + '" ' + (added ? "disabled" : "") + '>' +
+            (added ? "✓ 작업실에 담김" : "＋ 작업실 글감에 담기") + '</button>' +
+          '<a class="mini" href="' + hotNewsLink(k.kw) + '" target="_blank" rel="noopener">기사 ↗</a>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+  }
+
+  function renderHotMine(){
+    var box = $("#hotMine");
+    $("#hotMineCount").textContent = S.hotCustom.length;
+    if(!S.hotCustom.length){
+      box.innerHTML = '<div class="empty"><span class="big">🔎</span>찾고 있는 키워드를 적어두면<br>다음 키워드 정리에 함께 볼 수 있어요.</div>';
+      return;
+    }
+    box.innerHTML = S.hotCustom.map(function(m){
+      var d = new Date(m.at || Date.now());
+      var stamp = (d.getMonth()+1) + "." + d.getDate() + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+      return '<div class="hotmine-item">' +
+        '<b>' + esc(m.kw) + '</b>' +
+        (m.memo ? '<p>' + esc(m.memo) + '</p>' : '') +
+        '<div class="acts">' +
+          '<button class="btn" data-hot-mine-add="' + m.id + '">＋ 글감에 담기</button>' +
+          '<time>' + stamp + '</time>' +
+        '</div>' +
+        '<button class="x" data-hot-mine-del="' + m.id + '" aria-label="키워드 삭제">✕</button>' +
+      '</div>';
+    }).join("");
+  }
+
+  function renderHot(){
+    var done = HOT.filter(function(k){ return hotAdded(k.id); }).length;
+    $("#hotCount").textContent = HOT.length;
+    $("#hotAdded").textContent = done;
+    renderHotFilters();
+    renderHotList();
+    renderHotMine();
+  }
+
+  function pushIdea(title, key, memo){
+    if(hotAdded(key)){ toast("이미 작업실에 담겨 있어요"); return; }
+    S.ideas.unshift({ id:uid(), title:title, memo:memo, status:"wait", from:"hot:" + key, example:false });
+    save(); renderRecs(); renderMyIdeas(); renderStatus(); renderHot();
+    toast("작업실 ‘내 글감’에 담았어요");
+  }
+
+  $("#hotFilters").addEventListener("click", function(e){
+    var b = e.target.closest("[data-cat]");
+    if(!b) return;
+    hotFilter = b.dataset.cat;
+    renderHotFilters(); renderHotList();
+  });
+
+  $("#hotList").addEventListener("click", function(e){
+    var b = e.target.closest("[data-hot-add]");
+    if(!b) return;
+    var k = HOT.filter(function(x){ return x.id === b.dataset.hotAdd; })[0];
+    if(!k) return;
+    pushIdea(k.title, k.id, k.memo + " · " + HOT_STAMP);
+  });
+
+  $("#toggleHotForm").addEventListener("click", function(){
+    var f = $("#hotForm");
+    f.classList.toggle("hidden");
+    if(!f.classList.contains("hidden")) $("#hotKw").focus();
+  });
+
+  $("#addHotKw").addEventListener("click", function(){
+    var kw = $("#hotKw").value.trim();
+    if(!kw){ toast("키워드를 적어 주세요"); $("#hotKw").focus(); return; }
+    S.hotCustom.unshift({ id:uid(), kw:kw, memo:$("#hotKwMemo").value.trim(), at:Date.now() });
+    $("#hotKw").value = ""; $("#hotKwMemo").value = "";
+    $("#hotForm").classList.add("hidden");
+    save(); renderHot();
+    toast("찾는 키워드로 저장했어요");
+  });
+
+  $("#hotMine").addEventListener("click", function(e){
+    var del = e.target.closest("[data-hot-mine-del]");
+    if(del){
+      S.hotCustom = S.hotCustom.filter(function(m){ return m.id !== del.dataset.hotMineDel; });
+      save(); renderHot();
+      toast("키워드를 지웠어요");
+      return;
+    }
+    var add = e.target.closest("[data-hot-mine-add]");
+    if(add){
+      var m = S.hotCustom.filter(function(x){ return x.id === add.dataset.hotMineAdd; })[0];
+      if(!m) return;
+      pushIdea(m.kw, "mine:" + m.id, (m.memo ? m.memo + " · " : "") + "내가 찾는 키워드");
+    }
+  });
+
   /* ─────────── schedules ─────────── */
   function schSort(a,b){
     var ka = a.date + (a.time || "99:99");
@@ -997,7 +1337,7 @@
     var writing = countByStatus("writing");
     var total = S.ideas.length;
 
-    $("#statParts").textContent = "4";
+    $("#statParts").textContent = "5";
     $("#statIdeas").textContent = total;
     $("#statToday").textContent = todayDone + "/" + todayList.length;
 
@@ -1009,12 +1349,15 @@
       : "추천 글감 4개 준비 완료 · 아직 담아둔 글감이 없어요";
 
     var schPct = S.schedules.length ? Math.round(S.schedules.filter(function(s){ return s.done; }).length / S.schedules.length * 100) : 0;
-    $("#barSch").style.width = schPct + "%";
-    $("#stateSch").textContent = S.schedules.length ? "가동 중" : "대기";
+    $("#barSch").style.width = schPct + "%";    $("#stateSch").textContent = S.schedules.length ? "가동 중" : "대기";
     $("#stateSch").className = "state " + (S.schedules.length ? "on" : "wait");
     $("#reportSch").textContent = S.schedules.length
       ? "전체 " + S.schedules.length + "건 중 " + S.schedules.filter(function(s){ return s.done; }).length + "건 완료 · 오늘 " + todayList.length + "건"
       : "등록된 일정이 없어요";
+
+    var hotDone = HOT.filter(function(k){ return hotAdded(k.id); }).length;
+    $("#barHot").style.width = (HOT.length ? Math.round(hotDone / HOT.length * 100) : 0) + "%";
+    $("#reportHot").textContent = "오늘 키워드 " + HOT.length + "개 · 작업실에 담음 " + hotDone + "개 · 내 키워드 " + S.hotCustom.length + "개";
   }
 
   /* ─────────── part rows + sheet ─────────── */
@@ -1025,7 +1368,7 @@
         var t = S.schedules.filter(function(s){ return s.date === TODAY; });
         return '<div class="sheet-sub">오늘의 총괄 보고</div>' +
           '<ul>' +
-            '<li>4개 파트 가동 중 — 대기 중인 파트 없음</li>' +
+            '<li>5개 파트 가동 중 — 대기 중인 파트 없음</li>' +
             '<li>오늘 일정 <b>' + t.length + '건</b>, 완료 <b>' + t.filter(function(s){return s.done;}).length + '건</b></li>' +
             '<li>작업실 글감 <b>' + S.ideas.length + '개</b> · 발행 완료 <b>' + countByStatus("done") + '개</b></li>' +
           '</ul>' +
@@ -1091,16 +1434,34 @@
           '<div class="sheet-sub">지금 붙어 있는 메모</div>' +
           '<div class="kv"><span>포스트잇</span><b>' + S.memos.length + '장</b></div>';
       }
+    },
+    hot: {
+      emoji:"🔥", name:"핫 키워드실", sub:"트렌드 파트", tab:"hot", go:"핫 키워드실 열기",
+      build: function(){
+        var top = HOT.slice().sort(function(a,b){ return b.hot - a.hot; }).slice(0,3);
+        var done = HOT.filter(function(k){ return hotAdded(k.id); }).length;
+        return '<div class="sheet-sub">' + HOT_STAMP + '</div>' +
+          '<ul>' +
+            top.map(function(k){
+              return '<li>' + (k.hot >= 3 ? "🔥 " : "📈 ") + esc(k.kw) + ' — <b>' + esc(k.nums[0]) + '</b></li>';
+            }).join("") +
+          '</ul>' +
+          '<div class="sheet-sub">방 안에서</div>' +
+          '<div class="kv"><span>카테고리 필터</span><b>4종</b></div>' +
+          '<div class="kv"><span>키워드 → 작업실 글감</span><b>담은 ' + done + '개</b></div>' +
+          '<div class="kv"><span>내가 찾는 키워드</span><b>' + S.hotCustom.length + '개</b></div>';
+      }
     }
   };
 
   function renderRows(){
-    $("#partRows").innerHTML = ["hq","meeting","work","schedule"].map(function(k){
+    $("#partRows").innerHTML = ["hq","meeting","work","hot","schedule"].map(function(k){
       var p = PARTS[k];
       var line = {
         hq: "우선순위 3건 정리 · 확인 대기 1건",
         meeting: "아침 브리핑 3건 · 안건 3건",
         work: "추천 글감 4개 · 내 글감 " + S.ideas.length + "개",
+        hot: "오늘 키워드 " + HOT.length + "개 · 담은 글감 " + HOT.filter(function(kk){ return hotAdded(kk.id); }).length + "개",
         schedule: S.schedules.length + "건 등록 · 오늘 " + S.schedules.filter(function(s){return s.date===TODAY;}).length + "건"
       }[k];
       return '<button class="row" data-part="'+k+'">' +
@@ -1150,6 +1511,7 @@
     $("#meetingDate").textContent = md(TODAY);
     $("#workDate").textContent = md(TODAY) + " 기준";
     $("#statusDate").textContent = md(TODAY);
+    $("#hotDate").textContent = "2026.11.28 (토)";
     $("#schDateIn").value = TODAY;
   }
 
@@ -1157,6 +1519,7 @@
   renderMotion();
   renderRecs();
   renderMyIdeas();
+  renderHot();
   renderSchedules();
   renderMemos();
   renderStatus();
