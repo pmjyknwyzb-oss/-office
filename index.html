@@ -1043,7 +1043,7 @@
     var del = e.target.closest("[data-del-idea]");
     if(del){
       S.ideas = S.ideas.filter(function(i){ return i.id !== del.dataset.delIdea; });
-      save(); renderRecs(); renderMyIdeas(); renderStatus();
+      save(); renderRecs(); renderMyIdeas(); renderStatus(); renderHot();
       toast("글감을 지웠어요");
       return;
     }
