@@ -77,19 +77,19 @@
   /* ── tabs ── */
   .tabs{
     position:sticky;top:0;z-index:20;
-    display:grid;grid-template-columns:repeat(6,1fr);gap:5px;
+    display:grid;grid-template-columns:repeat(7,1fr);gap:4px;
     padding:8px 10px 12px;
     background:linear-gradient(180deg,rgba(250,246,240,.98) 60%,rgba(250,246,240,.86) 100%);
     backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   }
   .tab{
     border:1px solid var(--line);background:#FFFCF8;border-radius:14px;
-    padding:8px 1px 7px;display:flex;flex-direction:column;align-items:center;gap:3px;
-    font:inherit;font-size:9.8px;font-weight:700;color:#7A6455;cursor:pointer;letter-spacing:-.2px;
+    padding:7px 1px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;
+    font:inherit;font-size:9.1px;font-weight:700;color:#7A6455;cursor:pointer;letter-spacing:-.2px;
     transition:transform .12s ease,background .18s ease,color .18s ease,box-shadow .18s ease;
     box-shadow:0 1px 0 rgba(255,255,255,.8) inset;
   }
-  .tab .ic{font-size:17px;line-height:1}
+  .tab .ic{font-size:16px;line-height:1}
   .tab:active{transform:scale(.96)}
   .tab.on{
     background:linear-gradient(160deg,#8C5A34,#7C4D2B);
@@ -339,6 +339,67 @@
   .stickies .sticky:nth-child(odd){transform:rotate(-.8deg)}
   .stickies .sticky:nth-child(even){transform:rotate(.7deg)}
 
+
+  /* ── draft room (✍️ 초안실) ── */
+  .draft-hero{
+    margin-top:2px;border-radius:22px;padding:16px;
+    background:
+      radial-gradient(110% 130% at 100% 0%, #F1E5D3 0%, rgba(241,229,211,0) 62%),
+      var(--card);
+    border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  }
+  .draft-hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .draft-hero .pill{
+    display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#7A5535;
+    background:#FBF0E0;border:1px solid #F0DFC8;padding:5px 10px;border-radius:999px;
+  }
+  .draft-saved{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;color:#2E7D4F;background:#F1F9F3;border:1px solid #D9ECDF;padding:4px 8px;border-radius:999px}
+  .draft-saved i{width:6px;height:6px;border-radius:50%;background:#4E9F6B}
+  .draft-hero h2{margin:11px 0 6px;font-size:17px;font-weight:800;letter-spacing:-.4px;color:#33241B}
+  .draft-hero p{margin:0;font-size:11.5px;line-height:1.68;color:#907A6A}
+  .draft-stats{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+  .draft-stats .hstat{
+    font-size:10.5px;font-weight:700;color:#8A7361;background:#FFFCF8;border:1px solid var(--line);
+    border-radius:999px;padding:5px 10px;
+  }
+  .draft-stats .hstat b{color:#7C4D2B;font-weight:800}
+  .draftlist{display:grid;gap:10px;margin-top:12px}
+  .draftcard{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:14px;box-shadow:var(--shadow-sm)}
+  .draftcard-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .dstate{font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap;border:1px solid var(--line)}
+  .dstate[data-k="wait"]{color:#7A6553;background:#F5F0E8;border-color:#E7DACC}
+  .dstate[data-k="writing"]{color:#A96B23;background:#FFF4E3;border-color:#F2DFC4}
+  .dstate[data-k="done"]{color:#3E8757;background:#F0F9F2;border-color:#D8EBDE}
+  .draftcard h3{margin:9px 0 4px;font-size:14px;line-height:1.45;font-weight:800;letter-spacing:-.3px;color:#34251C}
+  .dmeta{margin:0;font-size:10.5px;color:#A08C7C}
+  .dsnip{
+    margin:7px 0 0;font-size:11.5px;color:#8B7666;line-height:1.62;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .draft-acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .draft-acts .btn{flex:1 1 auto;text-align:center}
+  .draft-detail{margin-top:12px;border-top:1px dashed #EEE0CF;padding-top:4px}
+  .dsub{font-size:10.5px;font-weight:800;color:#9A8575;margin:13px 0 6px;letter-spacing:.2px}
+  .dtitlelist{margin:0;padding-left:17px}
+  .dtitlelist li{display:flex;align-items:flex-start;gap:8px;font-size:11.5px;color:#6E5A4B;line-height:1.55;margin-bottom:6px}
+  .dtitlelist .dtt{flex:1;min-width:0}
+  .btn.tiny{padding:3px 8px;font-size:10px;border-radius:8px;flex:0 0 auto}
+  .dbody{
+    margin:0;max-height:360px;overflow:auto;background:#FDF9F3;border:1px solid var(--line);
+    border-radius:14px;padding:12px;font-size:11.5px;line-height:1.72;color:#5C4632;
+    white-space:pre-wrap;word-break:break-word;font-family:inherit;
+    -webkit-overflow-scrolling:touch;
+  }
+  .dhashtags{margin:0;font-size:11.5px;color:#8A6A4C;line-height:1.72;word-break:keep-all}
+  .dnote{margin:0;font-size:10.5px;color:#9A8065;line-height:1.65;white-space:pre-wrap}
+  .draftsend{display:flex;margin-top:8px}
+  .draftsend .btn{width:100%;text-align:center}
+  select{
+    font:inherit;font-size:12px;color:#3E2C22;background:#fff;border:1px solid var(--line);
+    border-radius:11px;padding:9px 10px;width:100%;outline:none;-webkit-appearance:none;appearance:none;
+  }
+  select:focus{border-color:#D8B78F;box-shadow:0 0 0 3px rgba(201,143,95,.13)}
+
   .foot{text-align:center;font-size:10px;color:#B6A392;padding:26px 0 4px;line-height:1.7}
 
   /* ── bottom sheet ── */
@@ -482,6 +543,7 @@
     <button class="tab" data-tab="meeting" role="tab" aria-selected="false"><span class="ic">💬</span>회의실</button>
     <button class="tab" data-tab="hot" role="tab" aria-selected="false"><span class="ic">🔥</span>핫 키워드</button>
     <button class="tab" data-tab="work" role="tab" aria-selected="false"><span class="ic">📋</span>작업실</button>
+    <button class="tab" data-tab="draft" role="tab" aria-selected="false"><span class="ic">✍️</span>초안실</button>
     <button class="tab" data-tab="status" role="tab" aria-selected="false"><span class="ic">📊</span>비서현황</button>
     <button class="tab" data-tab="memo" role="tab" aria-selected="false"><span class="ic">📝</span>메모</button>
   </nav>
@@ -491,14 +553,14 @@
     <section class="view on" id="view-map" role="tabpanel">
       <div class="banner">
         <span class="pill">👑 상이 비서실 본부</span>
-        <h2>대표님, 5개 파트가 대기 중이에요</h2>
+        <h2>대표님, 6개 파트가 대기 중이에요</h2>
         <p>방이나 캐릭터를 눌러 보세요. 파트별 최근 보고와 진행 상황을 바로 볼 수 있어요.</p>
       </div>
 
       <div class="chips">
         <button class="chip" id="motionChip">✨ 움직임 ON</button>
-        <button class="chip green" data-goto="status">🟢 5개 파트 가동</button>
-        <button class="chip" data-goto="status">👥 피클 외 4파트</button>
+        <button class="chip green" data-goto="status">🟢 6개 파트 가동</button>
+        <button class="chip" data-goto="status">👥 피클 외 5파트</button>
       </div>
 
       <div class="map-card">
@@ -520,6 +582,9 @@
         </button>
         <button class="pin" style="left:86%;top:41%;--d:1.1s" data-part="hot">
           <span class="bub"><span class="e">🔥</span>핫 키워드실</span>
+        </button>
+        <button class="pin" style="left:30%;top:80.5%;--d:1.7s" data-part="draft">
+          <span class="bub"><span class="e">✍️</span>초안실</span>
         </button>
       </div>
       <div class="map-hint">👆 핀을 누르면 파트별 보고가 열려요</div>
@@ -648,6 +713,55 @@
       <p class="foot">추천 글감은 2026년 11월 30일 시장 상황 기준이에요</p>
     </section>
 
+    <!-- ══════════ 초안실 ══════════ -->
+    <section class="view" id="view-draft" role="tabpanel">
+      <div class="sec-title"><h2>✍️ 초안실</h2><span id="draftDate">오늘 기준</span></div>
+
+      <div class="draft-hero">
+        <div class="draft-hero-top">
+          <span class="pill">✍️ 초안 보관함</span>
+          <span class="draft-saved"><i></i>자동 저장</span>
+        </div>
+        <h2>쓰던 초안을 여기서 모아 봐요</h2>
+        <p>제목 후보·본문·해시태그를 버튼 한 번으로 복사해 네이버 블로그에 붙여 넣을 수 있어요. 내가 고치거나 새로 쓴 초안과 상태는 이 기기 브라우저에 따로 담겨서, 아침 자동 업데이트가 화면을 새로 그려도 사라지지 않아요.</p>
+        <div class="draft-stats">
+          <span class="hstat">전체 <b id="draftTotal">0</b></span>
+          <span class="hstat">초안 <b id="draftWait">0</b></span>
+          <span class="hstat">수정 중 <b id="draftWriting">0</b></span>
+          <span class="hstat">발행 완료 <b id="draftDone">0</b></span>
+        </div>
+      </div>
+
+      <div class="blogtabs" id="draftBlogs" role="tablist" aria-label="초안 블로그 선택"></div>
+      <div class="draftlist" id="draftList"></div>
+
+      <button class="btn wide primary" id="toggleDraftForm" style="margin-top:12px">＋ 새 초안 작성</button>
+      <div class="form hidden" id="draftForm">
+        <div class="inline">
+          <div class="field"><label for="drBlog">블로그</label>
+            <select id="drBlog">
+              <option value="dajeong">📈 다정로그</option>
+              <option value="byeolil">⭐️ 오늘도 별일</option>
+              <option value="haru">🎒 하루의 기준</option>
+            </select>
+          </div>
+          <div class="field"><label for="drBase">기준일</label><input type="date" id="drBase"></div>
+        </div>
+        <div class="field"><label for="drTitle">제목</label><input id="drTitle" placeholder="예: 12월 배당락일 — 사야 하는 날"></div>
+        <div class="field"><label for="drTitles">제목 후보 (한 줄에 하나, 선택)</label><textarea id="drTitles" placeholder="예: 12월 배당락일 정리&#10;예: 배당 받으려면 언제까지 사야 할까"></textarea></div>
+        <div class="field"><label for="drBody">본문</label><textarea id="drBody" style="min-height:150px" placeholder="본문을 붙여 넣으세요"></textarea></div>
+        <div class="field"><label for="drTags">해시태그 (선택)</label><input id="drTags" placeholder="#배당락 #12월증시 #배당주"></div>
+        <div class="field"><label for="drNote">작성 메모 (선택)</label><input id="drNote" placeholder="발행 전에 확인할 것"></div>
+        <div class="inline">
+          <button class="btn primary" id="drSave">초안 저장</button>
+          <button class="btn ghost" id="drCancel">취소</button>
+        </div>
+      </div>
+
+      <div class="note"><span>💾</span><p>기본 초안은 화면에 들어 있고, 내가 고치거나 새로 쓴 초안·상태는 이 기기 브라우저 저장소(별도 키)에 담겨요. 매일 아침 핫 키워드실이 새로 고쳐져도 내 초안은 그대로 남습니다.</p></div>
+      <p class="foot">초안은 네이버 블로그에 붙여 넣기 좋은 평문으로 정리돼 있어요</p>
+    </section>
+
     <!-- ══════════ 비서현황 ══════════ -->
     <section class="view" id="view-status" role="tabpanel">
       <div class="sec-title"><h2>📊 비서현황</h2><span id="statusDate">오늘</span></div>
@@ -690,6 +804,16 @@
 
       <div class="part card">
         <div class="part-top">
+          <div class="ava">✍️</div>
+          <div class="nm"><b>초안실</b><span>초안 보관 파트</span></div>
+          <span class="state on">가동 중</span>
+        </div>
+        <div class="bar"><i id="barDraft" style="width:0%"></i></div>
+        <div class="report" id="reportDraft">초안을 모으는 중</div>
+      </div>
+
+      <div class="part card">
+        <div class="part-top">
           <div class="ava">🔥</div>
           <div class="nm"><b>핫 키워드실</b><span>트렌드 파트</span></div>
           <span class="state on">가동 중</span>
@@ -710,7 +834,7 @@
 
       <div class="note">
         <span>👥</span>
-        <p>피클(총괄)과 4개 파트가 함께 움직여요. 진행률은 작업실에 저장된 글감·일정 기준으로 실시간 계산됩니다.</p>
+        <p>피클(총괄)과 5개 파트가 함께 움직여요. 진행률은 작업실에 저장된 글감·일정 기준으로 실시간 계산됩니다.</p>
       </div>
       <p class="foot">파트가 늘어나면 여기에서 한눈에 볼 수 있어요</p>
     </section>
@@ -803,7 +927,7 @@
      일정은 PBKDF2(SHA-256) + AES-GCM 으로 암호화되어 아래 base64 안에만 존재합니다.
      평문은 비밀번호를 넣은 뒤 메모리에만 올라오고 저장소에는 남기지 않습니다. */
   var CAL_SSKEY = "sangi-cal-key-v1";
-  var CAL_BLOB = {"v": 1, "iter": 210000, "since": "2026-11-28", "n": 4, "salt": "4Gq6zbIxSPzFLx3CASOh/Q==", "iv": "1gEZ8LkrMrf0Szr3", "ct": "PtZsfGi7fkZqF0ylJaurqUFPRxiamAonlzC90VvebreSUl4eSdW3J93/o47Gwotx1hNW97L0PWhQfFatv/g3njvsdAPT0vfzLaW+IhvPCvddggaB/XXqvewh6LBjyY5lJTGw/smJffGg6SosfAnlDUtynMzjpeb7odwnX2geFn5/o4nF402cFQsWPWbXiE/bUiPOsz8WcljJsLWC4P2IX+T3VGMRiH/YyuGlQDT9o13ZYMDjG18zS4e0JM4XLfc1D3zoVRd5xU7wo5iWTXL6h6g3H44yhDiwPX5zyA2M4TbvPgkGPHmTHI0gytBoMC6ezGxev21lv+4BGXb9izaKsKX+aJO0LyHHN7EsOOc8A5LZ7V8r3Xt+duBgJ3fvcCteOA/RfJqSH9zYyzcnwGjJKB4uYHOUEa1/gv5bzB2CIHmkUi2VPLTPLgzFYkqGC4XGEDjpf0ji+Jj9s6z/tStKGLP5NBS2ld2h42dqIGJ62TSHiW5WNCXqqIOp7D0PTw=="};
+  var CAL_BLOB = {"v": 1, "iter": 210000, "since": "2026-11-30", "n": 3, "salt": "+XvBytrNK0P9tod8x7cLfg==", "iv": "JoUd6fnnjLH3pnnM", "ct": "uGTAziP2b6KSgO39/u3QC7v1fXD+nCLrBm6l+MpwqpSC6U7Uk3tcsfm9l52zohGiO+knhJUIF9LQApKiUpnCrxc/dmIfhs2f6BI6T19MOAeGesobhF/eMu86a3qXQ96yMurcSR0yHm32nRCXTH73FjwsUb/SoCNPoM9uCaGhYbdCQ+4xhAnz228gA+W0onHJwsQ96nXzuvhtnkzgdZZD5CD4BQh0LTiwJVbGazuV8i1002Sj5AQCibnmT4tdtZ3/lwOqL9qbZVs9RRWpgyR22v/Iq9+wObsvFm+mZOGs53uzI6S8Z3ijaMRoq9H5a/mkODvnAnncqMQtgt05WHBYnWj6JY2RPwnIg3DzjojJG6RWh2zO3d+H1X8Ku+VT8o8ljJlabGZCmuSHKw=="};
   var calEvents = null;   /* 복호화된 일정 — 메모리에만 존재 */
   var calBusy = false;
 
@@ -1081,6 +1205,37 @@
     {k:"writing", label:"작성 중"},
     {k:"done", label:"발행 완료"}
   ];
+
+
+  /* ─────────── 초안실 기본 초안 (매일 아침 갱신 가능) ─────────── */
+  var DRAFTS = [
+ {
+  "id": "draft-industrial-2026-10",
+  "blog": "dajeong",
+  "title": "2026년 10월 산업활동동향 — 다정로그 포스팅 초안",
+  "base": "2026-11-30",
+  "titles": [
+   "생산·소비·투자 두 달 만에 '트리플 감소'… 10월 숫자, 어디까지 걱정해야 할까요",
+   "반도체가 흔들리자 내수도 함께 흔들렸어요 — 10월 산업활동동향, 숫자 뒤의 이야기",
+   "'추석 효과'가 끝난 자리, 우리 경제는 어디쯤일까 — 2026년 10월 산업활동동향 쉽게 읽기"
+  ],
+  "body": "도입부 (독자 질문으로 열기)\n\n9월에 반도체와 자동차가 힘을 내면서 생산·소비·투자가 한꺼번에 늘어난다는 \"'트리플 증가'\" 소식, 기억하시나요? 그때만 해도 \"이제 내수도 살아나는 건가\" 하는 기대가 있었어요.\n\n그런데 한 달 뒤인 10월에는 정반대 숫자가 나왔어요. 생산, 소비, 설비투자가 모두 줄어든 '트리플 감소'예요.\n\n\"두 달 만에 또 감소라고요? 그럼 경기가 다시 나빠지는 건가요?\"\n\n오늘은 국가데이터처가 11월 30일 오전 8시에 발표한 2026년 10월 산업활동동향을 함께 읽어 볼게요. 숫자만 보면 무섭지만, 한 달씩 떼어 보면 조금 다르게 보이는 부분이 있어요. 우리 생활과 투자에 어떤 의미가 있는지도 다정하게 짚어 볼게요.\n\n목차\n\n1. 한 달 만에 '트리플 감소'로 — 무슨 일이 있었나요\n2. 핵심 지표 한눈에 보기\n3. 생산 — 반도체와 자동차가 잠시 숨을 고른 달\n4. 소비 — 심리는 좋은데 지갑이 닫혔어요\n5. 투자 — 기계는 줄고, 배와 비행기는 늘고\n6. 경기지수 — 지금도, 앞으로도 한 걸음 내려\n7. 다정로그의 생각 — 흔들림과 방향은 다릅니다\n8. 자주 묻는 질문(FAQ)\n9. 마무리\n\n자료 확인 기준: 2026년 11월 30일 오전 8시 5분, 국가데이터처 보도자료(08:00 배포) 기준\n\n1. 한 달 만에 '트리플 감소'로 — 무슨 일이 있었나요\n\n국가데이터처에 따르면 10월 전산업생산은 전월 대비 2.1% 감소했어요. 광공업(-3.6%)과 서비스업(-1.6%)이 함께 줄었고, 공공행정만 늘었어요.\n\n재화 소비를 보여주는 소매판매는 4.2% 감소, 설비투자는 0.9% 감소, 건설기성은 5.6% 감소했어요. 세 지표가 동시에 줄어든 것은 지난 8월 이후 두 달 만이에요.\n\n왜 이렇게 됐을까요? 데이터처는 9월에 명절(추석) 효과 같은 일시적인 증가 요인이 있었는데, 10월에 그 효과가 사라진 것을 배경으로 들었어요. 여기에 9월에 크게 뛰었던 반도체와 자동차 생산이 10월에 조정을 받은 것도 겹쳤어요.\n\n쉽게 말해, 9월의 '깜짝 성장'이 8월 부진을 되돌린 성격이 강했고, 10월은 그 반작용을 받은 달이에요.\n\n한 가지 더 알아 두면 좋은 게 있어요. 이번 발표에서 9월 수치가 잠정치로 살짝 다듬어졌어요.\n\n| 지표(전월비) | 9월 원발표(10/30) | 9월 수정치(11/30) |\n|---|---|---|\n| 전산업생산 | +3.0% | +3.2% |\n| 광공업생산 | +9.0% | +9.0% |\n| 서비스업생산 | +0.5% | +0.8% |\n| 소매판매 | +3.6% | +3.5% |\n| 설비투자 | +5.3% | +5.4% |\n| 건설기성 | +5.8% | +5.6% |\n\n큰 흐름은 그대로지만, \"9월 3.0%에서 10월 -2.1%\"로 비교할 때는 이 수정치를 함께 기억해 두면 좋아요.\n\n2. 핵심 지표 한눈에 보기\n\n| 지표 | 10월 전월비 | 9월 전월비 | 10월 전년동월비 |\n|---|---|---|---|\n| 전산업생산 | -2.1% | +3.2% | +8.3% |\n| 광공업생산 | -3.6% | +9.0% | +16.1% |\n| 제조업생산 | -3.7% | +9.9% | +16.8% |\n| 서비스업생산 | -1.6% | +0.8% | +4.5% |\n| 소매판매 | -4.2% | +3.5% | -2.7% |\n| 설비투자 | -0.9% | +5.4% | +23.6% |\n| 건설기성 | -5.6% | +5.6% | +15.3% |\n| 동행종합지수 순환변동치 | 101.8 (-0.4p) | 102.2 | — |\n| 선행종합지수 순환변동치 | 103.7 (-0.4p) | 104.1 | — |\n\n전월비는 계절조정, 전년동월비는 원계열 기준이에요. 10월은 잠정치예요.\n\n표를 보면 재미있는 지점이 하나 보여요. 전월 대비로는 모두 마이너스인데, 전년동월 대비로는 생산·투자·건설이 두 자릿수 플러스예요. 지난해 10월이 워낙 부진했던 탓도 있고(2025년 10월 전산업생산 -2.2%), 그만큼 지금 수준 자체가 1년 전보다 높은 자리에 있다는 뜻이기도 해요.\n\n[이미지] 2026년 10월 산업활동동향 요약 (industrial_activity_2026_10.png)\n\n3. 생산 — 반도체와 자동차가 잠시 숨을 고른 달\n\n광공업생산은 3.6% 감소했어요. 9월에 9.0%나 뛰었던 지표라, 반동이 컸어요.\n\n- 반도체 -7.4%: D램, 플래시메모리 등 메모리 반도체 생산이 줄었어요.\n- 자동차 -5.3%: 전기 승용차, 소형 트럭 생산이 줄었어요.\n- 전자부품 +6.5%: 반도체와 달리 부품 쪽은 늘었어요.\n\n그런데 여기서 멈추면 반쪽짜리예요. 반도체 생산은 전년동월 대비로는 30.0% 늘었고, 자동차도 23.4% 늘었어요. 9월에 반도체 생산지수가 통계 작성 이후 최고 수준까지 올라간 뒤라, 10월의 감소는 수요가 꺾였다기보다 높은 자리에서의 조정으로 읽는 편이 자연스러워요.\n\n제조업 재고는 전월 대비 4.1%, 전년동월 대비 11.5% 늘었고, 제조업 평균가동률은 74.7%로 2.1%p 내려갔어요. 재고가 쌓이고 가동률이 내려간 건 다음 달 생산을 조금 더 지켜봐야 하는 신호예요.\n\n서비스업생산은 1.6% 감소했어요. 7월 이후 3개월 만에 감소로 돌아섰어요.\n\n- 도소매 -6.3%: 기계장비·음식료품 도매업이 줄었어요.\n- 전문·과학·기술 -5.7%: 연구개발, 건축기술·엔지니어링 서비스가 줄었어요.\n- 교육 +4.4%: 교육 서비스는 늘었어요.\n\n도소매가 크게 줄어든 건 9월 소비 호조의 반작용으로 볼 수 있어요. 다만 전년동월 대비 서비스업은 4.5% 늘었고, 금융·보험(8.3%)과 운수·창고(11.7%)는 여전히 좋았어요.\n\n4. 소비 — 심리는 좋은데 지갑이 닫혔어요\n\n소매판매는 4.2% 감소했고, 세 품목이 모두 줄었어요.\n\n- 비내구재(음식료품, 화장품) -2.6%\n- 내구재(통신기기·컴퓨터, 가전) -5.9%\n- 준내구재(의복) -6.6%\n\n업태별로 보면(전년동월 대비) 무점포소매는 4.4% 늘었지만, 전문소매점은 7.4%, 슈퍼마켓·잡화점은 10.0% 줄었어요. 온라인은 늘고 동네 가게는 줄어드는 흐름이 이번에도 이어졌어요.\n\n조금 더 넓게 보면 마음이 무거워지는 부분이에요. 소매판매는 전년동월 대비로도 -2.7%로, 7월(-0.9%)·8월(-0.2%)·9월(-0.5%)에 이어 7월부터 넉 달 내리 1년 전보다 줄었어요. 3분기 전체로도 전분기 대비 1.0% 줄어 2분기(-1.8%)에 이어 두 분기 연속 감소예요.\n\n그런데 10월 소비자심리지수는 105.4로 장기평균(100)을 웃돌았어요. 심리와 실제 지출의 온도차가 꽤 큰 상태라고 할 수 있어요.\n\n5. 투자 — 기계는 줄고, 배와 비행기는 늘고\n\n설비투자는 0.9% 감소했어요. 폭은 작지만 방향이 바뀐 게 포인트예요.\n\n- 기계류 -3.6%: 반도체 제조용 기계 투자가 줄었어요.\n- 운송장비 +7.5%: 기타 운송장비 등에서 늘었어요.\n\n반도체 제조용 기계 수입액(일평균)이 9월 137.7백만 달러 → 10월 89.4백만 달러로 줄어든 것도 같은 맥락이에요. 반도체 설비 투자가 잠시 쉬어 가는 모습이에요.\n\n그래도 앞을 보면 재료는 남아 있어요. 국내 기계수주는 전년동월 대비 27.6% 늘었고(공공 +46.4%, 민간 +27.0%), 건설수주는 72.4% 늘었어요(건축 +110.5%). 설비투자는 전년동월 대비로도 23.6% 늘어난 상태예요.\n\n건설기성은 5.6% 감소했어요. 건축(-4.5%)과 토목(-8.0%)이 모두 줄었고, 비주거용·주거용 공사 실적이 함께 감소했어요. 다만 전년동월 대비로는 15.3% 늘었어요.\n\n6. 경기지수 — 지금도, 앞으로도 한 걸음 내려\n\n- 동행종합지수 순환변동치: 101.8 (-0.4p) — 6월부터 넉 달 연속 이어지던 상승이 멈추고 하락으로 돌아섰어요. 수입액과 소매판매액지수가 줄어든 영향이 컸어요.\n- 선행종합지수 순환변동치: 103.7 (-0.4p) — 두 달 연속 하락이에요. 코스피와 장단기 금리차가 줄어든 영향이 있어요.\n\n동행지수는 \"지금 경기가 어디쯤인지\", 선행지수는 \"앞으로 6~7개월 뒤를 미리 비춰 주는\" 지표예요. 둘이 같은 방향으로 내려간 달이라, 다음 달 숫자를 조금 더 신경 써서 보면 좋겠어요.\n\n7. 다정로그의 생각 — 흔들림과 방향은 다릅니다\n\n① 석 달을 합쳐 보면 거의 제자리예요.\n전산업생산은 8월 -1.2%, 9월 +3.2%, 10월 -2.1%였어요. 지수 수준으로 보면 7월 120.5에서 10월 120.3으로, 석 달 동안 거의 같은 자리예요. 한 달씩 보면 출렁이지만, 분기로 묶으면 방향이 꺾였다고 단정하기는 이른 숫자예요.\n\n② 그래도 내수는 조금 더 신경 쓰여요.\n생산과 투자는 전년동월 대비로 두 자릿수 플러스인데, 소매판매만 4개월 연속 마이너스예요. 반도체가 좋아도 그 온기가 소비까지 내려오지 못하고 있다는 뜻이에요. 이건 우리 지갑과도 직결되는 부분이라, 다음 달 소매판매가 반등하는지가 중요해요.\n\n③ 반도체는 '꺾임'보다 '숨 고르기'로 보여요.\n전월 -7.4%는 큰 숫자지만, 9월이 통계 작성 이후 최고치였고 전년동월 대비로는 30.0% 늘었어요. 10월 반도체 수출도 564억 달러로 두 달 연속 500억 달러대를 지켰어요. 다만 반도체 장비 수입이 줄어든 것은 4분기 설비투자에 부담이 될 수 있어, 이 부분은 다음 발표에서 확인할게요.\n\n④ 투자와 건설은 '지금'보다 '앞으로'가 나아 보여요.\n건설기성은 줄었지만 건설수주가 72.4%, 기계수주가 27.6% 늘었어요. 수주는 몇 달 뒤 공사·투자로 이어지는 지표라, 지금의 부진과 반대 방향의 재료가 쌓이고 있는 셈이에요.\n\n정리하면, 10월은 \"경기가 다시 나빠졌다\"기보다 \"9월의 특별함이 끝난 달\"에 가까워요. 다만 소비만큼은 흔들림이 아니라 흐름이 되어 가는지 계속 지켜봐야 해요. 다음 발표는 12월 30일이에요.\n\n8. 자주 묻는 질문(FAQ)\n\nQ1. '트리플 감소'가 경기 침체를 뜻하나요?\n아니에요. 생산·소비·투자가 한 달 동안 함께 줄었다는 뜻일 뿐, 침체(불황)를 공식으로 판정하는 지표는 아니에요. 8월에도 트리플 감소가 있었고 9월에는 바로 트리플 증가로 돌아섰어요. 한 달 수치보다 석 달·분기 흐름과 전년동월 대비 수준을 같이 보는 게 안전해요.\n\nQ2. 반도체 생산이 줄면 반도체 수출도 줄어든 건가요?\n그건 아니에요. 생산은 9월에 크게 늘었다가 10월에 조정을 받은 것이고, 10월 반도체 수출은 564억 달러로 두 달 연속 500억 달러대를 지켰어요. 생산·출하·재고는 각각 시차를 두고 움직여서, 한 달 숫자만으로 수출까지 판단하기는 어려워요.\n\nQ3. 소매판매가 줄면 물가가 오른 탓인가요?\n소매판매액지수는 가격 변동을 걷어낸 실질 기준이라, 물가가 올랐다고 지수가 좋아지지는 않아요. 그래서 지수가 줄었다는 건 \"값이 올라서 덜 산\" 것이 아니라 \"산 양 자체가 줄었다\"는 쪽으로 읽어요. 다만 품목별로는 가격 요인이 섞일 수 있어, 물가 지표와 함께 보는 게 좋아요.\n\n9. 마무리\n\n10월 숫자는 첫눈에 놀라울 수 있지만, 한 달 앞뒤를 함께 놓고 보면 훨씬 차분하게 읽혀요. 중요한 건 생산은 높은 자리를 지키고 있고, 소비는 아직 회복이 더디다는 두 가지예요.\n\n숫자는 매달 흔들리지만, 우리가 준비할 것은 그렇게 흔들리지 않아요. 다음 글에서는 12월 2일에 발표되는 11월 소비자물가와 한국은행의 잠재성장률 재추정 결과를 함께 정리해 볼게요.\n\n오늘도 긴 글 읽어 주셔서 고마워요. 흐름을 함께 읽어 주셔서 반가웠어요. 🌿",
+  "tags": [
+   "#산업활동동향",
+   "#10월산업활동동향",
+   "#전산업생산",
+   "#소매판매",
+   "#설비투자",
+   "#트리플감소",
+   "#반도체생산",
+   "#경기동행지수",
+   "#경기선행지수",
+   "#다정로그"
+  ],
+  "note": "수치 출처: 국가데이터처 「2026년 10월 산업활동동향」 보도자료(2026.11.30. 08:00) — 전월비는 계절조정, 전년동월비는 원계열, 10월은 잠정치\n9월 수정치 표는 같은 보도자료의 10월 표(9p)와 10월 30일 원발표를 대조한 것\n반도체 수출 564억 달러는 11월 1일 산업통상부 잠정치 보도(연합뉴스 속보) 기준\n소비자심리지수 105.4는 10월 한국은행 발표 기준\n12월 30일 다음 발표 일정은 국가데이터처 2026년 산업활동동향 월별 공표 일정 기준\n본문 이미지 `industrial_activity_2026_10.png`를 첫 표 아래에 배치 권장. 썸네일이 필요하면 별도 제작 가능",
+  "status": "wait"
+ }
+];
 
   /* ─────────── hot keywords (2026-11-30 기준) ─────────── */
   var HOT_STAMP = "2026년 11월 30일(월) 기준";
@@ -1469,6 +1624,7 @@
         '</div>' +
         (it.memo ? '<p class="mem">'+esc(it.memo)+'</p>' : '') +
         '<div class="strow">'+st+'</div>' +
+        '<div class="draftsend"><button class="btn ghost" data-to-draft="'+it.id+'">✍️ 초안실로 보내기</button></div>' +
       '</div>';
     }).join("");
   }
@@ -1489,6 +1645,8 @@
   });
 
   $("#myIdeas").addEventListener("click", function(e){
+    var td = e.target.closest("[data-to-draft]");
+    if(td){ ideaToDraft(td.dataset.toDraft); return; }
     var del = e.target.closest("[data-del-idea]");
     if(del){
       S.ideas = S.ideas.filter(function(i){ return i.id !== del.dataset.delIdea; });
@@ -1852,7 +2010,7 @@
     var writing = countByStatus("writing");
     var total = S.ideas.length;
 
-    $("#statParts").textContent = "5";
+    $("#statParts").textContent = "6";
     $("#statIdeas").textContent = total;
     $("#statToday").textContent = todayDone + "/" + todayList.length;
 
@@ -1872,10 +2030,381 @@
       : "내가 추가한 일정 없음") +
       (calEvents ? " · Apple 캘린더 " + calEvents.length + "건 열림" : " · 🔒 Apple 캘린더 잠김");
 
+    var drList = drAll();
+    var drDone = drList.filter(function(d){ return d.status === "done"; }).length;
+    var drWriting = drList.filter(function(d){ return d.status === "writing"; }).length;
+    if($("#barDraft")) $("#barDraft").style.width = (drList.length ? Math.round(drDone / drList.length * 100) : 0) + "%";
+    if($("#reportDraft")){
+      $("#reportDraft").textContent = drList.length
+        ? "초안 " + drList.length + "개 · 수정 중 " + drWriting + "개 · 발행 완료 " + drDone + "개"
+        : "아직 저장된 초안이 없어요 · ‘＋ 새 초안 작성’으로 시작";
+    }
+
     var hotDone = HOT.filter(function(k){ return hotAdded(k.id); }).length;
     $("#barHot").style.width = (HOT.length ? Math.round(hotDone / HOT.length * 100) : 0) + "%";
     $("#reportHot").textContent = "3개 블로그 키워드 " + HOT.length + "개 · 작업실에 담음 " + hotDone + "개 · 내 키워드 " + S.hotCustom.length + "개";
   }
+
+  /* ─────────── 초안실 (draft room) ───────────
+     기본 초안은 위 DRAFTS(HTML)에, 사용자가 만든 초안·수정분·상태는
+     별도 localStorage 키(DR_KEY)에 담아 index.html이 새로 갱신돼도 살아남게 합니다. */
+  var DR_KEY = "sangi-office-drafts-v1";
+  var DR = { user:[], meta:{}, edits:{} };
+  var DR_STATUS = [
+    { k:"wait", label:"초안" },
+    { k:"writing", label:"수정 중" },
+    { k:"done", label:"발행 완료" }
+  ];
+  var drFilter = "all";
+  var drOpen = {};
+  var drEditId = null;
+  var drPendingDel = null;
+
+  function drLoad(){
+    try{
+      var raw = localStorage.getItem(DR_KEY);
+      if(!raw) return;
+      var o = JSON.parse(raw);
+      if(!o || typeof o !== "object") return;
+      DR.user = Array.isArray(o.user) ? o.user : [];
+      DR.meta = (o.meta && typeof o.meta === "object") ? o.meta : {};
+      DR.edits = (o.edits && typeof o.edits === "object") ? o.edits : {};
+    }catch(e){ /* 저장소를 못 쓰면 기본 초안만 보입니다 */ }
+  }
+  function drSave(){
+    try{ localStorage.setItem(DR_KEY, JSON.stringify(DR)); }catch(e){}
+  }
+  function drMerge(base, over){
+    var o = {}, k;
+    for(k in base){ if(Object.prototype.hasOwnProperty.call(base,k)) o[k] = base[k]; }
+    if(over){ for(k in over){ if(Object.prototype.hasOwnProperty.call(over,k)) o[k] = over[k]; } }
+    return o;
+  }
+  function drStatusLabel(k){
+    for(var i=0;i<DR_STATUS.length;i++){ if(DR_STATUS[i].k === k) return DR_STATUS[i].label; }
+    return "초안";
+  }
+  function drStatusOf(id, def){
+    var m = DR.meta[id];
+    return (m && m.status) ? m.status : (def || "wait");
+  }
+  function drAll(){
+    var out = [];
+    DR.user.forEach(function(u){
+      var x = drMerge({}, u);
+      x.status = u.status || "wait";
+      x.builtin = false;
+      out.push(x);
+    });
+    DRAFTS.forEach(function(d){
+      var m = DR.meta[d.id];
+      if(m && m.deleted) return;
+      var x = drMerge(d, DR.edits[d.id]);
+      x.status = drStatusOf(d.id, d.status);
+      x.builtin = true;
+      out.push(x);
+    });
+    return out;
+  }
+  function drById(id){
+    var a = drAll();
+    for(var i=0;i<a.length;i++){ if(a[i].id === id) return a[i]; }
+    return null;
+  }
+  function drCount(k){
+    return drAll().filter(function(d){ return d.status === k; }).length;
+  }
+  function drBaseLabel(d){
+    return d.base ? String(d.base).replace(/-/g, ".") : "—";
+  }
+  function drCopyText(text, msg){
+    if(!text){ toast("복사할 내용이 없어요"); return; }
+    var done = function(){ toast(msg); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ drCopyFallback(text, msg); });
+      return;
+    }
+    drCopyFallback(text, msg);
+  }
+  function drCopyFallback(text, msg){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try{ ta.setSelectionRange(0, text.length); }catch(e){}
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? msg : "자동 복사가 막혀 있어요. 본문을 길게 눌러 복사해 주세요");
+  }
+
+  function drDetailHtml(d, titles, tags){
+    var h = '<div class="draft-detail">';
+    h += '<div class="dsub">제목 후보</div><ol class="dtitlelist">';
+    titles.forEach(function(t, i){
+      h += '<li><span class="dtt">' + esc(t) + '</span>' +
+        '<button class="btn tiny" data-dr-copytitle="' + d.id + '" data-idx="' + i + '">복사</button></li>';
+    });
+    h += '</ol>';
+    h += '<div class="dsub">본문 전문</div><pre class="dbody">' + esc(d.body || "") + '</pre>';
+    h += '<div class="draft-acts">' +
+      '<button class="btn" data-dr-copybody="' + d.id + '">📋 본문 복사</button>' +
+      '<button class="btn ghost" data-dr-copytitleall="' + d.id + '">제목 후보 전체 복사</button>' +
+      '</div>';
+    if(tags.length){
+      h += '<div class="dsub">해시태그</div><p class="dhashtags">' + esc(tags.join(" ")) + '</p>' +
+        '<div class="draft-acts"><button class="btn ghost" data-dr-copytags="' + d.id + '">🏷️ 해시태그 복사</button></div>';
+    }
+    if(d.note){
+      h += '<div class="dsub">작성 메모</div><p class="dnote">' + esc(d.note) + '</p>';
+    }
+    h += '<div class="draft-acts">' +
+      '<button class="btn" data-dr-edit="' + d.id + '">✏️ 수정</button>' +
+      '<button class="btn ghost" data-dr-del="' + d.id + '">' + (d.builtin ? "🗑️ 숨기기" : "🗑️ 삭제") + '</button>' +
+      '</div>';
+    return h + '</div>';
+  }
+
+  function drCardHtml(d){
+    var b = blogOf(d.blog);
+    var titles = (d.titles && d.titles.length) ? d.titles : [d.title];
+    var tags = d.tags || [];
+    var open = !!drOpen[d.id];
+    var st = DR_STATUS.map(function(s){
+      return '<button class="st ' + (d.status === s.k ? "on" : "") + '" data-k="' + s.k + '" data-dr-st="' + s.k +
+        '" data-id="' + d.id + '">' + s.label + '</button>';
+    }).join("");
+    var h = '<article class="draftcard">' +
+      '<div class="draftcard-top">' +
+        '<span class="bbadge b-' + b.k + '">' + b.emoji + ' ' + esc(b.label) + '</span>' +
+        '<span class="dstate" data-k="' + d.status + '">' + drStatusLabel(d.status) + '</span>' +
+        '<span class="ex">' + (d.builtin ? "기본" : "내 초안") + '</span>' +
+      '</div>' +
+      '<h3>' + esc(d.title) + '</h3>' +
+      '<p class="dmeta">기준 ' + drBaseLabel(d) + ' · 제목 후보 ' + titles.length + '개 · 해시태그 ' + tags.length + '개</p>' +
+      '<p class="dsnip">' + esc(String(d.body || "").replace(/\s+/g, " ").slice(0, 160)) + '</p>' +
+      '<div class="draft-acts">' +
+        '<button class="btn" data-dr-open="' + d.id + '">' + (open ? "📕 접기" : "📖 상세 보기") + '</button>' +
+        '<button class="btn ghost" data-dr-copybody="' + d.id + '">📋 본문 복사</button>' +
+        '<button class="btn ghost" data-dr-copytags="' + d.id + '">🏷️ 해시태그 복사</button>' +
+      '</div>' +
+      '<div class="strow">' + st + '</div>' +
+      (open ? drDetailHtml(d, titles, tags) : '') +
+      '</article>';
+    return h;
+  }
+
+  function renderDrafts(){
+    var all = drAll();
+    if($("#draftTotal")) $("#draftTotal").textContent = all.length;
+    if($("#draftWait")) $("#draftWait").textContent = all.filter(function(d){ return d.status === "wait"; }).length;
+    if($("#draftWriting")) $("#draftWriting").textContent = all.filter(function(d){ return d.status === "writing"; }).length;
+    if($("#draftDone")) $("#draftDone").textContent = all.filter(function(d){ return d.status === "done"; }).length;
+
+    var box = $("#draftBlogs");
+    if(box){
+      var tabs = '<button class="btab' + (drFilter === "all" ? " on" : "") + '" data-drblog="all" role="tab" aria-selected="' +
+        (drFilter === "all") + '">✍️ 전체<span class="bn">' + all.length + '</span></button>';
+      tabs += BLOGS.map(function(b){
+        var n = all.filter(function(d){ return d.blog === b.k; }).length;
+        return '<button class="btab' + (drFilter === b.k ? " on" : "") + '" data-drblog="' + b.k + '" role="tab" aria-selected="' +
+          (drFilter === b.k) + '">' + b.emoji + ' ' + esc(b.label) + '<span class="bn">' + n + '</span></button>';
+      }).join("");
+      box.innerHTML = tabs;
+    }
+
+    var listBox = $("#draftList");
+    if(!listBox) return;
+    var list = all.filter(function(d){ return drFilter === "all" || d.blog === drFilter; });
+    if(!list.length){
+      listBox.innerHTML = '<div class="empty"><span class="big">✍️</span>이 블로그에는 아직 초안이 없어요.<br>‘＋ 새 초안 작성’으로 첫 초안을 담아 보세요.</div>';
+      return;
+    }
+    listBox.innerHTML = list.map(drCardHtml).join("");
+  }
+
+  function drResetForm(){
+    drEditId = null;
+    $("#drTitle").value = "";
+    $("#drTitles").value = "";
+    $("#drBody").value = "";
+    $("#drTags").value = "";
+    $("#drNote").value = "";
+    $("#drBase").value = TODAY;
+    $("#drBlog").value = "dajeong";
+    $("#drSave").textContent = "초안 저장";
+    $("#draftForm").classList.add("hidden");
+  }
+
+  function drStartEdit(id){
+    var d = drById(id);
+    if(!d) return;
+    drEditId = id;
+    $("#drBlog").value = d.blog || "dajeong";
+    $("#drBase").value = d.base || TODAY;
+    $("#drTitle").value = d.title || "";
+    $("#drTitles").value = (d.titles && d.titles.length ? d.titles : [d.title || ""]).join("\n");
+    $("#drBody").value = d.body || "";
+    $("#drTags").value = (d.tags || []).join(" ");
+    $("#drNote").value = d.note || "";
+    $("#drSave").textContent = "수정 저장";
+    $("#draftForm").classList.remove("hidden");
+    $("#drTitle").scrollIntoView({ block:"center", behavior:"smooth" });
+    toast("고친 뒤 ‘수정 저장’을 눌러 주세요");
+  }
+
+  function ideaToDraft(id){
+    var it = S.ideas.filter(function(x){ return x.id === id; })[0];
+    if(!it) return;
+    var dup = DR.user.filter(function(u){ return u.from === "idea:" + id; })[0];
+    if(dup){ toast("이미 초안실에 담겨 있어요"); setTab("draft"); return; }
+    DR.user.unshift({
+      id: uid(), blog: "dajeong", title: it.title, base: TODAY,
+      titles: [it.title], body: (it.memo || ""), tags: [],
+      note: "작업실 ‘내 글감’에서 보냄", status: "wait", at: Date.now(), from: "idea:" + id
+    });
+    drSave(); renderDrafts(); renderRows(); renderStatus();
+    toast("✍️ 초안실에 새 초안으로 담았어요");
+  }
+
+  if($("#draftBlogs")){
+    $("#draftBlogs").addEventListener("click", function(e){
+      var b = e.target.closest("[data-drblog]");
+      if(!b) return;
+      drFilter = b.dataset.drblog;
+      renderDrafts();
+    });
+  }
+  if($("#draftList")){
+    $("#draftList").addEventListener("click", function(e){
+      var t;
+      if((t = e.target.closest("[data-dr-open]"))){
+        var oid = t.dataset.drOpen;
+        drOpen[oid] = !drOpen[oid];
+        renderDrafts();
+        return;
+      }
+      if((t = e.target.closest("[data-dr-copybody]"))){
+        var d1 = drById(t.dataset.drCopybody);
+        if(d1) drCopyText(d1.body || "", "본문을 복사했어요");
+        return;
+      }
+      if((t = e.target.closest("[data-dr-copytags]"))){
+        var d2 = drById(t.dataset.drCopytags);
+        if(!d2) return;
+        if(!(d2.tags || []).length){ toast("해시태그가 없어요"); return; }
+        drCopyText((d2.tags || []).join(" "), "해시태그를 복사했어요");
+        return;
+      }
+      if((t = e.target.closest("[data-dr-copytitle]"))){
+        var d3 = drById(t.dataset.drCopytitle);
+        if(!d3) return;
+        var tl = (d3.titles && d3.titles.length) ? d3.titles : [d3.title];
+        var pick = tl[+t.dataset.idx];
+        if(pick) drCopyText(pick, "제목을 복사했어요");
+        return;
+      }
+      if((t = e.target.closest("[data-dr-copytitleall]"))){
+        var d4 = drById(t.dataset.drCopytitleall);
+        if(!d4) return;
+        var all4 = (d4.titles && d4.titles.length) ? d4.titles : [d4.title];
+        drCopyText(all4.map(function(x, i){ return (i + 1) + ". " + x; }).join("\n"), "제목 후보를 복사했어요");
+        return;
+      }
+      if((t = e.target.closest("[data-dr-st]"))){
+        var sid = t.dataset.id, sk = t.dataset.drSt;
+        var builtin = DRAFTS.some(function(d){ return d.id === sid; });
+        DR.meta[sid] = drMerge(DR.meta[sid] || {}, { status: sk });
+        if(!builtin){
+          DR.user.forEach(function(u){ if(u.id === sid) u.status = sk; });
+        }
+        drSave(); drPendingDel = null; renderDrafts(); renderRows(); renderStatus();
+        toast("‘" + drStatusLabel(sk) + "’(으)로 바꿨어요");
+        return;
+      }
+      if((t = e.target.closest("[data-dr-edit]"))){
+        drStartEdit(t.dataset.drEdit);
+        return;
+      }
+      if((t = e.target.closest("[data-dr-del]"))){
+        var did = t.dataset.drDel;
+        if(drPendingDel !== did){
+          drPendingDel = did;
+          toast("한 번 더 누르면 지워져요");
+          return;
+        }
+        drPendingDel = null;
+        var isBuiltin = DRAFTS.some(function(d){ return d.id === did; });
+        if(isBuiltin){ DR.meta[did] = drMerge(DR.meta[did] || {}, { deleted: true }); }
+        else { DR.user = DR.user.filter(function(u){ return u.id !== did; }); }
+        delete drOpen[did];
+        drSave(); renderDrafts(); renderRows(); renderStatus();
+        toast(isBuiltin ? "기본 초안을 목록에서 숨겼어요" : "초안을 지웠어요");
+      }
+    });
+  }
+  if($("#toggleDraftForm")){
+    $("#toggleDraftForm").addEventListener("click", function(){
+      var f = $("#draftForm");
+      if(f.classList.contains("hidden")){
+        drResetForm();
+        f.classList.remove("hidden");
+        $("#drTitle").focus();
+      }else{
+        drResetForm();
+      }
+    });
+  }
+  if($("#drCancel")){
+    $("#drCancel").addEventListener("click", function(){ drResetForm(); });
+  }
+  if($("#drSave")){
+    $("#drSave").addEventListener("click", function(){
+      var title = $("#drTitle").value.trim();
+      if(!title){ toast("제목을 적어 주세요"); $("#drTitle").focus(); return; }
+      var titles = $("#drTitles").value.split("\n").map(function(s){
+        return s.trim().replace(/^\d+[.)]\s*/, "");
+      }).filter(function(s){ return !!s; });
+      if(!titles.length) titles = [title];
+      var rawTags = $("#drTags").value.trim();
+      var tags = rawTags.match(/#[^\s#,]+/g) || [];
+      if(!tags.length && rawTags){
+        tags = rawTags.split(/[,\s]+/).filter(function(s){ return !!s; }).map(function(s){
+          return s.charAt(0) === "#" ? s : "#" + s;
+        });
+      }
+      var payload = {
+        blog: $("#drBlog").value || "dajeong",
+        title: title,
+        titles: titles,
+        body: $("#drBody").value.replace(/\r\n/g, "\n"),
+        tags: tags,
+        base: $("#drBase").value || TODAY,
+        note: $("#drNote").value.trim()
+      };
+      if(drEditId){
+        var isBuiltin = DRAFTS.some(function(d){ return d.id === drEditId; });
+        if(isBuiltin){
+          DR.edits[drEditId] = drMerge(DR.edits[drEditId] || {}, payload);
+        }else{
+          DR.user.forEach(function(u){ if(u.id === drEditId){ for(var k in payload){ if(payload.hasOwnProperty(k)) u[k] = payload[k]; } } });
+        }
+        toast("초안을 수정했어요");
+      }else{
+        DR.user.unshift(drMerge({
+          id: uid(), status: "wait", at: Date.now(), from: null
+        }, payload));
+        toast("새 초안을 저장했어요");
+      }
+      drResetForm();
+      drSave(); renderDrafts(); renderRows(); renderStatus();
+    });
+  }
+  drLoad();
 
   /* ─────────── part rows + sheet ─────────── */
   var PARTS = {
@@ -1885,7 +2414,7 @@
         var t = S.schedules.filter(function(s){ return s.date === TODAY; });
         return '<div class="sheet-sub">오늘의 총괄 보고</div>' +
           '<ul>' +
-            '<li>5개 파트 가동 중 — 대기 중인 파트 없음</li>' +
+            '<li>6개 파트 가동 중 — 대기 중인 파트 없음</li>' +
             '<li>오늘 일정 <b>' + t.length + '건</b>, 완료 <b>' + t.filter(function(s){return s.done;}).length + '건</b></li>' +
             '<li>Apple 캘린더 <b>' + (calEvents ? calEvents.length + '건 열림' : '잠김') + '</b></li>' +
             '<li>작업실 글감 <b>' + S.ideas.length + '개</b> · 발행 완료 <b>' + countByStatus("done") + '개</b></li>' +
@@ -1956,6 +2485,27 @@
           '<div class="kv"><span>포스트잇</span><b>' + S.memos.length + '장</b></div>';
       }
     },
+    draft: {
+      emoji:"✍️", name:"초안실", sub:"초안 보관 파트", tab:"draft", go:"초안실 열기",
+      build: function(){
+        var all = drAll();
+        if(!all.length){
+          return '<div class="sheet-sub">최근 초안</div>' +
+            '<ul><li>아직 저장된 초안이 없어요 — ‘＋ 새 초안 작성’으로 첫 초안을 담아 보세요.</li></ul>';
+        }
+        var latest = all[0];
+        var tags = latest.tags || [];
+        return '<div class="sheet-sub">최신 초안 · ' + drBaseLabel(latest) + '</div>' +
+          '<div class="kv"><span>' + blogLabel(latest.blog) + '</span><b>' + drStatusLabel(latest.status) + '</b></div>' +
+          '<div style="font-weight:800;color:#3B2A1F;font-size:12.5px;margin:8px 0 4px;line-height:1.45">' + esc(latest.title) + '</div>' +
+          '<div style="font-size:11px;color:#8B7666;line-height:1.6">' + esc(String(latest.body || "").replace(/\s+/g, " ").slice(0, 110)) + '…</div>' +
+          '<div class="sheet-sub">초안실 현황</div>' +
+          '<div class="kv"><span>전체 초안</span><b>' + all.length + '개</b></div>' +
+          '<div class="kv"><span>수정 중</span><b>' + all.filter(function(d){ return d.status === "writing"; }).length + '개</b></div>' +
+          '<div class="kv"><span>발행 완료</span><b>' + all.filter(function(d){ return d.status === "done"; }).length + '개</b></div>' +
+          '<div class="kv"><span>제목 후보·해시태그</span><b>' + ((latest.titles && latest.titles.length) || 1) + '개 · ' + tags.length + '개</b></div>';
+      }
+    },
     hot: {
       emoji:"🔥", name:"핫 키워드실", sub:"트렌드 파트", tab:"hot", go:"핫 키워드실 열기",
       build: function(){
@@ -1976,13 +2526,18 @@
   };
 
   function renderRows(){
-    $("#partRows").innerHTML = ["hq","meeting","work","hot","schedule"].map(function(k){
+    $("#partRows").innerHTML = ["hq","meeting","work","draft","hot","schedule"].map(function(k){
       var p = PARTS[k];
       var line = {
         hq: "우선순위 3건 정리 · 확인 대기 1건",
         meeting: "아침 브리핑 3건 · 안건 3건",
         work: "추천 글감 " + RECS.length + "개(3개 블로그) · 내 글감 " + S.ideas.length + "개",
         hot: "오늘 키워드 " + HOT.length + "개 · 담은 글감 " + HOT.filter(function(kk){ return hotAdded(kk.id); }).length + "개",
+        draft: (function(){
+          var a = drAll();
+          if(!a.length) return "아직 저장된 초안이 없어요";
+          return drBaseLabel(a[0]) + " 초안 · 전체 " + a.length + "개 · 발행 완료 " + a.filter(function(d){ return d.status === "done"; }).length + "개";
+        })(),
         schedule: (calEvents ? "Apple 캘린더 " + calEvents.length + "건" : "🔒 캘린더 잠김") + " · 내 일정 " + S.schedules.length + "건"
       }[k];
       return '<button class="row" data-part="'+k+'">' +
@@ -2033,6 +2588,7 @@
     $("#workDate").textContent = md(TODAY) + " 기준";
     $("#statusDate").textContent = md(TODAY);
     $("#hotDate").textContent = "2026.11.30 (월)";
+    if($("#draftDate")) $("#draftDate").textContent = md(TODAY) + " 기준";
     $("#schDateIn").value = TODAY;
   }
 
@@ -2041,6 +2597,7 @@
   renderRecs();
   renderMyIdeas();
   renderHot();
+  renderDrafts();
   renderCal();
   renderSchedules();
   renderMemos();
