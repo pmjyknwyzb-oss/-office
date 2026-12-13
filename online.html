@@ -1893,7 +1893,7 @@ async function submitMeet() {
   try { v = localStorage.getItem('sangi-palace-view') || 'meeting'; } catch (e) { }
   setView(v === 'office' ? 'office' : 'meeting');
   await joinRoom(room);
-  setInterval(() => { renderAgents(); renderMembers(); renderStage(); }, 10000);
+  setInterval(() => { renderAgents(); updateStats(); renderStage(); }, 10000);
   setInterval(heartbeat, 45000);
   setTimeout(heartbeat, 1200);
   window.addEventListener('focus', heartbeat);
