@@ -303,13 +303,15 @@
   .empty{font-size:11px;color:#B3A4BA;text-align:center;padding:14px 0}
   .foot{text-align:center;font-size:10px;color:#B6A9C1;padding:20px 0 4px;line-height:1.7}
 
-  @media (max-width:520px){
+  @media (max-width:560px){
+    .zlabel{display:none}
     .agent .av{width:46px}
-    .agent .tag{padding:2px 6px 2px 4px;gap:3px}
-    .agent .tag b{font-size:10px;max-width:82px}
-    .agent .tag span{font-size:8.5px;max-width:62px;padding:1px 5px}
+    .agent .tag{flex-direction:column;gap:0;padding:2px 6px;border-radius:11px}
+    .agent .tag b{font-size:10px;max-width:72px}
+    .agent .tag span{font-size:8px;max-width:72px;padding:0;background:none;color:#8A7C97}
+  }
+  @media (max-width:520px){
     .agent .bubble{font-size:10.5px;max-width:150px}
-    .zlabel{font-size:8px;padding:1px 5px}
     .chat-log{max-height:290px}
   }
   @media (prefers-reduced-motion:reduce){
