@@ -72,6 +72,7 @@
   .view.on{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
 
   /* ── stage ── */
+  .stage-col{display:contents}
   .stage-wrap{flex:0 0 auto;padding:8px 10px 0;transition:height .3s ease,opacity .25s ease}
   .stage{
     position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/2;max-height:36dvh;
@@ -117,6 +118,7 @@
   .stage-cap .d i:nth-child(2){animation-delay:.15s}
   .stage-cap .d i:nth-child(3){animation-delay:.3s}
 
+  .roster{display:none}
   .expand-bar{
     flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:4px;width:100%;
     border:0;background:none;font:inherit;font-size:10px;font-weight:800;color:#A28BB0;cursor:pointer;
@@ -448,6 +450,23 @@
     .chat{margin:0;border-radius:24px;max-height:100%}
     .sc{width:18%}
     .sc[data-p="moa"]{width:19.5%}
+    .stage-col{display:flex;flex-direction:column;min-height:0}
+    .stage-col .stage-wrap{flex:1 1 auto;min-height:0;padding:0}
+    .roster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:10px}
+    .roster button{
+      display:flex;align-items:center;gap:8px;font:inherit;text-align:left;cursor:pointer;background:#fff;
+      border:1.5px solid #F0E8F7;border-radius:16px;padding:9px 10px;box-shadow:0 3px 10px rgba(95,70,120,.06);
+      transition:transform .12s ease,border-color .18s ease,box-shadow .18s ease;min-width:0;
+    }
+    .roster button:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(95,70,120,.10)}
+    .roster button.on{border-color:#F5C9DF;box-shadow:0 0 0 3px rgba(240,51,127,.07)}
+    .roster .rb{width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;font-size:14px;border:2px solid #fff;box-shadow:0 2px 6px rgba(90,70,120,.16)}
+    .roster button[data-t="pickle"] .rb{background:linear-gradient(160deg,#DFF6E6,#BDEBCE)}
+    .roster button[data-t="moa"] .rb{background:linear-gradient(160deg,#FFEBD8,#FFD6B3)}
+    .roster button[data-t="muse"] .rb{background:linear-gradient(160deg,#EEE4FF,#DCCBFA)}
+    .roster .rt2{min-width:0}
+    .roster b{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap}
+    .roster i{display:block;font-style:normal;font-size:9.5px;color:#9C8FA8;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
     #viewOffice{padding:0 18px 22px}
   }
   @media (min-width:1200px){
@@ -478,6 +497,7 @@
 
   <!-- ── 회의실 뷰 ── -->
   <section class="view on" id="viewMeeting">
+    <div class="stage-col">
     <div class="stage-wrap" id="stageWrap">
       <div class="stage" id="stage">
         <img src="meeting-bg.jpg" alt="파스텔 3D 원탁 회의실">
@@ -489,6 +509,12 @@
       </div>
     </div>
     <button class="expand-bar" id="expandBtn" type="button">▲ 위로 올려 채팅창 크게 보기</button>
+    <div class="roster" id="roster">
+      <button type="button" data-t="pickle" class=""><span class="rb">🥒</span><span class="rt2"><b>피클</b><i>실무 · 일정 · 팩트체크</i></span></button>
+      <button type="button" data-t="moa"><span class="rb">🤖</span><span class="rt2"><b>모아</b><i>논리 · 구조 · 리서치</i></span></button>
+      <button type="button" data-t="muse"><span class="rb">✨</span><span class="rt2"><b>뮤즈</b><i>감성 · 카피 · 트렌드</i></span></button>
+    </div>
+    </div>
 
     <div class="chat">
       <div class="chat-thread" id="chatThread"></div>
@@ -1737,12 +1763,21 @@ function bindUI() {
   $('expandBtn').addEventListener('click', toggleExpand);
   $('plusBtn').addEventListener('click', openNoteSheet);
 
+  const pickTarget = (t) => {
+    state.target = t;
+    document.querySelectorAll('#whoChips .wchip').forEach(c => c.classList.toggle('on', c.dataset.t === t));
+    document.querySelectorAll('#roster button').forEach(c => c.classList.toggle('on', c.dataset.t === t));
+    const ph = { all: '메시지나 주제를 입력하세요...', pickle: '피클에게 물어보기…', moa: '모아에게 물어보기…', muse: '뮤즈에게 물어보기…', debate: '토론 주제를 던져 보세요…' };
+    $('meetInput').placeholder = ph[t] || ph.all;
+  };
   $('whoChips').addEventListener('click', e => {
     const b = e.target.closest('[data-t]'); if (!b || state.busy) return;
-    state.target = b.dataset.t;
-    document.querySelectorAll('#whoChips .wchip').forEach(c => c.classList.toggle('on', c === b));
-    const ph = { all: '메시지나 주제를 입력하세요...', pickle: '피클에게 물어보기…', moa: '모아에게 물어보기…', muse: '뮤즈에게 물어보기…', debate: '토론 주제를 던져 보세요…' };
-    $('meetInput').placeholder = ph[state.target] || ph.all;
+    pickTarget(b.dataset.t);
+  });
+  $('roster').addEventListener('click', e => {
+    const b = e.target.closest('[data-t]'); if (!b || state.busy) return;
+    pickTarget(b.dataset.t);
+    $('meetInput').focus();
   });
 
   const input = $('meetInput');
