@@ -644,6 +644,7 @@ function attach(roomId) {
   unsubs.forEach(u => { try { u(); } catch (e) { } }); unsubs = [];
   agentEls.forEach(el => el.remove()); agentEls.clear();
   state.agents = {}; state.messages = []; selectedId = null;
+  renderAgents(); renderMembers(); renderChat(); renderNotes(); renderSticky();
   const base = 'rooms/' + roomId;
 
   unsubs.push(onValue(dbref(db, '.info/connected'), s => {
@@ -715,7 +716,7 @@ function updateAgentEl(el, id, a) {
 
 function renderAgents() {
   const layer = $('agentLayer'); if (!layer) return;
-  Object.keys(agentEls).forEach(id => { if (!state.agents[id]) { agentEls.get(id).remove(); agentEls.delete(id); } });
+  Array.from(agentEls.keys()).forEach(id => { if (!state.agents[id]) { agentEls.get(id).remove(); agentEls.delete(id); } });
   Object.keys(state.agents).forEach(id => {
     let el = agentEls.get(id);
     if (!el) { el = buildAgentEl(id); agentEls.set(id, el); layer.appendChild(el); }
