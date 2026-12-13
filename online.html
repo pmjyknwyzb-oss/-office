@@ -316,7 +316,7 @@
             <rect x="9" y="9" width="982" height="682" rx="20" fill="url(#pPlank)" opacity=".5"/>
 
             <!-- 회의실 -->
-            <rect x="40" y="40" width="360" height="230" rx="18" fill="#FBF4E8" opacity=".93" stroke="#DDEAE3" stroke-width="3"/>
+            <rect x="40" y="40" width="360" height="230" rx="18" fill="#FBF4E8" opacity=".93" stroke="#E7DCCB" stroke-width="3"/>
             <text x="58" y="70" fill="#B49B85" font-size="13" font-weight="800" letter-spacing=".8">회의실</text>
             <ellipse cx="220" cy="160" rx="88" ry="52" fill="url(#gTable)" filter="url(#fSoft)"/>
             <ellipse cx="220" cy="160" rx="58" ry="31" fill="#FBF0DD" opacity=".55"/>
@@ -858,6 +858,8 @@ function openAgentSheet(id) {
     try {
       await moveAgent(id, spot[0], spot[1], key);
       Array.from(document.querySelectorAll('#shZones .chip')).forEach(c => c.classList.toggle('on', c === b));
+      const sub = $('sheet').querySelector('.sheet-head span');
+      if (sub) sub.textContent = (a.role || '') + ' · ' + ZONES[key].label;
       toast((a.name || id) + ' → ' + ZONES[key].label);
     } catch (err) { toast('이동 실패: ' + err.message); }
   });
