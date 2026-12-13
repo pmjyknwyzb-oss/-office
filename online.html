@@ -476,7 +476,7 @@ const db = getDatabase(firebaseApp);
 /* 4개 공간 — 좌표계는 1000×700(가로·세로 비율 좌표) */
 const ZONES = {
   ceo:     { label: '대표실',    emoji: '👑', box: [130, 245, 400, 350], spots: [[250, 300], [330, 315], [200, 320]] },
-  desk:    { label: '비서실',    emoji: '💻', box: [380, 235, 700, 450], spots: [[430, 330], [538, 372], [643, 414]] },
+  desk:    { label: '비서실',    emoji: '💻', box: [380, 235, 700, 450], spots: [[430, 330], [538, 372], [618, 388]] },
   meeting: { label: '회의실',    emoji: '🪑', box: [120, 380, 470, 545], spots: [[170, 455], [330, 470], [250, 510]] },
   lounge:  { label: '휴게공간',  emoji: '🌿', box: [640, 300, 995, 640], spots: [[730, 430], [860, 400], [800, 500]] }
 };
@@ -486,7 +486,7 @@ const DEFAULT_AGENTS = {
   sangi:  { name: '상이', emoji: '👑', role: '대표 · 블로그 3개 운영', status: '열일 중', color: '#C98F5F', zone: 'ceo', x: 250, y: 300, kind: 'human' },
   pickle: { name: '피클', emoji: '🥒', role: 'AI 비서 · 일정·초안·블로그', status: '열일 중', color: '#4E9F6B', zone: 'desk', x: 430, y: 330, kind: 'ai' },
   gpt:    { name: '모아', emoji: '🤖', role: '아이디어 · 리서치 (GPT)', status: '대기 중', color: '#5B8DEF', zone: 'desk', x: 538, y: 372, kind: 'ai' },
-  muse:   { name: '뮤즈', emoji: '✨', role: '감성 · 카피라이팅', status: '휴식 중', color: '#B07CE8', zone: 'desk', x: 643, y: 414, kind: 'ai' }
+  muse:   { name: '뮤즈', emoji: '✨', role: '감성 · 카피라이팅', status: '휴식 중', color: '#B07CE8', zone: 'desk', x: 618, y: 388, kind: 'ai' }
 };
 
 const STATUS_PRESETS = ['열일 중', '아이디어 정리', '회의 중', '집중 모드', '대기 중', '휴식 중', '자리 비움'];
