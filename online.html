@@ -644,7 +644,9 @@ function attach(roomId) {
   unsubs.forEach(u => { try { u(); } catch (e) { } }); unsubs = [];
   agentEls.forEach(el => el.remove()); agentEls.clear();
   state.agents = {}; state.messages = []; selectedId = null;
-  renderAgents(); renderMembers(); renderChat(); renderNotes(); renderSticky();
+  $('chatLog').innerHTML = '<div class="empty">불러오는 중…</div>';
+  $('noteList').innerHTML = '<div class="empty">불러오는 중…</div>';
+  renderAgents(); renderMembers();
   const base = 'rooms/' + roomId;
 
   unsubs.push(onValue(dbref(db, '.info/connected'), s => {
