@@ -918,6 +918,8 @@ function buildPrompt(who, topic, opts) {
       parts.push('[요청] 위 토론을 3문장 이내로 정리하고, 오늘 바로 할 일 2가지를 제시해. 다른 멤버 이름을 한 번 이상 언급해.');
     } else if (o.mode === 'debate') {
       parts.push('[요청] 위 발언 중 최소 하나에 동의하고, 하나에는 반박하거나 보완해. 4문장 이내로 쓰고 상대 이름을 언급해.');
+    } else if (o.mode === 'relay') {
+      parts.push('[요청] ' + topic + '\n앞선 발언과 겹치지 않게, 네 전문 영역에서 다른 각도 하나를 더해. 3문장 이내.');
     } else {
       parts.push('[요청] ' + topic);
     }
@@ -1059,12 +1061,13 @@ async function speakOne(who, topic, opts) {
 
   let text = '', model = '';
   let failed = '';
-  if (AI.live) {
+  if (AI.live && !AI._broken) {
     try {
       const r = await aiCall(who, buildPrompt(who, topic, opts));
       text = r.text; model = r.model;
     } catch (e) {
       failed = e.message || String(e);
+      if (/API_KEY|api key|401|403|PERMISSION|invalid/i.test(failed)) AI._broken = true;
     }
   } else {
     await sleep(500 + Math.random() * 650);
@@ -1446,11 +1449,12 @@ function openSettings() {
     AI.openai = ($('kOpenai').value || '').trim();
     AI.geminiModel = $('mGemini').value;
     AI.openaiModel = $('mOpenai').value;
+    AI._broken = false;
     AI.save(); updateAiLine(); closeSheet();
     toast(AI.live ? '저장했어요 · 이제 진짜 AI가 답해요 ✨' : '체험 모드로 저장했어요');
   });
   $('clearKeys').addEventListener('click', () => {
-    AI.gemini = ''; AI.openai = ''; AI.save(); updateAiLine(); closeSheet();
+    AI.gemini = ''; AI.openai = ''; AI._broken = false; AI.save(); updateAiLine(); closeSheet();
     toast('체험 모드로 돌아왔어요');
   });
   $('checkKeys').addEventListener('click', async () => {
@@ -1462,7 +1466,7 @@ function openSettings() {
     const btn = $('checkKeys'); btn.disabled = true; btn.textContent = '확인 중…';
     try {
       const r = await aiCall('pickle', '연결 확인입니다. "연결됐어요"라고만 답해 주세요.');
-      AI.save(); updateAiLine();
+      AI._broken = false; AI.save(); updateAiLine();
       toast('✅ ' + labelOf(r.model) + ' 연결 확인됨 · 저장했어요');
     } catch (e) {
       Object.assign(AI, prev);
