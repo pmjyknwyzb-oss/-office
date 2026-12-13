@@ -450,8 +450,8 @@
     .chat{margin:0;border-radius:24px;max-height:100%}
     .sc{width:18%}
     .sc[data-p="moa"]{width:19.5%}
-    .stage-col{display:flex;flex-direction:column;min-height:0}
-    .stage-col .stage-wrap{flex:1 1 auto;min-height:0;padding:0}
+    .stage-col{display:flex;flex-direction:column;justify-content:center;min-height:0;gap:2px}
+    .stage-col .stage-wrap{flex:0 0 auto;min-height:0;padding:0}
     .roster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:10px}
     .roster button{
       display:flex;align-items:center;gap:8px;font:inherit;text-align:left;cursor:pointer;background:#fff;
@@ -968,9 +968,9 @@ const VOICE = {
 };
 
 const DEBATE = {
-  pickle: (prev, t) => `${prev.name} 의견 방향은 맞아요. 다만 기준을 정하는 데 시간을 다 쓰면 오늘 아무것도 못 합니다. 저는 '오늘 15분 안에 되는 것'부터 하고, 나머지는 내일 오전으로 넘기자고 봐요.`,
-  moa: (prev, t) => `${prev.name} 말에 절반은 동의합니다 — 방향은 맞아요. 다만 근거가 감각에 기대고 있어요. 검색 수요와 경쟁 글의 빈틈, 이 두 숫자 없이 정하면 다음 주에 같은 고민을 반복합니다.`,
-  muse: (prev, t) => `${prev.name}처럼 정리하면 읽는 사람은 편해요. 대신 첫 문장이 너무 정직하면 아무도 안 읽어요. 그 앞에 사람 냄새 나는 한 줄을 제가 얹어 볼게요.`
+  pickle: (pn, t) => `${pn} 의견 방향은 맞아요. 다만 기준을 정하는 데 시간을 다 쓰면 오늘 아무것도 못 합니다. 저는 '오늘 15분 안에 되는 것'부터 하고, 나머지는 내일 오전으로 넘기자고 봐요.`,
+  moa: (pn, t) => `${pn} 말에 절반은 동의합니다 — 방향은 맞아요. 다만 근거가 감각에 기대고 있어요. 검색 수요와 경쟁 글의 빈틈, 이 두 숫자 없이 정하면 다음 주에 같은 고민을 반복합니다.`,
+  muse: (pn, t) => `${pn}처럼 정리하면 읽는 사람은 편해요. 대신 첫 문장이 너무 정직하면 아무도 안 읽어요. 그 앞에 사람 냄새 나는 한 줄을 제가 얹어 볼게요.`
 };
 
 function demoReply(who, topic, opts) {
@@ -982,7 +982,7 @@ function demoReply(who, topic, opts) {
     const names = played.length ? played.map(s => PERSONAS[s.who].name).join('·') + ' ' : '';
     return `토론 정리합니다. ${names}셋 다 '기준을 먼저 정하자'에 모였어요. 실무 결론은 ① 오늘 15분: 기준 한 줄 ② 내일 오전: '${t}' 초안 ③ 이번 주: 발행·공유. 제가 이 순서로 초안실에 올려 둘게요.`;
   }
-  if (o.mode === 'debate' && prev) return DEBATE[who](prev, t);
+  if (o.mode === 'debate' && prev) return DEBATE[who](PERSONAS[prev.who] ? PERSONAS[prev.who].name : '앞사람', t);
   const cat = detectCat(topic);
   const f = (VOICE[who] && VOICE[who][cat]) || VOICE[who].etc;
   return f(t);
