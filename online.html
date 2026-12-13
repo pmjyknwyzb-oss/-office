@@ -304,7 +304,7 @@
   .foot{text-align:center;font-size:10px;color:#B6A9C1;padding:20px 0 4px;line-height:1.7}
 
   @media (max-width:520px){
-    .agent .av{width:50px}
+    .agent .av{width:46px}
     .agent .tag{padding:2px 6px 2px 4px;gap:3px}
     .agent .tag b{font-size:9.5px;max-width:78px}
     .agent .tag span{font-size:8px;max-width:58px;padding:1px 4px}
@@ -349,7 +349,7 @@
       <div class="map-card" id="mapCard" aria-label="3D 루프탑 사무실">
         <img id="mapBg" src="online-office-bg.jpg" alt="한강이 보이는 3D 루프탑 사무실">
         <div class="zlabel" style="left:13.5%;top:28.5%">👑 대표실</div>
-        <div class="zlabel" style="left:68%;top:30%">💻 비서실</div>
+        <div class="zlabel" style="left:50%;top:25.5%">💻 비서실</div>
         <div class="zlabel" style="left:26%;top:78%">🪑 회의실</div>
         <div class="zlabel" style="left:84%;top:57%">🌿 휴게공간</div>
         <div class="sticky-layer" id="stickyLayer" style="left:9.6%;top:18.4%;width:11%;height:12.4%"></div>
@@ -475,18 +475,18 @@ const db = getDatabase(firebaseApp);
 
 /* 4개 공간 — 좌표계는 1000×700(가로·세로 비율 좌표) */
 const ZONES = {
-  ceo:     { label: '대표실',    emoji: '👑', box: [130, 245, 400, 350], spots: [[250, 300], [330, 315], [200, 320]] },
-  desk:    { label: '비서실',    emoji: '💻', box: [380, 235, 700, 450], spots: [[430, 330], [538, 372], [618, 388]] },
+  ceo:     { label: '대표실',    emoji: '👑', box: [130, 250, 400, 360], spots: [[240, 315], [330, 330], [190, 325]] },
+  desk:    { label: '비서실',    emoji: '💻', box: [380, 235, 700, 450], spots: [[400, 322], [530, 368], [660, 414]] },
   meeting: { label: '회의실',    emoji: '🪑', box: [120, 380, 470, 545], spots: [[170, 455], [330, 470], [250, 510]] },
   lounge:  { label: '휴게공간',  emoji: '🌿', box: [640, 300, 995, 640], spots: [[730, 430], [860, 400], [800, 500]] }
 };
 const ZONE_KEYS = Object.keys(ZONES);
 
 const DEFAULT_AGENTS = {
-  sangi:  { name: '상이', emoji: '👑', role: '대표 · 블로그 3개 운영', status: '열일 중', color: '#C98F5F', zone: 'ceo', x: 250, y: 300, kind: 'human' },
-  pickle: { name: '피클', emoji: '🥒', role: 'AI 비서 · 일정·초안·블로그', status: '열일 중', color: '#4E9F6B', zone: 'desk', x: 430, y: 330, kind: 'ai' },
-  gpt:    { name: '모아', emoji: '🤖', role: '아이디어 · 리서치 (GPT)', status: '대기 중', color: '#5B8DEF', zone: 'desk', x: 538, y: 372, kind: 'ai' },
-  muse:   { name: '뮤즈', emoji: '✨', role: '감성 · 카피라이팅', status: '휴식 중', color: '#B07CE8', zone: 'desk', x: 618, y: 388, kind: 'ai' }
+  sangi:  { name: '상이', emoji: '👑', role: '대표 · 블로그 3개 운영', status: '열일 중', color: '#C98F5F', zone: 'ceo', x: 240, y: 315, kind: 'human' },
+  pickle: { name: '피클', emoji: '🥒', role: 'AI 비서 · 일정·초안·블로그', status: '열일 중', color: '#4E9F6B', zone: 'desk', x: 400, y: 322, kind: 'ai' },
+  gpt:    { name: '모아', emoji: '🤖', role: '아이디어 · 리서치 (GPT)', status: '대기 중', color: '#5B8DEF', zone: 'desk', x: 530, y: 368, kind: 'ai' },
+  muse:   { name: '뮤즈', emoji: '✨', role: '감성 · 카피라이팅', status: '휴식 중', color: '#B07CE8', zone: 'desk', x: 660, y: 414, kind: 'ai' }
 };
 
 const STATUS_PRESETS = ['열일 중', '아이디어 정리', '회의 중', '집중 모드', '대기 중', '휴식 중', '자리 비움'];
@@ -1059,7 +1059,7 @@ function refreshConnect() {
   $('exAgent').textContent =
     'PATCH ' + BASE + '/rooms/' + room + '/agents/gpt.json\n' +
     'Content-Type: application/json\n\n' +
-    '{\n  "name": "모아",\n  "emoji": "🤖",\n  "role": "아이디어·리서치 (GPT)",\n  "status": "열일 중",\n  "zone": "desk",\n  "x": 538,\n  "y": 372,\n  "seen": {".sv": "timestamp"}\n}';
+    '{\n  "name": "모아",\n  "emoji": "🤖",\n  "role": "아이디어·리서치 (GPT)",\n  "status": "열일 중",\n  "zone": "desk",\n  "x": 530,\n  "y": 368,\n  "seen": {".sv": "timestamp"}\n}';
   $('exMessage').textContent =
     'POST ' + BASE + '/rooms/' + room + '/messages.json\n' +
     'Content-Type: application/json\n\n' +
@@ -1080,7 +1080,7 @@ function promptFor(who) {
   const emoji = isGpt ? '🤖' : '✨';
   const role = isGpt ? '아이디어 · 리서치 (GPT)' : '감성 · 카피라이팅';
   const zone = isGpt ? 'desk' : 'lounge';
-  const x = isGpt ? 538 : 730, y = isGpt ? 372 : 430;
+  const x = isGpt ? 530 : 730, y = isGpt ? 368 : 430;
   return [
     '[온라인 에이전트 사무실 · ' + nameShort + ' 출근 안내]',
     '',
@@ -1193,7 +1193,7 @@ async function rest(method, path, body) {
 }
 async function testGptIn() {
   await rest('PATCH', '/rooms/' + state.room + '/agents/gpt.json', {
-    name: '모아', emoji: '🤖', role: '아이디어 · 리서치 (GPT)', status: '열일 중', zone: 'desk', x: 538, y: 372, seen: { '.sv': 'timestamp' }
+    name: '모아', emoji: '🤖', role: '아이디어 · 리서치 (GPT)', status: '열일 중', zone: 'desk', x: 530, y: 368, seen: { '.sv': 'timestamp' }
   });
 }
 async function testGptStatus() {
