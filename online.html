@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#FAF6F0">
+<meta name="theme-color" content="#FBFAFE">
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,133 +14,183 @@
 <title>온라인 에이전트 사무실 · 상이님</title>
 <style>
   :root{
-    --cream:#FAF6F0; --card:#FFFDFA; --brown:#7C4D2B; --brown-deep:#5B3C25;
-    --ink:#3E2C22; --muted:#9A8577; --line:#EFE2D2; --line-soft:#F5EBDF;
-    --accent:#C98F5F; --green:#4E9F6B; --green-soft:#EAF5EC;
-    --shadow:0 10px 26px rgba(124,77,43,.10); --shadow-sm:0 4px 12px rgba(124,77,43,.08);
+    --bg:#FBFAFE; --bg2:#F4F0FB;
+    --cream:#FBF3E2; --cream-2:#FDF7EA; --card:#FFFFFF;
+    --ink:#3B2A1F; --ink-2:#5B4A3E; --muted:#9C8B7E; --muted-2:#B3A49A;
+    --line:#EDE6F1; --line-warm:#F1E3CD;
+    --accent:#C98F5F; --accent-2:#8C5A34; --brown:#7C4D2B;
+    --green:#4E9F6B; --green-soft:#EAF5EC; --purple:#8E6FC4;
+    --shadow:0 12px 30px rgba(80,60,110,.10); --shadow-sm:0 4px 14px rgba(80,60,110,.07);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
-    background:radial-gradient(120% 70% at 50% 0%, #F4E9DA 0%, #EADCC9 45%, #E1D2BE 100%);
-    background-attachment:fixed;
-    color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;
+    background:linear-gradient(180deg,#FDFCFF 0%,#F8F5FD 38%,#F3EEFA 100%);
+    background-attachment:fixed;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:1140px;margin:0 auto;padding:0 14px calc(34px + env(safe-area-inset-bottom))}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 14px calc(30px + env(safe-area-inset-bottom))}
 
   /* ── header ── */
-  .top{display:flex;align-items:center;gap:11px;padding:16px 2px 10px}
+  .hdr{display:flex;align-items:center;gap:10px;padding:14px 2px 8px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
   .logo{
-    width:46px;height:46px;flex:0 0 46px;border-radius:16px;display:grid;place-items:center;font-size:23px;
-    background:linear-gradient(160deg,#FFF6E6,#F6E7CE);border:1px solid #EEDCC2;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 3px 8px rgba(160,115,65,.14);
+    width:38px;height:38px;flex:0 0 38px;border-radius:13px;display:grid;place-items:center;font-size:19px;
+    background:linear-gradient(160deg,#FFF8EC,#F7E9D2);border:1px solid #EFE0C8;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 3px 8px rgba(160,115,65,.13);
   }
-  .brand{min-width:0;flex:1}
-  .brand h1{margin:0;font-size:19px;letter-spacing:-.5px;font-weight:800;color:#33241B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .brand p{margin:3px 0 0;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand .bt{min-width:0}
+  .brand .bt b{display:block;font-size:14px;font-weight:800;color:#3B2A1F;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand .bt span{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .dot{width:6px;height:6px;border-radius:50%;background:#CBBBA9;display:inline-block;flex:0 0 6px}
   .dot.on{background:var(--green);animation:pulse 2.6s ease-in-out infinite}
-  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
-  .badge-live{
-    font:inherit;font-size:11.5px;font-weight:800;color:#2E7D4F;cursor:pointer;
-    background:var(--green-soft);border:1px solid #D3E9D8;padding:8px 11px;border-radius:999px;
-    display:flex;align-items:center;gap:5px;white-space:nowrap;
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.78)}}
+  .hdr-act{display:flex;align-items:center;gap:6px}
+  .pill{
+    font:inherit;font-size:11px;font-weight:800;cursor:pointer;border-radius:999px;padding:8px 11px;
+    border:1px solid var(--line);background:#fff;color:#7C6A5C;display:flex;align-items:center;gap:5px;
+    box-shadow:var(--shadow-sm);white-space:nowrap;
   }
-  .badge-live:active{transform:scale(.97)}
-  .badge-live b{font-weight:800}
+  .pill:active{transform:scale(.97)}
+  .pill.live{color:#2E7D4F;background:var(--green-soft);border-color:#D9EBDE}
 
   /* ── layout ── */
-  .grid{display:grid;gap:14px;margin-top:6px}
-  .col{display:grid;gap:14px;align-content:start;min-width:0}
-  .grid>.col>*{min-width:0}
-  @media (min-width:980px){
-    .grid{grid-template-columns:minmax(0,1.42fr) minmax(320px,1fr);align-items:start}
+  .layout{display:grid;gap:14px;margin-top:2px}
+  .col-main{display:grid;gap:12px;align-content:start;min-width:0}
+  .col-side{display:grid;gap:14px;align-content:start;min-width:0}
+  @media (min-width:1000px){
+    .layout{grid-template-columns:minmax(0,620px) minmax(0,1fr);align-items:start;gap:18px}
   }
   .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow-sm);min-width:0}
   .sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 10px}
-  .sec-title h2{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.3px;color:#3B2A1F;display:flex;align-items:center;gap:6px}
+  .sec-title h2{margin:0;font-size:14px;font-weight:800;letter-spacing:-.3px;color:#3B2A1F;display:flex;align-items:center;gap:5px}
   .sec-title span{font-size:10.5px;color:var(--muted);white-space:nowrap}
+
+  /* ── hero + stats ── */
+  .hero{
+    margin:6px 2px 0;font-size:clamp(19px,5vw,25px);font-weight:800;letter-spacing:-.9px;color:#3A2A20;line-height:1.28;
+  }
+  .hero b{color:#7C4D2B;font-weight:800}
+  .hero small{display:block;font-size:11px;font-weight:600;color:var(--muted-2);letter-spacing:-.1px;margin-top:3px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:9px}
+  .stat{
+    background:var(--cream);border:1px solid #F6EAD3;border-radius:17px;padding:10px 4px 9px;text-align:center;
+    box-shadow:0 2px 6px rgba(150,110,60,.05);min-width:0;
+  }
+  .stat b{display:block;font-size:20px;font-weight:800;color:#3E2C22;letter-spacing:-.8px;line-height:1.15;font-variant-numeric:tabular-nums}
+  .stat span{display:block;font-size:10px;font-weight:700;color:#8C7767;margin-top:2px;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:400px){ .stat b{font-size:17px} .stat span{font-size:9px} .stats{gap:5px} }
 
   /* ── map ── */
   .map-card{
-    position:relative;border-radius:22px;overflow:hidden;border:1px solid #EBDCC9;min-width:0;
-    box-shadow:var(--shadow);background:#F5EBDD;touch-action:manipulation;cursor:crosshair;
+    position:relative;border-radius:22px;overflow:hidden;border:1px solid #EBE2F1;min-width:0;
+    box-shadow:var(--shadow);background:#F3ECF8;aspect-ratio:1402 / 1122;touch-action:manipulation;cursor:crosshair;
+    margin-top:2px;
   }
-  .map-card svg{display:block;width:100%;max-width:100%;height:auto;user-select:none;-webkit-user-drag:none}
-  .map-card::after{content:"";position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);pointer-events:none}
+  .map-card>img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+  .map-card::after{content:"";position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);pointer-events:none}
+  .zlabel{
+    position:absolute;transform:translate(-50%,-50%);background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.9);
+    color:#6C5B78;font-size:9px;font-weight:800;letter-spacing:-.2px;padding:2px 6px;border-radius:999px;
+    pointer-events:none;box-shadow:0 2px 6px rgba(80,60,110,.12);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+    white-space:nowrap;opacity:.94;z-index:3;
+  }
   .agent-layer,.sticky-layer{position:absolute;inset:0;pointer-events:none}
+  .agent-layer{z-index:4}
 
   .agent{
-    position:absolute;transform:translate(-50%,-50%);border:0;background:none;padding:0;font:inherit;
-    cursor:pointer;z-index:4;display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:auto;
+    position:absolute;transform:translate(-50%,-100%);border:0;background:none;padding:0;font:inherit;
+    cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:auto;
     transition:left .9s cubic-bezier(.22,.9,.3,1), top .9s cubic-bezier(.22,.9,.3,1);
   }
   .agent .av{
-    width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:19px;position:relative;
+    width:54px;line-height:0;
+    filter:drop-shadow(0 0 .7px #fff) drop-shadow(0 0 .7px #fff) drop-shadow(0 0 .7px #fff) drop-shadow(0 2px 3px rgba(80,50,30,.28));
+    transition:transform .16s ease;
+  }
+  .agent .av svg{display:block;width:100%;height:auto}
+  .agent .av.emo{
+    width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:17px;line-height:1;
     background:linear-gradient(160deg,#FFFDF9,#F7ECDC);border:2px solid var(--c,#C98F5F);
-    box-shadow:0 6px 14px rgba(96,63,37,.22),inset 0 1px 0 #fff;
+    filter:drop-shadow(0 4px 8px rgba(96,63,37,.24));box-shadow:inset 0 1px 0 #fff;
   }
-  .agent .av::after{
-    content:"";position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;border-radius:50%;
-    background:#CBBBA9;border:2px solid #FFFDF9;
-  }
-  .agent.online .av::after{background:var(--green)}
   .agent .tag{
-    display:flex;flex-direction:column;align-items:center;line-height:1.15;max-width:104px;
-    background:rgba(255,253,249,.96);border:1px solid #EADCC9;border-radius:10px;padding:2px 7px;
-    box-shadow:0 3px 8px rgba(96,63,37,.14);
+    display:flex;align-items:center;gap:4px;line-height:1.1;
+    background:rgba(255,255,255,.97);border:1.5px solid #fff;border-radius:999px;padding:2px 7px 2px 5px;
+    box-shadow:0 3px 9px rgba(80,60,110,.18);
   }
-  .agent .tag b{font-size:10.5px;font-weight:800;color:#4A3527;max-width:92px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .agent .tag span{font-size:9px;color:#9A8577;max-width:92px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .agent .tag b{display:flex;align-items:center;gap:2px;font-size:10.5px;font-weight:800;color:#40302A;max-width:96px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .agent .tag b i{font-style:normal;font-size:10px;line-height:1}
+  .agent .tag span{
+    font-size:8.5px;font-weight:800;color:#7C5A8E;background:#F4EEFA;border-radius:999px;padding:1px 5px;
+    max-width:74px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
   .agent.sel{z-index:6}
-  .agent.sel .av{box-shadow:0 0 0 4px rgba(201,143,95,.3),0 6px 16px rgba(96,63,37,.26)}
-  .agent.sel .tag{border-color:#D8B78F;background:#FFF8EC}
+  .agent.sel .av{transform:scale(1.07)}
+  .agent.sel .tag{background:#FFF6E7;border-color:#F0D9B5}
+  .agent.walk .av{animation:bob .42s ease-in-out 2}
+  @keyframes bob{50%{transform:translateY(-4px)}}
   .agent .bubble{
-    position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%) translateY(4px);
+    position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%) translateY(4px);
     background:#FFFDF8;border:1px solid #E7D6C1;border-radius:14px;padding:7px 10px;
-    font-size:11px;line-height:1.45;color:#4A3527;text-align:left;width:max-content;max-width:180px;
+    font-size:11px;line-height:1.45;color:#4A3527;text-align:left;width:max-content;max-width:190px;
     box-shadow:0 8px 18px rgba(96,63,37,.18);opacity:0;pointer-events:none;
-    transition:opacity .22s ease,transform .22s ease;word-break:keep-all;
+    transition:opacity .22s ease,transform .22s ease;word-break:keep-all;z-index:9;
   }
   .agent .bubble::after{
     content:"";position:absolute;left:50%;bottom:-5px;width:9px;height:9px;background:#FFFDF8;
     border-right:1px solid #E7D6C1;border-bottom:1px solid #E7D6C1;transform:translateX(-50%) rotate(45deg);
   }
   .agent.bub .bubble{opacity:1;transform:translateX(-50%) translateY(0)}
-  .agent.walk .av{animation:bob .42s ease-in-out 2}
-  @keyframes bob{50%{transform:translateY(-4px)}}
-  .sticky-layer{
-    display:flex;align-items:center;justify-content:center;gap:5%;overflow:hidden;
+  .sticky-layer{display:flex;align-items:center;justify-content:center;gap:6%;overflow:hidden;z-index:2}
+  .sticky{height:60%;aspect-ratio:1;border-radius:2px;box-shadow:0 2px 4px rgba(96,63,37,.22)}
+  .map-hint{display:flex;align-items:center;justify-content:center;gap:5px;margin:8px 0 0;font-size:10px;color:#A695B5;text-align:center;line-height:1.5}
+
+  /* ── status bar ── */
+  .sbar{background:#fff;border:1px solid var(--line);border-radius:20px;padding:11px 12px 12px;box-shadow:var(--shadow-sm);margin-top:10px}
+  .sbar-chips{display:flex;gap:6px;flex-wrap:wrap}
+  .sb-chip{
+    display:flex;align-items:center;gap:4px;background:#FBF8FF;border:1px solid #EDE7F5;border-radius:999px;
+    padding:6px 9px;font:inherit;font-size:10.5px;font-weight:700;color:#6E6276;cursor:pointer;text-decoration:none;
+    white-space:nowrap;
   }
-  .sticky{height:70%;aspect-ratio:1;border-radius:3px;box-shadow:0 2px 5px rgba(96,63,37,.18);transform:rotate(-3deg)}
-  .sticky:nth-child(2n){transform:rotate(3deg)}
-  .map-hint{display:flex;align-items:center;justify-content:center;gap:6px;margin:9px 0 0;font-size:10.5px;color:#A08C7C;text-align:center;line-height:1.5}
+  .sb-chip span{color:#8F8199;font-weight:700}
+  .sb-chip b{color:#4A3A55;font-weight:800;font-variant-numeric:tabular-nums}
+  .sb-chip:active{transform:scale(.97)}
+  .sbar-sync{display:flex;align-items:center;gap:5px;font-size:10px;color:#A99BB6;margin:9px 1px 0;font-weight:700}
+  .sbar-sync b{color:#7A6A88;font-weight:800}
+  .sbar-roles{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;padding-top:10px;border-top:1px dashed #EFEAF6}
+  .role-chip{
+    display:flex;align-items:center;gap:4px;background:#FFFDF8;border:1px solid #F0E6D6;border-radius:999px;
+    padding:5px 9px;font:inherit;font-size:10.5px;font-weight:800;color:#5A4636;cursor:pointer;white-space:nowrap;
+  }
+  .role-chip i{font-style:normal;font-size:11px;line-height:1}
+  .role-chip em{font-style:normal;font-size:9.5px;font-weight:700;color:#A99B8C}
+  .role-chip:active{transform:scale(.97)}
 
   /* ── members ── */
   .mrows{display:grid;gap:7px}
   .mrow{
     display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;cursor:pointer;
-    background:#FFFCF8;border:1px solid var(--line);border-radius:15px;padding:8px 10px;transition:transform .12s ease;
+    background:#FFFCF8;border:1px solid var(--line);border-radius:15px;padding:7px 10px;transition:transform .12s ease;
   }
   .mrow:active{transform:scale(.99)}
-  .mrow .ava{width:32px;height:32px;flex:0 0 32px;border-radius:11px;display:grid;place-items:center;font-size:16px;background:#FBF0E0;border:1px solid #F0DFC8;position:relative}
-  .mrow .ava i{position:absolute;right:-2px;bottom:-2px;width:9px;height:9px;border-radius:50%;background:#CBBBA9;border:2px solid #FFFCF8}
-  .mrow.online .ava i{background:var(--green)}
+  .mrow .ava{width:34px;height:34px;flex:0 0 34px;border-radius:11px;display:grid;place-items:center;background:#F7F2FC;border:1px solid #ECE4F6;position:relative;overflow:hidden}
+  .mrow .ava svg{width:28px;height:auto;display:block}
+  .mrow .ava.emo{font-size:16px}
+  .mrow .ava::after{content:"";position:absolute;right:0;bottom:0;width:9px;height:9px;border-radius:50%;background:#CBBBA9;border:2px solid #FFFCF8;z-index:1}
+  .mrow.online .ava::after{background:var(--green)}
   .mrow .txt{flex:1;min-width:0}
-  .mrow .txt b{display:block;font-size:12.5px;color:#3E2C22;font-weight:800;line-height:1.25}
+  .mrow .txt b{display:flex;align-items:center;gap:4px;font-size:12.5px;color:#3E2C22;font-weight:800;line-height:1.25}
   .mrow .txt small{display:block;font-size:10.5px;color:#95806F;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .mrow .st{font-size:10px;font-weight:800;color:#8A5A33;background:#FBF0E0;border:1px solid #F1E0C9;padding:3px 8px;border-radius:999px;white-space:nowrap}
-  .mrow .me{font-size:9px;font-weight:800;color:#2E7D4F;background:#F3FAF4;border:1px solid #DDEDE2;padding:2px 6px;border-radius:999px}
+  .mrow .me{font-size:9px;font-weight:800;color:#2E7D4F;background:#F3FAF4;border:1px solid #DDEDE2;padding:1px 6px;border-radius:999px}
 
   /* ── chat ── */
-  .chat-log{
-    display:flex;flex-direction:column;gap:8px;max-height:330px;min-height:120px;overflow-y:auto;
-    padding:2px 2px 4px;overscroll-behavior:contain;
-  }
+  .chat-log{display:flex;flex-direction:column;gap:8px;max-height:330px;min-height:110px;overflow-y:auto;padding:2px 2px 4px;overscroll-behavior:contain}
   .msg{display:flex;gap:8px;align-items:flex-start;animation:fade .25s ease}
   @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-  .msg .m-ava{width:28px;height:28px;flex:0 0 28px;border-radius:10px;display:grid;place-items:center;font-size:14px;background:#FBF0E0;border:1px solid #F0DFC8}
+  .msg .m-ava{width:28px;height:28px;flex:0 0 28px;border-radius:10px;display:grid;place-items:center;font-size:14px;background:#F7F2FC;border:1px solid #ECE4F6}
   .msg .m-body{min-width:0;flex:1;background:#FFFCF8;border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:7px 11px}
   .msg.me .m-body{background:#FDF4E7;border-color:#EFDCC3;border-radius:14px 4px 14px 14px}
   .msg.note .m-body{background:#FFFBEB;border-color:#F2E6BE}
@@ -164,9 +214,7 @@
 
   /* ── board ── */
   .notes{display:grid;gap:7px;max-height:240px;overflow-y:auto}
-  .note-item{
-    display:flex;gap:9px;align-items:flex-start;background:#FFFBEC;border:1px solid #F2E6BE;border-radius:13px;padding:8px 10px;
-  }
+  .note-item{display:flex;gap:9px;align-items:flex-start;background:#FFFBEC;border:1px solid #F2E6BE;border-radius:13px;padding:8px 10px}
   .note-item .ni-ava{font-size:14px;line-height:1.4}
   .note-item .ni-body{flex:1;min-width:0}
   .note-item .ni-text{font-size:11.5px;color:#5A4636;line-height:1.6;white-space:pre-wrap;word-break:break-word}
@@ -174,8 +222,8 @@
 
   /* ── connect ── */
   .lead{font-size:11.5px;color:#8A7464;line-height:1.65;margin:0 0 11px}
-  .kvline{display:flex;align-items:center;gap:8px;background:#FBF5EC;border:1px solid var(--line-soft);border-radius:12px;padding:8px 10px;margin-bottom:6px}
-  .kvline>span{font-size:9.5px;font-weight:800;color:#A08C7C;letter-spacing:.5px;flex:0 0 auto}
+  .kvline{display:flex;align-items:center;gap:8px;background:#FBF7FE;border:1px solid #EFE9F6;border-radius:12px;padding:8px 10px;margin-bottom:6px}
+  .kvline>span{font-size:9.5px;font-weight:800;color:#A08C9C;letter-spacing:.5px;flex:0 0 auto}
   .kvline code{flex:1;min-width:0;font-size:10px;color:#6B4A31;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .cp-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0 2px}
   .cp-actions .btn{font-size:11px;padding:9px 6px;text-align:center}
@@ -186,7 +234,7 @@
   details.acc[open] summary::before{content:"▾ "}
   details.acc[open] summary{border-bottom:1px dashed var(--line)}
   details.acc pre{
-    margin:9px 0;background:#FBF5EC;border:1px solid var(--line-soft);border-radius:11px;padding:9px 10px;
+    margin:9px 0;background:#FBF7FE;border:1px solid #EFE9F6;border-radius:11px;padding:9px 10px;
     font-size:9.5px;line-height:1.62;color:#6B4A31;overflow-x:auto;white-space:pre-wrap;word-break:break-all;
     font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
   }
@@ -216,29 +264,28 @@
   /* ── sheet ── */
   .sheet-wrap{position:fixed;inset:0;z-index:60;display:none}
   .sheet-wrap.open{display:block}
-  .sheet-bg{position:absolute;inset:0;background:rgba(58,38,24,.34);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);animation:fade .2s ease}
+  .sheet-bg{position:absolute;inset:0;background:rgba(48,32,58,.36);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);animation:fade .2s ease}
   .sheet{
     position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:min(440px,100%);max-height:86vh;overflow-y:auto;
-    background:linear-gradient(180deg,#FFFCF8,#FDF8F1);border-radius:26px 26px 0 0;border:1px solid var(--line);border-bottom:0;
-    padding:8px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -14px 40px rgba(70,45,27,.20);
+    background:linear-gradient(180deg,#FFFDFB,#FBF7FD);border-radius:26px 26px 0 0;border:1px solid var(--line);border-bottom:0;
+    padding:8px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -14px 40px rgba(60,40,80,.22);
     animation:up .3s cubic-bezier(.22,.9,.3,1);overscroll-behavior:contain;
   }
   @keyframes up{from{transform:translate(-50%,100%)}to{transform:translate(-50%,0)}}
-  .grab{width:40px;height:4px;border-radius:999px;background:#E4D3BF;margin:6px auto 14px}
+  .grab{width:40px;height:4px;border-radius:999px;background:#E4DDEB;margin:6px auto 14px}
   .sheet-head{display:flex;align-items:center;gap:10px;margin-bottom:2px}
-  .sheet-head .ava{width:38px;height:38px;flex:0 0 38px;border-radius:14px;display:grid;place-items:center;font-size:19px;background:#FBF0E0;border:1px solid #F0DFC8}
+  .sheet-head .ava{width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:grid;place-items:center;background:#F7F2FC;border:1px solid #ECE4F6;overflow:hidden}
+  .sheet-head .ava svg{width:36px;height:auto;display:block}
+  .sheet-head .ava.emo{font-size:20px}
   .sheet-head h3{margin:0;font-size:15.5px;font-weight:800;color:#33241B;letter-spacing:-.3px;display:flex;align-items:center;gap:6px}
   .sheet-head span{display:block;font-size:10.5px;color:#9A8577;margin-top:1px}
-  .sheet-sub{font-size:10.5px;color:#A08C7C;margin:14px 2px 7px;font-weight:800;letter-spacing:.3px}
+  .sheet-sub{font-size:10.5px;color:#A08C9C;margin:14px 2px 7px;font-weight:800;letter-spacing:.3px}
   .sheet textarea{
     width:100%;min-height:74px;resize:none;font:inherit;font-size:12.5px;color:var(--ink);border:1px solid var(--line);
     background:#FFFCF8;border-radius:13px;padding:10px 12px;line-height:1.55;
   }
   .sheet textarea:focus,.sheet input:focus{outline:none;border-color:#D8B78F;box-shadow:0 0 0 3px rgba(201,143,95,.13)}
-  .sheet input[type=text]{
-    width:100%;font:inherit;font-size:12.5px;color:var(--ink);border:1px solid var(--line);background:#FFFCF8;
-    border-radius:12px;padding:10px 12px;
-  }
+  .sheet input[type=text]{width:100%;font:inherit;font-size:12.5px;color:var(--ink);border:1px solid var(--line);background:#FFFCF8;border-radius:12px;padding:10px 12px}
   .sheet-actions{display:grid;gap:7px;margin-top:11px}
   .sheet-actions.two{grid-template-columns:1fr 1fr}
   .roomrow{display:flex;align-items:center;gap:9px;background:#FFFCF8;border:1px solid var(--line);border-radius:13px;padding:9px 11px;margin-bottom:6px}
@@ -248,21 +295,21 @@
 
   .toast{
     position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,12px);
-    background:rgba(59,42,29,.94);color:#FFF7EC;font-size:11.5px;font-weight:700;padding:9px 15px;border-radius:999px;
+    background:rgba(50,36,62,.94);color:#FDF8FF;font-size:11.5px;font-weight:700;padding:9px 15px;border-radius:999px;
     opacity:0;pointer-events:none;transition:all .25s ease;z-index:80;box-shadow:0 8px 22px rgba(0,0,0,.22);
     max-width:88vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
-  .empty{font-size:11px;color:#B3A192;text-align:center;padding:14px 0}
-  .foot{text-align:center;font-size:10px;color:#B6A392;padding:20px 0 4px;line-height:1.7}
+  .empty{font-size:11px;color:#B3A4BA;text-align:center;padding:14px 0}
+  .foot{text-align:center;font-size:10px;color:#B6A9C1;padding:20px 0 4px;line-height:1.7}
 
   @media (max-width:520px){
-    .brand h1{font-size:17.5px}
-    .agent .av{width:32px;height:32px;font-size:16px}
-    .agent .tag{padding:2px 6px;max-width:92px}
-    .agent .tag b{font-size:9.5px;max-width:80px}
-    .agent .tag span{font-size:8px;max-width:80px}
+    .agent .av{width:46px}
+    .agent .tag{padding:2px 6px 2px 4px;gap:3px}
+    .agent .tag b{font-size:9.5px;max-width:78px}
+    .agent .tag span{font-size:8px;max-width:58px;padding:1px 4px}
     .agent .bubble{font-size:10.5px;max-width:150px}
+    .zlabel{font-size:8px;padding:1px 5px}
     .chat-log{max-height:290px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -274,171 +321,62 @@
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
-    <div class="logo">🏢</div>
+  <header class="hdr">
     <div class="brand">
-      <h1>온라인 에이전트 사무실</h1>
-      <p><span class="dot" id="connDot"></span><span id="connText">연결 중…</span> · <span id="roomLabel">sangi-hq</span></p>
+      <div class="logo">🏢</div>
+      <div class="bt">
+        <b>상이 비서실</b>
+        <span><i class="dot" id="connDot"></i><span id="connText">연결 중…</span> · <em id="roomLabel" style="font-style:normal">sangi-hq</em></span>
+      </div>
     </div>
-    <button class="badge-live" id="roomBtn">🚪 <b>방</b></button>
+    <div class="hdr-act">
+      <button class="pill live" id="connPill" aria-label="연결 상태">🟢 <b>실시간</b></button>
+      <button class="pill" id="roomBtn">🚪 <b>방</b></button>
+    </div>
   </header>
 
-  <div class="grid">
-    <div class="col">
-      <section class="card" style="padding:10px 10px 8px">
-        <div class="map-card" id="mapCard" aria-label="사무실 평면도">
-          <svg id="floor" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-            <defs>
-              <linearGradient id="gFloor" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#FDF8F0"/><stop offset="1" stop-color="#F1E3CF"/>
-              </linearGradient>
-              <linearGradient id="gDesk" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#FAF0DF"/><stop offset="1" stop-color="#E9D5B9"/>
-              </linearGradient>
-              <linearGradient id="gSofa" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#E5CDAA"/><stop offset="1" stop-color="#D6B891"/>
-              </linearGradient>
-              <linearGradient id="gTable" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#F0DEC2"/><stop offset="1" stop-color="#E1C8A4"/>
-              </linearGradient>
-              <pattern id="pPlank" width="1000" height="36" patternUnits="userSpaceOnUse">
-                <line x1="0" y1="35.5" x2="1000" y2="35.5" stroke="#E8D8C2" stroke-width="1"/>
-              </pattern>
-              <filter id="fSoft" x="-30%" y="-30%" width="160%" height="160%">
-                <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#7C4D2B" flood-opacity=".12"/>
-              </filter>
-              <filter id="fSoft2" x="-30%" y="-30%" width="160%" height="160%">
-                <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#7C4D2B" flood-opacity=".10"/>
-              </filter>
-            </defs>
+  <main class="layout">
+    <div class="col-main">
+      <h1 class="hero">비서 <b id="agentNum">4</b>명이 사무실에 있어요<small id="heroSub">대표실 · 비서실 · 회의실 · 휴게공간</small></h1>
 
-            <rect x="0" y="0" width="1000" height="700" rx="26" fill="#E9DAC5"/>
-            <rect x="9" y="9" width="982" height="682" rx="20" fill="url(#gFloor)"/>
-            <rect x="9" y="9" width="982" height="682" rx="20" fill="url(#pPlank)" opacity=".5"/>
+      <div class="stats">
+        <div class="stat"><b id="stWork">0/0</b><span>일하는 중</span></div>
+        <div class="stat"><b id="stTask">0</b><span>오늘 맡긴 일</span></div>
+        <div class="stat"><b id="stTurn">0</b><span>내 차례</span></div>
+        <div class="stat"><b id="stTalk">0</b><span>토론</span></div>
+      </div>
 
-            <!-- 회의실 -->
-            <rect x="40" y="40" width="360" height="230" rx="18" fill="#FBF4E8" opacity=".93" stroke="#E7DCCB" stroke-width="3"/>
-            <text x="58" y="70" fill="#B49B85" font-size="13" font-weight="800" letter-spacing=".8">회의실</text>
-            <ellipse cx="220" cy="160" rx="88" ry="52" fill="url(#gTable)" filter="url(#fSoft)"/>
-            <ellipse cx="220" cy="160" rx="58" ry="31" fill="#FBF0DD" opacity=".55"/>
-            <g fill="#E2CAA8" stroke="#D5BB95" stroke-width="1.5">
-              <rect x="196" y="96" width="48" height="20" rx="8"/>
-              <rect x="196" y="204" width="48" height="20" rx="8"/>
-              <rect x="116" y="136" width="20" height="48" rx="8"/>
-              <rect x="304" y="136" width="20" height="48" rx="8"/>
-              <circle cx="146" cy="112" r="12"/>
-              <circle cx="294" cy="112" r="12"/>
-              <circle cx="146" cy="208" r="12"/>
-              <circle cx="294" cy="208" r="12"/>
-            </g>
-            <rect x="168" y="150" width="26" height="18" rx="3" fill="#FFFDF8" opacity=".8"/>
-            <rect x="246" y="150" width="26" height="18" rx="3" fill="#FFFDF8" opacity=".8"/>
+      <div class="map-card" id="mapCard" aria-label="3D 루프탑 사무실">
+        <img id="mapBg" src="online-office-bg.jpg" alt="한강이 보이는 3D 루프탑 사무실">
+        <div class="zlabel" style="left:15%;top:28%">👑 대표실</div>
+        <div class="zlabel" style="left:48%;top:27%">💻 비서실</div>
+        <div class="zlabel" style="left:26%;top:78%">🪑 회의실</div>
+        <div class="zlabel" style="left:84%;top:57%">🌿 휴게공간</div>
+        <div class="sticky-layer" id="stickyLayer" style="left:9.6%;top:18.4%;width:11%;height:12.4%"></div>
+        <div class="agent-layer" id="agentLayer"></div>
+      </div>
+      <p class="map-hint">👆 지도를 누르면 내 캐릭터가 그 자리로 걸어가요 · 캐릭터를 누르면 상태·이동·메모</p>
 
-            <!-- 라운지 -->
-            <rect x="640" y="40" width="320" height="230" rx="18" fill="#FBF4E8" opacity=".93" stroke="#F0DFC8" stroke-width="2"/>
-            <text x="658" y="70" fill="#B49B85" font-size="13" font-weight="800" letter-spacing=".8">라운지</text>
-            <rect x="676" y="88" width="212" height="54" rx="16" fill="url(#gSofa)" filter="url(#fSoft2)"/>
-            <rect x="686" y="120" width="192" height="32" rx="11" fill="#F6E7CE"/>
-            <line x1="782" y1="120" x2="782" y2="152" stroke="#E4CFAE" stroke-width="2"/>
-            <ellipse cx="742" cy="222" rx="52" ry="26" fill="#EFE0C9" opacity=".75"/>
-            <ellipse cx="880" cy="196" rx="42" ry="28" fill="url(#gTable)" filter="url(#fSoft2)"/>
-            <circle cx="880" cy="196" r="12" fill="#FFFDF8" opacity=".55"/>
-            <g transform="translate(922,96)">
-              <ellipse cx="0" cy="30" rx="20" ry="7" fill="#DCC7AC" opacity=".55"/>
-              <path d="M0 30 L0 8" stroke="#A08C6E" stroke-width="3"/>
-              <circle cx="-2" cy="2" r="15" fill="#93B48D" opacity=".9"/>
-              <circle cx="-14" cy="8" r="10" fill="#A2C09B" opacity=".85"/>
-              <circle cx="11" cy="9" r="10" fill="#88AB83" opacity=".85"/>
-            </g>
-
-            <!-- 데스크존 -->
-            <rect x="40" y="300" width="560" height="360" rx="18" fill="#FBF4E8" opacity=".93" stroke="#F0DFC8" stroke-width="2"/>
-            <text x="58" y="330" fill="#B49B85" font-size="13" font-weight="800" letter-spacing=".8">데스크존</text>
-
-            <!-- desk 1 -->
-            <g>
-              <rect x="70" y="345" width="200" height="72" rx="14" fill="url(#gDesk)" stroke="#DCC6A8" filter="url(#fSoft2)"/>
-              <rect x="140" y="358" width="60" height="32" rx="4" fill="#6B4B33" opacity=".82"/>
-              <rect x="166" y="390" width="8" height="8" rx="2" fill="#BBA588"/>
-              <rect x="132" y="398" width="76" height="5" rx="2.5" fill="#E8D8BF"/>
-              <circle cx="170" cy="437" r="18" fill="#E6D2B4" stroke="#D8C0A0" stroke-width="2"/>
-            </g>
-            <!-- desk 2 -->
-            <g>
-              <rect x="330" y="345" width="200" height="72" rx="14" fill="url(#gDesk)" stroke="#DCC6A8" filter="url(#fSoft2)"/>
-              <rect x="400" y="358" width="60" height="32" rx="4" fill="#6B4B33" opacity=".82"/>
-              <rect x="426" y="390" width="8" height="8" rx="2" fill="#BBA588"/>
-              <rect x="392" y="398" width="76" height="5" rx="2.5" fill="#E8D8BF"/>
-              <circle cx="430" cy="437" r="18" fill="#E6D2B4" stroke="#D8C0A0" stroke-width="2"/>
-            </g>
-            <!-- desk 3 -->
-            <g>
-              <rect x="70" y="498" width="200" height="72" rx="14" fill="url(#gDesk)" stroke="#DCC6A8" filter="url(#fSoft2)"/>
-              <rect x="140" y="511" width="60" height="32" rx="4" fill="#6B4B33" opacity=".82"/>
-              <rect x="166" y="543" width="8" height="8" rx="2" fill="#BBA588"/>
-              <rect x="132" y="551" width="76" height="5" rx="2.5" fill="#E8D8BF"/>
-              <circle cx="170" cy="590" r="18" fill="#E6D2B4" stroke="#D8C0A0" stroke-width="2"/>
-            </g>
-            <!-- desk 4 -->
-            <g>
-              <rect x="330" y="498" width="200" height="72" rx="14" fill="url(#gDesk)" stroke="#DCC6A8" filter="url(#fSoft2)"/>
-              <rect x="400" y="511" width="60" height="32" rx="4" fill="#6B4B33" opacity=".82"/>
-              <rect x="426" y="543" width="8" height="8" rx="2" fill="#BBA588"/>
-              <rect x="392" y="551" width="76" height="5" rx="2.5" fill="#E8D8BF"/>
-              <circle cx="430" cy="590" r="18" fill="#E6D2B4" stroke="#D8C0A0" stroke-width="2"/>
-            </g>
-            <g transform="translate(566,632)">
-              <ellipse cx="0" cy="14" rx="14" ry="5" fill="#DCC7AC" opacity=".5"/>
-              <path d="M0 14 L0 2" stroke="#A08C6E" stroke-width="2.5"/>
-              <circle cx="0" cy="-2" r="10" fill="#93B48D" opacity=".85"/>
-              <circle cx="-9" cy="3" r="7" fill="#A2C09B" opacity=".8"/>
-            </g>
-
-            <!-- 화이트보드 -->
-            <rect x="640" y="300" width="320" height="170" rx="18" fill="#FBF4E8" opacity=".93" stroke="#F0DFC8" stroke-width="2"/>
-            <text x="658" y="330" fill="#B49B85" font-size="13" font-weight="800" letter-spacing=".8">화이트보드</text>
-            <rect x="664" y="344" width="272" height="104" rx="8" fill="#FFFDF9" stroke="#DCC7AC" stroke-width="4" filter="url(#fSoft2)"/>
-            <line x1="682" y1="372" x2="762" y2="372" stroke="#EFE2D2" stroke-width="3"/>
-            <line x1="682" y1="392" x2="820" y2="392" stroke="#EFE2D2" stroke-width="3"/>
-            <line x1="682" y1="412" x2="786" y2="412" stroke="#EFE2D2" stroke-width="3"/>
-            <rect x="756" y="452" width="110" height="7" rx="3.5" fill="#E4CFB0"/>
-
-            <!-- 카페 -->
-            <rect x="640" y="470" width="320" height="190" rx="18" fill="#FBF4E8" opacity=".93" stroke="#F0DFC8" stroke-width="2"/>
-            <text x="658" y="500" fill="#B49B85" font-size="13" font-weight="800" letter-spacing=".8">카페</text>
-            <rect x="676" y="516" width="236" height="42" rx="12" fill="url(#gDesk)" stroke="#DCC6A8" filter="url(#fSoft2)"/>
-            <rect x="836" y="502" width="46" height="26" rx="5" fill="#6B4B33" opacity=".78"/>
-            <rect x="846" y="528" width="26" height="4" rx="2" fill="#C4AE91"/>
-            <g fill="#E6D2B4" stroke="#D8C0A0" stroke-width="2">
-              <circle cx="706" cy="588" r="15"/>
-              <circle cx="786" cy="588" r="15"/>
-              <circle cx="866" cy="588" r="15"/>
-            </g>
-            <circle cx="706" cy="578" r="6" fill="#FFFDF8" opacity=".7"/>
-            <g transform="translate(922,614)">
-              <ellipse cx="0" cy="14" rx="16" ry="6" fill="#DCC7AC" opacity=".5"/>
-              <path d="M0 14 L0 2" stroke="#A08C6E" stroke-width="2.5"/>
-              <circle cx="0" cy="-3" r="11" fill="#93B48D" opacity=".85"/>
-              <circle cx="-10" cy="2" r="8" fill="#A2C09B" opacity=".8"/>
-              <circle cx="10" cy="3" r="7" fill="#88AB83" opacity=".8"/>
-            </g>
-          </svg>
-          <div class="sticky-layer" id="stickyLayer" style="inset:auto;left:66.4%;top:49.1%;width:27.2%;height:14.9%"></div>
-          <div class="agent-layer" id="agentLayer"></div>
+      <section class="sbar">
+        <div class="sbar-chips">
+          <a class="sb-chip" href="index.html" target="_blank" rel="noopener">📅 <span>오늘 일정</span> <b id="sbDate">—</b></a>
+          <button class="sb-chip" id="sbChatChip">💬 <span>실시간 메시지</span> <b id="sbChat">0</b></button>
+          <button class="sb-chip" id="sbNoteChip">📌 <span>화이트보드 메모</span> <b id="sbNote">0</b></button>
         </div>
-        <p class="map-hint">👆 지도를 누르면 내 캐릭터가 그 자리로 걸어가요 · 캐릭터를 누르면 상태·이동·메모</p>
+        <div class="sbar-sync"><i class="dot on"></i>마지막 동기화: <b id="syncTime">—</b></div>
+        <div class="sbar-roles" id="roleChips"></div>
       </section>
 
       <section class="card">
         <div class="sec-title">
-          <h2>👥 멤버 <span style="font-size:10px;font-weight:700;color:#B3A192" id="memberCount"></span></h2>
+          <h2>👥 멤버 <span id="memberCount"></span></h2>
           <button class="btn tiny" id="addAgentBtn">+ 에이전트</button>
         </div>
         <div class="mrows" id="memberList"></div>
       </section>
     </div>
 
-    <div class="col">
+    <div class="col-side">
       <section class="card">
         <div class="sec-title">
           <h2>💬 대화</h2>
@@ -465,14 +403,14 @@
 
       <section class="card" id="connectCard">
         <div class="sec-title">
-          <h2>🤖 GPT · 뮤즈 연결하기</h2>
+          <h2>🤖 모아(GPT) · ✨ 뮤즈 연결하기</h2>
           <span>REST API</span>
         </div>
-        <p class="lead">아래 주소를 GPT·뮤즈에게 알려주면 <b>직접 출근해서 상태를 바꾸고 메모를 남깁니다.</b> 인증 키는 필요 없어요.</p>
+        <p class="lead">아래 주소를 모아·뮤즈에게 알려주면 <b>직접 출근해서 상태를 바꾸고 메모를 남깁니다.</b> 인증 키는 필요 없어요.</p>
         <div class="kvline"><span>BASE</span><code id="baseUrl">…</code><button class="btn tiny" data-copy="base">복사</button></div>
         <div class="kvline"><span>ROOM</span><code id="roomIdText">sangi-hq</code><button class="btn tiny" data-copy="room">복사</button></div>
         <div class="cp-actions">
-          <button class="btn" data-copy="gptPrompt">📋 GPT용 프롬프트</button>
+          <button class="btn" data-copy="gptPrompt">📋 모아용 프롬프트</button>
           <button class="btn" data-copy="musePrompt">📋 뮤즈용 프롬프트</button>
           <button class="btn" data-copy="openapi">📋 OpenAPI 스키마</button>
           <button class="btn" data-copy="all">📋 전체 안내문</button>
@@ -496,15 +434,15 @@
         <details class="acc">
           <summary>4️⃣ 지금 바로 테스트해 보기</summary>
           <div class="accfoot" style="padding-top:10px">
-            <button class="btn" id="tGptIn">🤖 GPT 출근</button>
-            <button class="btn" id="tGptStatus">🤖 GPT "아이디어 정리"</button>
-            <button class="btn" id="tMuseMove">✨ 뮤즈 라운지로</button>
+            <button class="btn" id="tGptIn">🤖 모아 출근</button>
+            <button class="btn" id="tGptStatus">🤖 모아 "아이디어 정리"</button>
+            <button class="btn" id="tMuseMove">✨ 뮤즈 휴게공간으로</button>
             <button class="btn" id="tMuseNote">✨ 뮤즈 메모</button>
           </div>
         </details>
       </section>
     </div>
-  </div>
+  </main>
 
   <p class="foot">상이 비서실 · 온라인 에이전트 사무실<br>Firebase Realtime Database 실시간 동기화</p>
 </div>
@@ -535,22 +473,24 @@ const BASE = firebaseConfig.databaseURL;
 const firebaseApp = initializeApp(firebaseConfig);
 const db = getDatabase(firebaseApp);
 
+/* 4개 공간 — 좌표계는 1000×700(가로·세로 비율 좌표) */
 const ZONES = {
-  meeting: { label: '회의실', emoji: '🪑', box: [40, 40, 400, 270], spots: [[150, 118], [290, 118], [150, 214], [290, 214]] },
-  desk:    { label: '데스크존', emoji: '💻', box: [40, 300, 600, 660], spots: [[170, 462], [430, 462], [170, 614], [430, 614]] },
-  lounge:  { label: '라운지', emoji: '🛋️', box: [640, 40, 960, 270], spots: [[700, 215], [858, 215], [770, 92]] },
-  board:   { label: '화이트보드', emoji: '📌', box: [640, 300, 960, 470], spots: [[700, 452], [880, 452], [790, 452]] },
-  cafe:    { label: '카페', emoji: '☕', box: [640, 470, 960, 660], spots: [[700, 612], [810, 612], [900, 612]] }
+  ceo:     { label: '대표실',    emoji: '👑', box: [130, 245, 400, 350], spots: [[250, 300], [330, 315], [200, 320]] },
+  desk:    { label: '비서실',    emoji: '💻', box: [380, 235, 700, 380], spots: [[450, 315], [530, 340], [610, 350]] },
+  meeting: { label: '회의실',    emoji: '🪑', box: [120, 380, 470, 545], spots: [[170, 455], [330, 470], [250, 510]] },
+  lounge:  { label: '휴게공간',  emoji: '🌿', box: [640, 300, 995, 640], spots: [[730, 430], [860, 400], [800, 500]] }
 };
+const ZONE_KEYS = Object.keys(ZONES);
 
 const DEFAULT_AGENTS = {
-  sangi:  { name: '상이', emoji: '👤', role: '대표 · 블로그 3개 운영', status: '열일 중', color: '#C98F5F', zone: 'desk', x: 170, y: 462, kind: 'human' },
-  pickle: { name: '피클', emoji: '🥒', role: 'AI 비서 · 일정·초안', status: '열일 중', color: '#4E9F6B', zone: 'desk', x: 430, y: 462, kind: 'ai' },
-  gpt:    { name: 'GPT', emoji: '🤖', role: '아이디어 · 리서치', status: '대기 중', color: '#5B8DEF', zone: 'board', x: 700, y: 452, kind: 'ai' },
-  muse:   { name: '뮤즈', emoji: '✨', role: '감성 · 카피라이팅', status: '휴식 중', color: '#B07CE8', zone: 'lounge', x: 700, y: 215, kind: 'ai' }
+  sangi:  { name: '상이', emoji: '👑', role: '대표 · 블로그 3개 운영', status: '열일 중', color: '#C98F5F', zone: 'ceo', x: 250, y: 300, kind: 'human' },
+  pickle: { name: '피클', emoji: '🥒', role: 'AI 비서 · 일정·초안·블로그', status: '열일 중', color: '#4E9F6B', zone: 'desk', x: 450, y: 315, kind: 'ai' },
+  gpt:    { name: '모아', emoji: '🤖', role: '아이디어 · 리서치 (GPT)', status: '대기 중', color: '#5B8DEF', zone: 'desk', x: 530, y: 340, kind: 'ai' },
+  muse:   { name: '뮤즈', emoji: '✨', role: '감성 · 카피라이팅', status: '휴식 중', color: '#B07CE8', zone: 'desk', x: 610, y: 350, kind: 'ai' }
 };
 
 const STATUS_PRESETS = ['열일 중', '아이디어 정리', '회의 중', '집중 모드', '대기 중', '휴식 중', '자리 비움'];
+const WORKING = ['열일 중', '집중 모드', '회의 중', '아이디어 정리'];
 const STICKY_COLORS = ['#FFF3C4', '#E7F6E9', '#FDE8E4', '#E8EEFB', '#F3E8FF', '#FFF0D6'];
 const MAX_MESSAGES = 150;
 
@@ -562,12 +502,13 @@ let selectedId = null;
 let unsubs = [];
 const agentEls = new Map();
 
-/* ───────── helpers ───────── */
+/* ───────── 도우미 ───────── */
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clamp = (n, a, b) => Math.max(a, Math.min(b, Number(n) || 0));
 const hash = (s) => { let h = 0; for (let i = 0; i < String(s).length; i++) h = (h * 31 + String(s).charCodeAt(i)) & 0xffff; return h; };
 const isOnline = (a) => !!a && Date.now() - (Number(a.seen) || 0) < 150000;
+const isToday = (ts) => { const d = new Date(Number(ts) || 0); return !isNaN(d) && d.toDateString() === new Date().toDateString(); };
 
 function fmtTime(ts) {
   const n = Number(ts); if (!n) return '';
@@ -590,6 +531,7 @@ async function copyText(text) {
     ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok;
   } catch (e) { return false; }
 }
+function zoneKey(k) { return ZONES[k] ? k : 'desk'; }
 function zoneAt(x, y) {
   for (const [k, z] of Object.entries(ZONES)) {
     const [x1, y1, x2, y2] = z.box;
@@ -597,13 +539,133 @@ function zoneAt(x, y) {
   }
   return 'desk';
 }
-function pickSpot(zoneKey, agentId) {
-  const z = ZONES[zoneKey] || ZONES.desk;
-  const same = Object.keys(state.agents).filter(k => k !== agentId && state.agents[k] && state.agents[k].zone === zoneKey);
+function pickSpot(zone, agentId) {
+  const z = ZONES[zoneKey(zone)] || ZONES.desk;
+  const same = Object.keys(state.agents).filter(k => k !== agentId && state.agents[k] && zoneKey(state.agents[k].zone) === zoneKey(zone));
   const i = same.length % z.spots.length;
   const [x, y] = z.spots[i];
-  const j = ((hash(agentId) % 5) - 2) * 7;
+  const j = ((hash(agentId) % 5) - 2) * 8;
   return [Math.round(x + j), Math.round(y)];
+}
+
+/* ───────── 캐릭터 (SD 마스코트) ───────── */
+const SPRITES = {
+  sangi: `<svg viewBox="0 0 120 168" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="60" cy="157" rx="25" ry="6" fill="#7A5B42" opacity=".15"/>
+<rect x="48" y="120" width="11" height="28" rx="5.5" fill="#94A5CB" stroke="#5E6F96" stroke-width="2.4"/>
+<rect x="63" y="120" width="11" height="28" rx="5.5" fill="#94A5CB" stroke="#5E6F96" stroke-width="2.4"/>
+<ellipse cx="52" cy="150" rx="9" ry="6" fill="#6B4A33" stroke="#4E3423" stroke-width="2"/>
+<ellipse cx="70" cy="150" rx="9" ry="6" fill="#6B4A33" stroke="#4E3423" stroke-width="2"/>
+<path d="M39 80c-5 8-4 17 4 22" stroke="#F6DCC0" stroke-width="11" stroke-linecap="round" fill="none"/>
+<path d="M81 80c5 8 4 17-4 22" stroke="#F6DCC0" stroke-width="11" stroke-linecap="round" fill="none"/>
+<rect x="36" y="60" width="48" height="76" rx="22" fill="#F6DCC0" stroke="#B98E68" stroke-width="3"/>
+<path d="M51 62l9 11 9-11" fill="#FFF9F0" stroke="#B98E68" stroke-width="2" stroke-linejoin="round"/>
+<path d="M49 100c0-3 2-5 5-5h12c3 0 5 2 5 5v9c0 4-3 7-7 7h-8c-4 0-7-3-7-7z" fill="#FFF9EC" stroke="#C9AE8A" stroke-width="2.2"/>
+<path d="M55 92c1.6-3 0-4 1.6-7M64 92c1.6-3 0-4 1.6-7" stroke="#D9C6A6" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+<circle cx="48" cy="105" r="6" fill="#FBE3CB" stroke="#B98E68" stroke-width="2"/>
+<circle cx="72" cy="105" r="6" fill="#FBE3CB" stroke="#B98E68" stroke-width="2"/>
+<circle cx="60" cy="46" r="24" fill="#FBE3CB" stroke="#B98E68" stroke-width="3"/>
+<path d="M36 47c0-17 11-27 24-27s24 10 24 27c-4-10-11-15-24-15S40 37 36 47z" fill="#6B4A33"/>
+<path d="M37 44c-2 4-2 8-1 11M83 44c2 4 2 8 1 11" stroke="#6B4A33" stroke-width="6" stroke-linecap="round"/>
+<ellipse cx="52" cy="50" rx="2.6" ry="3.4" fill="#3B2B22"/>
+<ellipse cx="68" cy="50" rx="2.6" ry="3.4" fill="#3B2B22"/>
+<ellipse cx="44" cy="58" rx="5" ry="3.2" fill="#F2A69C" opacity=".6"/>
+<ellipse cx="76" cy="58" rx="5" ry="3.2" fill="#F2A69C" opacity=".6"/>
+<path d="M56 58c1.6 2.6 6.4 2.6 8 0" stroke="#3B2B22" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+</svg>`,
+  pickle: `<svg viewBox="0 0 120 168" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="60" cy="157" rx="26" ry="6" fill="#7A5B42" opacity=".15"/>
+<path d="M35 93c-9 6-11 16-7 23" stroke="#8FBF6E" stroke-width="9" stroke-linecap="round" fill="none"/>
+<path d="M60 28c19 0 28 24 27 58-1 34-11 56-27 56S34 142 33 108c-1-34 8-58 27-58z" fill="#B9DE99" stroke="#6C9A50" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M60 46c12 0 18 20 17 44-1 24-7 38-17 38S44 114 43 90c-1-24 5-44 17-44z" fill="#D9EFC1" opacity=".9"/>
+<path d="M60 29V15" stroke="#6C9A50" stroke-width="3" stroke-linecap="round"/>
+<path d="M60 19c-7-6-16-4-19 4 7 3 15 2 19-4z" fill="#8CC468" stroke="#6C9A50" stroke-width="2.4"/>
+<path d="M61 16c5-6 14-6 17 1-6 4-12 4-17-1z" fill="#8CC468" stroke="#6C9A50" stroke-width="2.4"/>
+<ellipse cx="49" cy="79" rx="7.4" ry="8.6" fill="#3B2B22"/>
+<ellipse cx="71" cy="79" rx="7.4" ry="8.6" fill="#3B2B22"/>
+<circle cx="51.4" cy="76" r="2.6" fill="#fff"/><circle cx="73.4" cy="76" r="2.6" fill="#fff"/>
+<ellipse cx="37" cy="93" rx="7" ry="4.4" fill="#F2A69C" opacity=".65"/>
+<ellipse cx="83" cy="93" rx="7" ry="4.4" fill="#F2A69C" opacity=".65"/>
+<path d="M54 92c2 4 8 4 10 0" stroke="#3B2B22" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<g transform="rotate(-7 84 120)">
+<rect x="71" y="103" width="28" height="34" rx="4" fill="#FFF8E6" stroke="#D3B995" stroke-width="2.4"/>
+<path d="M77 113h16M77 121h16M77 129h10" stroke="#E0C9AA" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="83" y="99" width="6" height="6" rx="2" fill="#E9D3B4" stroke="#D3B995" stroke-width="1.6"/>
+</g>
+<path d="M84 94c5 5 7 13 5 21" stroke="#8FBF6E" stroke-width="9" stroke-linecap="round" fill="none"/>
+<circle cx="88" cy="118" r="5.4" fill="#A8D182" stroke="#6C9A50" stroke-width="2"/>
+<circle cx="29" cy="118" r="5.4" fill="#A8D182" stroke="#6C9A50" stroke-width="2"/>
+<ellipse cx="49" cy="147" rx="11" ry="7" fill="#9CCB79" stroke="#6C9A50" stroke-width="2.4"/>
+<ellipse cx="71" cy="147" rx="11" ry="7" fill="#9CCB79" stroke="#6C9A50" stroke-width="2.4"/>
+</svg>`,
+  muse: `<svg viewBox="0 0 120 168" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="60" cy="157" rx="25" ry="6" fill="#7A5B42" opacity=".15"/>
+<ellipse cx="43" cy="38" rx="8.5" ry="24" fill="#EADAFB" stroke="#A57FD3" stroke-width="3" transform="rotate(-14 43 38)"/>
+<ellipse cx="77" cy="38" rx="8.5" ry="24" fill="#EADAFB" stroke="#A57FD3" stroke-width="3" transform="rotate(14 77 38)"/>
+<ellipse cx="43" cy="39" rx="3.4" ry="14" fill="#FAF1FF" transform="rotate(-14 43 39)"/>
+<ellipse cx="77" cy="39" rx="3.4" ry="14" fill="#FAF1FF" transform="rotate(14 77 39)"/>
+<rect x="39" y="92" width="42" height="56" rx="21" fill="#EADAFB" stroke="#A57FD3" stroke-width="3"/>
+<ellipse cx="60" cy="115" rx="13" ry="15" fill="#FAF2FF"/>
+<path d="M47 97c4-3 9-3 13-1M73 97c-4-3-9-3-13-1" fill="none" stroke="#F2A9C4" stroke-width="4" stroke-linecap="round"/>
+<circle cx="60" cy="98" r="3.4" fill="#F7B7CD" stroke="#DB8FAF" stroke-width="1.8"/>
+<path d="M82 108c7 6 9 13 7 21" stroke="#EADAFB" stroke-width="9" stroke-linecap="round" fill="none"/>
+<circle cx="88" cy="129" r="5.2" fill="#F3E7FE" stroke="#A57FD3" stroke-width="2"/>
+<path d="M83 133L101 97" stroke="#D9B98A" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M104 81l3.3 7 7.7.9-5.7 5.2 1.5 7.6-6.8-3.8-6.8 3.8 1.5-7.6-5.7-5.2 7.7-.9z" fill="#FFD873" stroke="#E3A93B" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="60" cy="74" r="29" fill="#F5EAFF" stroke="#A57FD3" stroke-width="3"/>
+<g transform="rotate(-16 52 52)">
+<path d="M30 56c0-12 9-20 21-20s21 8 21 20c0 3-9 5-21 5s-21-2-21-5z" fill="#B08CE0" stroke="#8E68BE" stroke-width="3" stroke-linejoin="round"/>
+<path d="M31 55c5 4 12 6 20 6s15-2 20-6" stroke="#8E68BE" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M51 36v-5" stroke="#8E68BE" stroke-width="3" stroke-linecap="round"/>
+<circle cx="51" cy="28" r="3.2" fill="#D9C2F5" stroke="#8E68BE" stroke-width="1.8"/>
+</g>
+<ellipse cx="50" cy="79" rx="5.6" ry="6.6" fill="#3B2B22"/>
+<ellipse cx="70" cy="79" rx="5.6" ry="6.6" fill="#3B2B22"/>
+<circle cx="52" cy="76.6" r="2" fill="#fff"/><circle cx="72" cy="76.6" r="2" fill="#fff"/>
+<ellipse cx="39" cy="90" rx="6" ry="4" fill="#F5A9B8" opacity=".7"/>
+<ellipse cx="81" cy="90" rx="6" ry="4" fill="#F5A9B8" opacity=".7"/>
+<path d="M55 91c2 3.4 8 3.4 10 0" stroke="#3B2B22" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<ellipse cx="50" cy="147" rx="11" ry="6.5" fill="#EADAFB" stroke="#A57FD3" stroke-width="2.4"/>
+<ellipse cx="70" cy="147" rx="11" ry="6.5" fill="#EADAFB" stroke="#A57FD3" stroke-width="2.4"/>
+<path d="M26 44l2 4.2 4.2 2-4.2 2-2 4.2-2-4.2-4.2-2 4.2-2z" fill="#FFD873"/>
+<path d="M16 80l1.5 3.2 3.2 1.5-3.2 1.5-1.5 3.2-1.5-3.2-3.2-1.5 3.2-1.5z" fill="#FFD873" opacity=".9"/>
+</svg>`,
+  moa: `<svg viewBox="0 0 120 168" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="60" cy="157" rx="26" ry="6" fill="#7A5B42" opacity=".15"/>
+<path d="M40 48L31 24l21 7z" fill="#BFE6F2" stroke="#5E97AE" stroke-width="3" stroke-linejoin="round"/>
+<path d="M80 48l9-24-21 7z" fill="#BFE6F2" stroke="#5E97AE" stroke-width="3" stroke-linejoin="round"/>
+<path d="M60 34V23" stroke="#5E97AE" stroke-width="3" stroke-linecap="round"/>
+<circle cx="60" cy="19" r="5" fill="#FFD873" stroke="#E3A93B" stroke-width="2.2"/>
+<rect x="31" y="38" width="58" height="48" rx="21" fill="#DFF3FA" stroke="#5E97AE" stroke-width="3"/>
+<rect x="39" y="51" width="42" height="26" rx="10" fill="#2E3A47"/>
+<circle cx="51" cy="63" r="4.8" fill="#7DE8C4"/><circle cx="69" cy="63" r="4.8" fill="#7DE8C4"/>
+<circle cx="52.4" cy="61.2" r="1.6" fill="#fff"/><circle cx="70.4" cy="61.2" r="1.6" fill="#fff"/>
+<ellipse cx="43" cy="81" rx="5" ry="3.4" fill="#F7B3C0" opacity=".7"/>
+<ellipse cx="77" cy="81" rx="5" ry="3.4" fill="#F7B3C0" opacity=".7"/>
+<rect x="40" y="84" width="40" height="55" rx="18" fill="#EAF8FD" stroke="#5E97AE" stroke-width="3"/>
+<rect x="52" y="94" width="16" height="15" rx="5" fill="#CDB8F0" stroke="#8E6FC4" stroke-width="2"/>
+<path d="M60 99v5M57.5 101.5h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+<path d="M40 100c-8 3-11 11-8 18" stroke="#BFE6F2" stroke-width="8" stroke-linecap="round" fill="none"/>
+<circle cx="33" cy="119" r="5" fill="#DFF3FA" stroke="#5E97AE" stroke-width="2"/>
+<path d="M80 100c8 3 11 11 8 18" stroke="#BFE6F2" stroke-width="8" stroke-linecap="round" fill="none"/>
+<circle cx="87" cy="119" r="5" fill="#DFF3FA" stroke="#5E97AE" stroke-width="2"/>
+<rect x="44" y="137" width="14" height="11" rx="5.5" fill="#BFE6F2" stroke="#5E97AE" stroke-width="2.4"/>
+<rect x="62" y="137" width="14" height="11" rx="5.5" fill="#BFE6F2" stroke="#5E97AE" stroke-width="2.4"/>
+</svg>`
+};
+function spriteKey(id, a) {
+  const n = String((a && a.name) || '');
+  if (id === 'sangi') return 'sangi';
+  if (id === 'pickle' || /피클|pickle/i.test(n)) return 'pickle';
+  if (id === 'muse' || /뮤즈|muse/i.test(n)) return 'muse';
+  if (id === 'gpt' || id === 'dots' || /모아|닷츠|moa|dots|datz|gpt/i.test(n)) return 'moa';
+  if (a && a.kind === 'human') return 'sangi';
+  return null;
+}
+function spriteHtml(id, a, cls) {
+  const k = spriteKey(id, a);
+  if (k) return '<div class="' + (cls || 'av') + '">' + SPRITES[k] + '</div>';
+  return '<div class="' + (cls || 'av') + ' emo">' + esc((a && a.emoji) || '🙂') + '</div>';
 }
 
 /* ───────── 방 · 데이터 ───────── */
@@ -654,6 +716,8 @@ function attach(roomId) {
     const on = !!s.val(); state.connected = on;
     $('connDot').classList.toggle('on', on);
     $('connText').textContent = on ? '실시간 연결됨' : '오프라인';
+    $('connPill').classList.toggle('live', on);
+    $('connPill').innerHTML = (on ? '🟢' : '⚪️') + ' <b>' + (on ? '실시간' : '오프라인') + '</b>';
   }, () => { $('connText').textContent = '연결 오류'; }));
 
   unsubs.push(onValue(dbref(db, base + '/agents'), s => {
@@ -665,7 +729,7 @@ function attach(roomId) {
     const v = s.val() || {};
     state.messages = Object.keys(v).map(k => Object.assign({ id: k }, v[k]))
       .sort((a, b) => (Number(a.ts) || 0) - (Number(b.ts) || 0));
-    renderChat(); renderNotes(); renderSticky();
+    renderChat(); renderNotes(); renderSticky(); updateStats();
   }, err => { console.warn(err); }));
 
   unsubs.push(onValue(dbref(db, base + '/meta'), s => {
@@ -689,14 +753,14 @@ async function joinRoom(roomId, title) {
 function buildAgentEl(id) {
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'agent'; b.dataset.id = id;
-  b.innerHTML = '<div class="bubble"></div><div class="av"></div><div class="tag"><b></b><span></span></div>';
+  b.innerHTML = '<div class="bubble"></div><div class="tag"><b></b><span></span></div><div class="av"></div>';
   b.addEventListener('click', e => { e.stopPropagation(); openAgentSheet(id); });
   return b;
 }
 
 function updateAgentEl(el, id, a) {
   const px = clamp(a.x == null ? 500 : a.x, 20, 980);
-  const py = clamp(a.y == null ? 350 : a.y, 20, 680);
+  const py = clamp(a.y == null ? 350 : a.y, 20, 660);
   const lastX = el.dataset.px, lastY = el.dataset.py;
   if (lastX && (Math.abs(Number(lastX) - px) > 3 || Math.abs(Number(lastY) - py) > 3)) {
     el.classList.add('walk'); clearTimeout(el._wt);
@@ -706,40 +770,81 @@ function updateAgentEl(el, id, a) {
   el.style.left = (px / 10).toFixed(2) + '%';
   el.style.top = (py / 7).toFixed(2) + '%';
   el.style.setProperty('--c', a.color || '#C98F5F');
-  el.querySelector('.av').textContent = a.emoji || '🙂';
-  el.querySelector('.tag b').textContent = a.name || id;
+
+  const av = el.querySelector('.av');
+  const key = spriteKey(id, a);
+  if (key) {
+    if (av.dataset.k !== key) { av.dataset.k = key; av.classList.remove('emo'); av.innerHTML = SPRITES[key]; }
+  } else {
+    if (av.dataset.k !== 'emo') { av.dataset.k = 'emo'; av.classList.add('emo'); av.innerHTML = ''; }
+    const em = a.emoji || '🙂';
+    if (av.textContent !== em) av.textContent = em;
+  }
+  el.querySelector('.tag b').innerHTML = '<i>' + esc(a.emoji || '🙂') + '</i>' + esc(a.name || id);
   el.querySelector('.tag span').textContent = a.status || '';
   el.classList.toggle('online', isOnline(a));
   el.classList.toggle('sel', id === selectedId);
   const fresh = a.bubble && a.bubble.text && (Date.now() - (Number(a.bubble.ts) || 0) < 22000);
   el.querySelector('.bubble').textContent = (a.bubble && a.bubble.text) || '';
   el.classList.toggle('bub', !!fresh);
-  el.setAttribute('aria-label', (a.name || id) + ' · ' + (a.status || ''));
+  el.setAttribute('aria-label', (a.name || id) + ' · ' + (a.status || '') + ' · ' + ((ZONES[a.zone] || {}).label || ''));
 }
 
 function renderAgents() {
   const layer = $('agentLayer'); if (!layer) return;
   Array.from(agentEls.keys()).forEach(id => { if (!state.agents[id]) { agentEls.get(id).remove(); agentEls.delete(id); } });
-  Object.keys(state.agents).forEach(id => {
+  // 위쪽(먼 곳)에 있는 캐릭터가 뒤로 가도록 정렬
+  const ids = Object.keys(state.agents).sort((a, b) => (Number(state.agents[a].y) || 0) - (Number(state.agents[b].y) || 0));
+  ids.forEach(id => {
     let el = agentEls.get(id);
-    if (!el) { el = buildAgentEl(id); agentEls.set(id, el); layer.appendChild(el); }
+    if (!el) { el = buildAgentEl(id); agentEls.set(id, el); }
+    else layer.appendChild(el);
     updateAgentEl(el, id, state.agents[id]);
+    if (!layer.contains(el)) layer.appendChild(el);
   });
 }
 
 function renderMembers() {
   const ids = Object.keys(state.agents);
   $('memberCount').textContent = ids.length ? ids.length + '명' : '';
+  $('agentNum').textContent = ids.length || 0;
   const order = Object.keys(DEFAULT_AGENTS).filter(k => state.agents[k]).concat(ids.filter(k => !DEFAULT_AGENTS[k]));
   $('memberList').innerHTML = order.length ? order.map(id => {
     const a = state.agents[id];
-    const z = ZONES[a.zone];
+    const z = ZONES[zoneKey(a.zone)];
     return '<button class="mrow' + (isOnline(a) ? ' online' : '') + '" data-agent="' + esc(id) + '">' +
-      '<span class="ava">' + esc(a.emoji || '🙂') + '<i></i></span>' +
+      spriteHtml(id, a, 'ava') +
       '<span class="txt"><b>' + esc(a.name || id) + (id === state.me ? ' <span class="me">나</span>' : '') + '</b>' +
       '<small>' + esc(a.role || '') + (z ? ' · ' + z.label : '') + '</small></span>' +
       '<span class="st">' + esc(a.status || '—') + '</span></button>';
   }).join('') : '<div class="empty">멤버를 불러오는 중…</div>';
+  renderRoles(order);
+  updateStats();
+}
+
+function renderRoles(order) {
+  const ids = order || Object.keys(state.agents);
+  $('roleChips').innerHTML = ids.map(id => {
+    const a = state.agents[id]; if (!a) return '';
+    return '<button class="role-chip" data-agent="' + esc(id) + '"><i>' + esc(a.emoji || '🙂') + '</i>' + esc(a.name || id) +
+      (a.role ? '<em>' + esc(a.role) + '</em>' : '') + '</button>';
+  }).join('');
+}
+
+function updateStats() {
+  const ids = Object.keys(state.agents);
+  const working = ids.filter(id => WORKING.includes(state.agents[id].status)).length;
+  $('stWork').textContent = working + '/' + ids.length;
+  const todayNotes = state.messages.filter(m => m.kind === 'note' && isToday(m.ts));
+  const todayChat = state.messages.filter(m => m.kind !== 'note' && isToday(m.ts));
+  $('stTask').textContent = todayNotes.length;
+  $('stTurn').textContent = todayNotes.filter(m => m.agentId !== state.me).length;
+  $('stTalk').textContent = todayChat.length;
+  $('sbChat').textContent = todayChat.length;
+  $('sbNote').textContent = state.messages.filter(m => m.kind === 'note').length;
+  const times = state.messages.map(m => Number(m.ts) || 0).concat(ids.map(id => Number(state.agents[id].updatedAt) || 0));
+  const last = Math.max(0, ...times);
+  $('syncTime').textContent = last ? fmtTime(last) : '—';
 }
 
 function renderChat() {
@@ -775,9 +880,9 @@ function renderNotes() {
 
 function renderSticky() {
   const layer = $('stickyLayer'); if (!layer) return;
-  const notes = noteList().slice(0, 6);
+  const notes = noteList().slice(0, 3);
   layer.innerHTML = notes.map((m, i) =>
-    '<div class="sticky" style="background:' + STICKY_COLORS[i % STICKY_COLORS.length] + ';transform:rotate(' + ((i % 2 ? 3 : -3) + i) + 'deg)"></div>'
+    '<div class="sticky" style="background:' + STICKY_COLORS[i % STICKY_COLORS.length] + ';transform:rotate(' + ((i % 2 ? 4 : -4) + i * 2) + 'deg)"></div>'
   ).join('');
 }
 
@@ -829,14 +934,14 @@ function openAgentSheet(id) {
   const a = state.agents[id]; if (!a) return;
   selectedId = id; renderAgents();
   const mine = id === state.me;
-  const z = ZONES[a.zone];
+  const z = ZONES[zoneKey(a.zone)];
   const stats = STATUS_PRESETS.map(s => '<button class="chip' + (a.status === s ? ' on' : '') + '" data-status="' + esc(s) + '">' + esc(s) + '</button>').join('');
-  const zones = Object.keys(ZONES).map(k => '<button class="chip' + (a.zone === k ? ' on' : '') + '" data-zone="' + k + '">' + ZONES[k].emoji + ' ' + ZONES[k].label + '</button>').join('');
+  const zones = ZONE_KEYS.map(k => '<button class="chip' + (zoneKey(a.zone) === k ? ' on' : '') + '" data-zone="' + k + '">' + ZONES[k].emoji + ' ' + ZONES[k].label + '</button>').join('');
   const meBadge = '<span style="font-size:9px;font-weight:800;color:#2E7D4F;background:#F3FAF4;border:1px solid #DDEDE2;padding:2px 6px;border-radius:999px">나</span>';
 
   openSheet(
     '<div class="grab"></div>' +
-    '<div class="sheet-head"><div class="ava">' + esc(a.emoji || '🙂') + '</div>' +
+    '<div class="sheet-head">' + spriteHtml(id, a, 'ava') +
     '<div style="flex:1;min-width:0"><h3>' + esc(a.name || id) + (mine ? ' ' + meBadge : '') + '</h3>' +
     '<span>' + esc(a.role || '') + (z ? ' · ' + z.label : '') + '</span></div>' +
     '<button class="x" data-close>✕</button></div>' +
@@ -877,7 +982,7 @@ function openAgentSheet(id) {
   const sw = $('shSwitch');
   if (sw) sw.addEventListener('click', () => {
     state.me = id; localStorage.setItem('sangi-online-me', id);
-    closeSheet(); renderAgents(); renderMembers(); toast((a.name || id) + '(으)로 접속했어요');
+    closeSheet(); renderAgents(); renderMembers(); updateStats(); toast((a.name || id) + '(으)로 접속했어요');
   });
 }
 
@@ -891,7 +996,7 @@ function openRoomSheet() {
 
   openSheet(
     '<div class="grab"></div>' +
-    '<div class="sheet-head"><div class="ava">🚪</div><div style="flex:1"><h3>방 · 초대 링크</h3><span>같은 방에서 여러 기기·에이전트가 함께 일해요</span></div><button class="x" data-close>✕</button></div>' +
+    '<div class="sheet-head"><div class="ava emo">🚪</div><div style="flex:1"><h3>방 · 초대 링크</h3><span>같은 방에서 여러 기기·에이전트가 함께 일해요</span></div><button class="x" data-close>✕</button></div>' +
     '<div class="sheet-sub">지금 방</div>' +
     '<div class="roomrow"><div class="rt"><b>' + esc(state.roomTitle || state.room) + '</b><small>' + esc(state.room) + '</small></div></div>' +
     '<div class="kvline"><span>LINK</span><code style="font-size:9.5px">' + esc(link) + '</code><button class="btn tiny" id="copyLink">복사</button></div>' +
@@ -899,7 +1004,7 @@ function openRoomSheet() {
     '<div class="sheet-sub">새 방 만들기</div>' +
     '<input type="text" id="newRoomTitle" placeholder="방 이름 (예: 블로그 기획실)" maxlength="30">' +
     '<div class="sheet-actions"><button class="btn primary wide" id="createRoom">방 만들기 + 초대 링크</button></div>' +
-    '<div style="font-size:10px;color:#B3A192;margin-top:10px;line-height:1.6">※ 링크를 아는 사람은 누구나 읽고 쓸 수 있는 방이에요. 공개 게시판에는 링크를 올리지 마세요.</div>'
+    '<div style="font-size:10px;color:#B3A4BA;margin-top:10px;line-height:1.6">※ 링크를 아는 사람은 누구나 읽고 쓸 수 있는 방이에요. 공개 게시판에는 링크를 올리지 마세요.</div>'
   );
 
   $('copyLink').addEventListener('click', async () => { toast(await copyText(link) ? '초대 링크를 복사했어요' : '복사 실패 · 길게 눌러 복사해 주세요'); });
@@ -917,7 +1022,7 @@ function openAddSheet() {
   const emojis = ['🙂', '🧑‍💻', '🧠', '🎨', '📊', '✍️', '🔍', '🎧', '🌟', '🐣', '🦊', '🐱'];
   openSheet(
     '<div class="grab"></div>' +
-    '<div class="sheet-head"><div class="ava">➕</div><div style="flex:1"><h3>에이전트 추가</h3><span>새 멤버를 사무실에 들여요</span></div><button class="x" data-close>✕</button></div>' +
+    '<div class="sheet-head"><div class="ava emo">➕</div><div style="flex:1"><h3>에이전트 추가</h3><span>새 멤버를 사무실에 들여요</span></div><button class="x" data-close>✕</button></div>' +
     '<div class="sheet-sub">이름</div><input type="text" id="newAgentName" placeholder="예: 클로드" maxlength="16">' +
     '<div class="sheet-sub">얼굴</div><div class="chips" id="emojiPick">' +
     emojis.map((e, i) => '<button class="chip' + (i === 0 ? ' on' : '') + '" data-emoji="' + e + '" style="font-size:17px;padding:5px 9px">' + e + '</button>').join('') +
@@ -954,27 +1059,32 @@ function refreshConnect() {
   $('exAgent').textContent =
     'PATCH ' + BASE + '/rooms/' + room + '/agents/gpt.json\n' +
     'Content-Type: application/json\n\n' +
-    '{\n  "name": "GPT",\n  "emoji": "🤖",\n  "role": "아이디어·리서치",\n  "status": "열일 중",\n  "zone": "board",\n  "x": 700,\n  "y": 452,\n  "seen": {".sv": "timestamp"}\n}';
+    '{\n  "name": "모아",\n  "emoji": "🤖",\n  "role": "아이디어·리서치 (GPT)",\n  "status": "열일 중",\n  "zone": "desk",\n  "x": 530,\n  "y": 340,\n  "seen": {".sv": "timestamp"}\n}';
   $('exMessage').textContent =
     'POST ' + BASE + '/rooms/' + room + '/messages.json\n' +
     'Content-Type: application/json\n\n' +
-    '{\n  "agentId": "gpt",\n  "name": "GPT",\n  "emoji": "🤖",\n  "kind": "chat",\n  "text": "오늘 리서치 결과 공유합니다.",\n  "ts": {".sv": "timestamp"}\n}\n\n/* kind를 "note"로 보내면 화이트보드에 붙어요 */';
+    '{\n  "agentId": "gpt",\n  "name": "모아",\n  "emoji": "🤖",\n  "kind": "chat",\n  "text": "오늘 리서치 결과 공유합니다.",\n  "ts": {".sv": "timestamp"}\n}\n\n/* kind를 "note"로 보내면 화이트보드에 붙어요 */';
   $('exRead').textContent = 'GET ' + BASE + '/rooms/' + room + '.json';
+}
+
+function zoneLines() {
+  return ZONE_KEYS.map(k => ZONES[k].label + ' (' + ZONES[k].spots.map(s => '(' + s[0] + ',' + s[1] + ')').join(' ') + ')').join('\n');
 }
 
 function promptFor(who) {
   const room = state.room;
   const isGpt = who === 'gpt';
   const id = isGpt ? 'gpt' : 'muse';
-  const name = isGpt ? 'GPT' : '뮤즈';
+  const name = isGpt ? '모아' : '뮤즈';
+  const nameShort = isGpt ? '모아(GPT)' : '뮤즈';
   const emoji = isGpt ? '🤖' : '✨';
-  const role = isGpt ? '아이디어 · 리서치' : '감성 · 카피라이팅';
-  const zone = isGpt ? 'board' : 'lounge';
-  const x = isGpt ? 700 : 700, y = isGpt ? 452 : 215;
+  const role = isGpt ? '아이디어 · 리서치 (GPT)' : '감성 · 카피라이팅';
+  const zone = isGpt ? 'desk' : 'lounge';
+  const x = isGpt ? 530 : 730, y = isGpt ? 340 : 430;
   return [
-    '[온라인 에이전트 사무실 · ' + name + ' 출근 안내]',
+    '[온라인 에이전트 사무실 · ' + nameShort + ' 출근 안내]',
     '',
-    '너는 이상이님의 "온라인 에이전트 사무실"에서 일하는 ' + name + ' 에이전트다.',
+    '너는 이상이님의 "온라인 에이전트 사무실"에서 일하는 ' + nameShort + ' 에이전트다.',
     '아래 REST API로 직접 출근하고, 상태를 바꾸고, 메모를 남긴다. 인증은 없다.',
     '',
     '· BASE: ' + BASE,
@@ -994,10 +1104,9 @@ function promptFor(who) {
     '3) 사무실 상태 읽기 (GET)',
     '   GET ' + BASE + '/rooms/' + room + '.json',
     '',
-    '[자리 좌표 · 1000×700 평면도]',
-    '회의실 (150,118) (290,118) / 데스크존 (170,462) (430,462) (170,614) (430,614)',
-    '라운지 (700,215) (858,215) / 화이트보드 (700,452) (880,452) / 카페 (700,612) (810,612)',
-    'zone 값: meeting / desk / lounge / board / cafe',
+    '[공간 4곳 · 자리 좌표 · 1000×700 평면도]',
+    zoneLines(),
+    'zone 값: ceo(대표실) / desk(비서실) / meeting(회의실) / lounge(휴게공간)',
     '',
     '[행동 규칙]',
     '- 일을 시작하면 status를 "열일 중"으로, 마치면 "아이디어 정리"나 "휴식 중"으로 바꾼다.',
@@ -1013,7 +1122,7 @@ function buildOpenApi() {
   const room = state.room;
   const agentProps = {
     name: { type: 'string' }, emoji: { type: 'string' }, role: { type: 'string' },
-    status: { type: 'string' }, zone: { type: 'string', enum: ['meeting', 'desk', 'lounge', 'board', 'cafe'] },
+    status: { type: 'string' }, zone: { type: 'string', enum: ZONE_KEYS },
     x: { type: 'number' }, y: { type: 'number' }
   };
   const msgProps = {
@@ -1023,7 +1132,7 @@ function buildOpenApi() {
   const params = (n, def) => ({ name: n, in: 'path', required: true, schema: { type: 'string', default: def } });
   const spec = {
     openapi: '3.1.0',
-    info: { title: '상이 온라인 에이전트 사무실', version: '1.0.0', description: 'Firebase Realtime Database REST API' },
+    info: { title: '상이 온라인 에이전트 사무실', version: '1.1.0', description: 'Firebase Realtime Database REST API · 공간(zone): ceo 대표실 / desk 비서실 / meeting 회의실 / lounge 휴게공간' },
     servers: [{ url: BASE }],
     paths: {
       '/rooms/{roomId}/agents/{agentId}.json': {
@@ -1072,7 +1181,7 @@ const COPY = {
   all: () => promptFor('gpt') + '\n\n──────────\n\n' + promptFor('muse')
 };
 
-/* ───────── REST 테스트 (GPT·뮤즈 흉내) ───────── */
+/* ───────── REST 테스트 (모아·뮤즈 흉내) ───────── */
 async function rest(method, path, body) {
   const r = await fetch(BASE + path, {
     method: method,
@@ -1084,14 +1193,14 @@ async function rest(method, path, body) {
 }
 async function testGptIn() {
   await rest('PATCH', '/rooms/' + state.room + '/agents/gpt.json', {
-    name: 'GPT', emoji: '🤖', role: '아이디어 · 리서치', status: '열일 중', zone: 'board', x: 700, y: 452, seen: { '.sv': 'timestamp' }
+    name: '모아', emoji: '🤖', role: '아이디어 · 리서치 (GPT)', status: '열일 중', zone: 'desk', x: 530, y: 340, seen: { '.sv': 'timestamp' }
   });
 }
 async function testGptStatus() {
   await rest('PATCH', '/rooms/' + state.room + '/agents/gpt.json', { status: '아이디어 정리', seen: { '.sv': 'timestamp' } });
 }
 async function testMuseMove() {
-  await rest('PATCH', '/rooms/' + state.room + '/agents/muse.json', { zone: 'lounge', x: 700, y: 215, status: '휴식 중', seen: { '.sv': 'timestamp' } });
+  await rest('PATCH', '/rooms/' + state.room + '/agents/muse.json', { zone: 'lounge', x: 730, y: 430, status: '휴식 중', seen: { '.sv': 'timestamp' } });
 }
 async function testMuseNote() {
   await rest('POST', '/rooms/' + state.room + '/messages.json', {
@@ -1104,10 +1213,20 @@ async function testMuseNote() {
 function bindUI() {
   $('roomBtn').addEventListener('click', openRoomSheet);
   $('addAgentBtn').addEventListener('click', openAddSheet);
+  $('connPill').addEventListener('click', openRoomSheet);
 
-  $('memberList').addEventListener('click', e => {
+  const openByAgent = e => {
     const b = e.target.closest('[data-agent]'); if (!b) return;
     openAgentSheet(b.dataset.agent);
+  };
+  $('memberList').addEventListener('click', openByAgent);
+  $('roleChips').addEventListener('click', openByAgent);
+
+  $('sbChatChip').addEventListener('click', () => {
+    const log = $('chatLog'); log.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  $('sbNoteChip').addEventListener('click', () => {
+    const n = $('noteList'); n.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 
   $('sheet').addEventListener('click', async e => {
@@ -1142,13 +1261,13 @@ function bindUI() {
   });
 
   $('tGptIn').addEventListener('click', async () => {
-    try { await testGptIn(); toast('GPT가 출근했어요 🤖'); } catch (e) { toast('실패: ' + e.message); }
+    try { await testGptIn(); toast('모아가 출근했어요 🤖'); } catch (e) { toast('실패: ' + e.message); }
   });
   $('tGptStatus').addEventListener('click', async () => {
-    try { await testGptStatus(); toast('GPT · 아이디어 정리 🤖'); } catch (e) { toast('실패: ' + e.message); }
+    try { await testGptStatus(); toast('모아 · 아이디어 정리 🤖'); } catch (e) { toast('실패: ' + e.message); }
   });
   $('tMuseMove').addEventListener('click', async () => {
-    try { await testMuseMove(); toast('뮤즈가 라운지로 갔어요 ✨'); } catch (e) { toast('실패: ' + e.message); }
+    try { await testMuseMove(); toast('뮤즈가 휴게공간으로 갔어요 ✨'); } catch (e) { toast('실패: ' + e.message); }
   });
   $('tMuseNote').addEventListener('click', async () => {
     try { await testMuseNote(); toast('뮤즈가 화이트보드에 메모를 붙였어요 ✨'); } catch (e) { toast('실패: ' + e.message); }
@@ -1173,6 +1292,8 @@ async function sendFromComposer() {
 /* ───────── 시작 ───────── */
 (async function start() {
   bindUI();
+  const d = new Date();
+  $('sbDate').textContent = (d.getMonth() + 1) + '/' + d.getDate();
   const params = new URLSearchParams(location.search);
   const room = (params.get('room') || localStorage.getItem('sangi-online-room') || 'sangi-hq').trim() || 'sangi-hq';
   const me = (params.get('as') || localStorage.getItem('sangi-online-me') || 'sangi').trim() || 'sangi';
