@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1D2B4B">
+<title>하루 한 장 키즈 신문 제2호 — 2026년 12월 17일 목요일</title>
+<style>
+@font-face{font-family:'HB Display';src:url('kids-assets/fonts/jua.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:'HB Head';src:url('kids-assets/fonts/dohyeon.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:'HB Trace';src:url('kids-assets/fonts/gaegu.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:'HB Body';src:url('kids-assets/fonts/body.woff') format('woff');font-weight:400;font-display:swap}
+:root{
+  --paper:#FFFBF1; --paper2:#FFF4DC; --card:#FFFFFF; --ink:#1D2B4B; --muted:#5A6A86;
+  --coral:#F0563A; --coral-soft:#FFE6DF; --teal:#0D9E93; --teal-soft:#DDF5F2; --sun:#FFC42E;
+  --sun-soft:#FFF1C4; --line:#DCD3BE; --line2:#CFD6E2;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff}
+body{font-family:'Pretendard','HB Body','Noto Sans CJK KR',sans-serif;color:var(--ink);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:9.2pt;line-height:1.52}
+@page{size:A4 portrait;margin:0}
+.page{width:210mm;height:296.6mm;padding:8mm 9mm 5.5mm;background:var(--paper);position:relative;
+  overflow:hidden;display:flex;flex-direction:column;break-after:page;page-break-after:always}
+.page.last{break-after:auto;page-break-after:auto}
+.page::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 100% 0%,rgba(255,196,46,.13),transparent 26%),
+             radial-gradient(circle at 0% 100%,rgba(13,158,147,.09),transparent 24%)}
+h1,h2,h3,p{margin:0}
+strong{font-weight:800;color:#13203C;background:linear-gradient(transparent 58%, var(--sun-soft) 58%);padding:0 .06em;border-radius:2px}
+em{font-style:normal;color:var(--coral)}
+.nw{white-space:nowrap}
+
+/* ---------- 제호 ---------- */
+.mast{position:relative;z-index:1;display:flex;flex-direction:column;gap:1.6mm}
+.mast-top{display:flex;justify-content:space-between;align-items:center;font-size:8pt;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.mast-top .tag{display:inline-flex;align-items:center;gap:1.4mm}
+.mast-top .dot{width:2.2mm;height:2.2mm;border-radius:50%;background:var(--coral);display:inline-block}
+.mast-main{display:flex;align-items:center;justify-content:space-between;gap:3mm;
+  border-top:1mm solid var(--ink);border-bottom:.35mm solid var(--ink);padding:1.5mm 0 1.4mm}
+.mast-title{font-family:'HB Display','Jua',sans-serif;font-size:27pt;line-height:1;letter-spacing:-.01em;display:flex;align-items:center;gap:2.4mm}
+.mast-title .hl{color:var(--coral)}
+.mast-title .sun-ico{width:10.5mm;height:10.5mm;flex:none}
+.mast-issue{display:flex;align-items:center;gap:2.4mm}
+.issue-badge{background:var(--ink);color:#fff;font-family:'HB Head','Do Hyeon',sans-serif;font-size:12.5pt;
+  padding:1.2mm 3.4mm 1mm;border-radius:2mm;letter-spacing:.03em;transform:rotate(-2.5deg)}
+.mast-sub{display:flex;justify-content:space-between;align-items:center;font-size:8.2pt;color:var(--muted);font-weight:600}
+.mast-sub b{color:var(--coral)}
+
+/* ---------- 1면 톱뉴스 ---------- */
+.top-news{position:relative;z-index:1;margin-top:2.4mm;display:flex;flex-direction:column;gap:1.2mm}
+.kicker{display:inline-flex;align-items:center;gap:1.4mm;font-family:'HB Head','Do Hyeon',sans-serif;font-size:10pt;color:#fff;
+  background:var(--coral);border-radius:99mm;padding:.8mm 3mm .6mm;letter-spacing:.01em;align-self:flex-start}
+.kicker.teal{background:var(--teal)}
+.kicker.night{background:var(--ink)}
+.kicker.sun{color:var(--ink);background:var(--sun)}
+.top-headline{font-family:'HB Head','Do Hyeon',sans-serif;font-size:20pt;line-height:1.2;letter-spacing:-.01em;color:var(--ink);word-break:keep-all}
+.top-headline em{color:var(--coral);border-bottom:.9mm solid var(--sun)}
+.top-deck{font-size:9.8pt;font-weight:700;color:#33446A}
+.top-grid{display:grid;grid-template-columns:91mm 1fr;gap:3.4mm;margin-top:.6mm}
+figure{margin:0}
+.shot{border-radius:2.6mm;overflow:hidden;border:.45mm solid var(--ink);background:#fff;box-shadow:1.3mm 1.3mm 0 rgba(29,43,75,.14)}
+.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.top-shot{height:60mm}
+.top-shot img{object-position:50% 42%}
+figcaption{font-size:7.3pt;color:var(--muted);margin-top:.9mm;line-height:1.35}
+.src{display:inline-block;margin-left:1mm;color:#8A94A8}
+.top-body{display:flex;flex-direction:column;gap:1.6mm}
+.top-body p{font-size:8.9pt;line-height:1.5;word-break:keep-all}
+
+/* ---------- 단신 2개 ---------- */
+.news-row{position:relative;z-index:1;margin-top:2.6mm;display:grid;grid-template-columns:1fr 1fr;gap:3.2mm}
+.news-card{background:var(--card);border:.4mm solid var(--line);border-radius:3.2mm;padding:2.5mm 3mm 2.5mm;
+  display:flex;flex-direction:column;gap:1.1mm;position:relative;overflow:hidden;box-shadow:0 1mm 0 rgba(29,43,75,.05)}
+.news-card::before{content:"";position:absolute;left:0;top:0;right:0;height:1.3mm;background:var(--teal)}
+.news-card.coral::before{background:var(--coral)}
+.news-card .kicker{font-size:8.6pt;padding:.5mm 2.4mm .4mm}
+.news-card h2{font-family:'HB Head','Do Hyeon',sans-serif;font-size:13.4pt;line-height:1.2;letter-spacing:-.01em;word-break:keep-all}
+.news-card .card-body{font-size:8.3pt;line-height:1.47;word-break:keep-all}
+.news-card .card-body::after{content:"";display:block;clear:both}
+.news-card .card-body p + p{margin-top:1.1mm}
+.news-card .thumb{float:left;width:29mm;margin:.3mm 2.4mm .8mm 0}
+.news-card .thumb .shot{height:20mm;border-radius:2mm;box-shadow:.9mm .9mm 0 rgba(29,43,75,.13)}
+.news-card .thumb figcaption{font-size:6.4pt;line-height:1.3}
+.news-card .src{display:block;margin-left:0}
+.news-card .source{display:block;clear:both;font-size:6.9pt;color:#8A94A8;margin-top:1.4mm}
+
+/* ---------- 아래 3칸 ---------- */
+.bottom-row{position:relative;z-index:1;margin-top:2.6mm;display:grid;grid-template-columns:70mm 50mm 1fr;gap:2.6mm}
+.panel{background:var(--card);border:.4mm solid var(--line);border-radius:3.2mm;padding:2.3mm 2.8mm;position:relative;overflow:hidden}
+.panel-title{display:flex;align-items:center;gap:1.4mm;font-family:'HB Head','Do Hyeon',sans-serif;font-size:10.8pt;line-height:1}
+.panel-title .ico{width:6mm;height:6mm;flex:none}
+.panel-title small{font-family:'Pretendard','HB Body',sans-serif;font-size:7.2pt;color:var(--muted);font-weight:600;margin-left:auto}
+.words{display:flex;flex-direction:column;gap:1.3mm;margin-top:1.4mm}
+.word-item{border-top:.3mm dashed var(--line);padding-top:1.1mm}
+.word-item:first-child{border-top:0;padding-top:0}
+.word-head{display:flex;align-items:baseline;gap:1.4mm;flex-wrap:wrap}
+.word-head b{font-family:'HB Head','Do Hyeon',sans-serif;font-size:11pt;color:var(--ink);line-height:1.1}
+.word-head .han{font-size:7.6pt;color:var(--coral);font-weight:700}
+.word-item .mean{font-size:7.9pt;line-height:1.36;margin-top:.3mm}
+.word-item .ex{font-size:7.4pt;line-height:1.34;color:#46557A;margin-top:.25mm}
+.word-item .ex::before{content:"예 ";color:var(--teal);font-weight:800}
+.idiom-han{font-size:8.6pt;color:var(--coral);font-weight:700;letter-spacing:.08em;margin-top:1.4mm}
+.idiom-word{font-family:'HB Head','Do Hyeon',sans-serif;font-size:16.5pt;line-height:1.1;color:var(--ink);letter-spacing:.02em}
+.idiom-box .mean{font-size:7.9pt;line-height:1.38;margin-top:1mm}
+.idiom-box .ex{font-size:7.4pt;line-height:1.36;color:#46557A;margin-top:1mm;background:var(--sun-soft);border-radius:1.8mm;padding:1mm 1.4mm}
+.idiom-box .ex b{color:var(--teal)}
+.chart-box .panel-title small{font-size:6.9pt}
+.chart-sub{font-size:7.9pt;color:var(--muted);font-weight:600;margin:.8mm 0 .6mm}
+.chart-svg{display:block;width:100%;height:auto}
+.ck-tick{font-size:9px;fill:#8A94A8;font-family:'Pretendard','HB Body',sans-serif}
+.ck-unit{font-size:8.5px;fill:#8A94A8;font-family:'Pretendard','HB Body',sans-serif}
+.ck-label{font-size:13px;font-weight:800;fill:#1D2B4B;font-family:'Pretendard','HB Body',sans-serif}
+.ck-val{font-size:14px;font-weight:800;fill:#fff;font-family:'Pretendard','HB Body',sans-serif}
+.ck-val-out{font-size:14px;font-weight:800;fill:var(--ink);font-family:'Pretendard','HB Body',sans-serif}
+.chart-total{margin-top:.5mm;background:var(--sun-soft);border-radius:1.8mm;padding:.9mm 1.5mm;font-size:7.6pt;font-weight:800;line-height:1.28}
+.chart-total span{color:var(--coral)}
+.chart-note{font-size:7.4pt;color:var(--muted);margin-top:.6mm}
+
+.pfoot{position:relative;z-index:1;margin-top:auto;padding-top:1.6mm;border-top:.3mm solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;font-size:7.2pt;color:#8A94A8}
+
+/* ---------- 2면 ---------- */
+.p2-head{position:relative;z-index:1;display:flex;align-items:center;gap:2.4mm;border-bottom:.8mm solid var(--ink);padding-bottom:1.8mm}
+.p2-badge{font-family:'HB Head','Do Hyeon',sans-serif;font-size:12pt;background:var(--teal);color:#fff;border-radius:2mm;padding:.8mm 3mm .6mm}
+.p2-head .p2-title{font-family:'HB Display','Jua',sans-serif;font-size:15pt;color:var(--ink)}
+.p2-head .p2-right{margin-left:auto;font-size:7.8pt;color:var(--muted);font-weight:600}
+.curiosity{position:relative;z-index:1;margin-top:3mm;display:grid;grid-template-columns:1fr 97mm;gap:4mm}
+.cur-text{display:flex;flex-direction:column;gap:1.6mm;min-width:0}
+.cur-text h2{font-family:'HB Head','Do Hyeon',sans-serif;font-size:21pt;line-height:1.2;margin-top:1.4mm}
+.cur-text h2 em{color:var(--teal)}
+.cur-text p{font-size:9.2pt;line-height:1.58;word-break:keep-all}
+.cur-callout{margin-top:.6mm;background:var(--teal-soft);border-left:1.4mm solid var(--teal);border-radius:0 2.4mm 2.4mm 0;
+  padding:1.8mm 2.4mm;font-size:8.4pt;font-weight:700;color:#0B5E58;line-height:1.45}
+.cur-fig .shot{height:63mm}
+.cur-fig .shot img{object-position:50% 50%}
+
+.mid-row{position:relative;z-index:1;margin-top:3.2mm;display:grid;grid-template-columns:58mm 1fr;gap:3mm}
+.proverb-box{display:flex;flex-direction:column}
+.proverb-word{font-family:'HB Head','Do Hyeon',sans-serif;font-size:16.5pt;line-height:1.18;margin-top:1.8mm;color:var(--ink)}
+.proverb-box .mean{font-size:8.4pt;line-height:1.46;margin-top:1.4mm}
+.proverb-box .ex{font-size:7.9pt;line-height:1.42;color:#46557A;margin-top:1.4mm;background:var(--coral-soft);border-radius:1.8mm;padding:1.2mm 1.6mm}
+.proverb-write{margin-top:auto;padding-top:2mm;font-size:7.4pt;color:var(--muted);font-weight:600}
+.proverb-write .rline{height:7.2mm;border-bottom:.35mm solid #BCC5D6}
+.proverb-write .rline:first-of-type{margin-top:1.2mm}
+.eng-box .eng-hint{font-size:7.6pt;color:var(--muted);margin:.6mm 0 1.4mm}
+.eng-rows{display:flex;flex-direction:column;gap:1.8mm}
+.eng-row{display:flex;flex-direction:column;gap:.9mm;border-top:.3mm dashed var(--line);padding-top:1.4mm}
+.eng-row:first-child{border-top:0;padding-top:0}
+.eng-info{display:flex;flex-direction:column;gap:.3mm}
+.eng-sent{font-family:'HB Head','Do Hyeon',sans-serif;font-size:11.2pt;line-height:1.16;color:var(--ink);letter-spacing:.005em;white-space:nowrap}
+.eng-mean{font-size:7.8pt;color:var(--muted);font-weight:600;line-height:1.3}
+.eng-mean b{color:var(--teal)}
+.eng-write{display:flex;flex-direction:column;gap:1.1mm}
+.hw{position:relative;height:8.3mm;border-top:.35mm dashed #BFC6D6;border-bottom:.5mm solid #8E9BB2;border-radius:1mm 1mm 0 0;
+  background:linear-gradient(to bottom,transparent 49.5%,#D9DEE8 49.5%,#D9DEE8 50.8%,transparent 50.8%);overflow:hidden}
+.hw .trace{position:absolute;left:2mm;top:50%;transform:translateY(-52%);font-family:'HB Trace','Gaegu',cursive;
+  font-size:25pt;line-height:1;color:#B5AE99;letter-spacing:.06em;user-select:none;white-space:nowrap}
+.hw .trace b{color:#E7E1CF;font-weight:400}
+.hw.sent{height:7.6mm}
+.hw.sent .trace{font-size:15.5pt;letter-spacing:.01em;transform:translateY(-50%)}
+.hw.blank::after{content:"";position:absolute;left:2mm;right:2mm;top:50%;border-top:.3mm dotted #D9CBB2}
+
+.bottom-row2{position:relative;z-index:1;margin-top:3.2mm;display:grid;grid-template-columns:1.04fr 1fr;gap:3mm;flex:1;min-height:0}
+.ox-box{display:flex;flex-direction:column}
+.ox-hint{font-size:7.7pt;color:var(--muted);margin:.8mm 0 1.6mm}
+.ox-list{display:flex;flex-direction:column;gap:1.7mm}
+.ox-item{display:flex;align-items:center;gap:2mm;background:var(--paper);border:.35mm solid var(--line);border-radius:2.4mm;padding:1.8mm 2.2mm}
+.ox-num{flex:none;width:6.2mm;height:6.2mm;border-radius:50%;background:var(--ink);color:#fff;font-family:'HB Head','Do Hyeon',sans-serif;
+  font-size:10pt;display:flex;align-items:center;justify-content:center;line-height:1}
+.ox-q{font-size:8.9pt;line-height:1.42;font-weight:600;flex:1;min-width:0}
+.ox-marks{display:flex;gap:1.3mm;flex:none}
+.ox-mark{width:8.4mm;height:8.4mm;border:.45mm solid var(--ink);border-radius:1.8mm;display:flex;align-items:center;justify-content:center;
+  font-family:'HB Head','Do Hyeon',sans-serif;font-size:13pt;line-height:1;background:#fff}
+.ox-mark.o{border-color:var(--teal);color:var(--teal)}
+.ox-mark.x{border-color:var(--coral);color:var(--coral)}
+.ox-note{margin-top:auto;padding-top:1.6mm;font-size:7.6pt;color:var(--muted);display:flex;align-items:center;gap:1.4mm;flex-wrap:wrap}
+.ox-note b{color:var(--ink)}
+.answer-box{border:.45mm solid var(--ink);border-radius:2mm;background:var(--sun-soft);padding:1.2mm 2mm;display:flex;align-items:center;gap:2mm}
+.answer-box .ab-title{font-family:'HB Head','Do Hyeon',sans-serif;font-size:8.8pt;line-height:1.1;color:var(--ink);white-space:nowrap}
+.answer-box .ab-ans{font-size:8.4pt;font-weight:800;color:var(--ink);line-height:1.2}
+.answer-box .ab-ans span{color:var(--coral)}
+.flip{display:inline-block;transform:rotate(180deg)}
+.think-box{display:flex;flex-direction:column}
+.think-list{display:flex;flex-direction:column;gap:1.8mm;flex:1}
+.think-q{font-size:8.9pt;font-weight:700;line-height:1.42;display:flex;gap:1.6mm}
+.think-q .tq-num{flex:none;font-family:'HB Head','Do Hyeon',sans-serif;color:var(--coral);font-size:11pt;line-height:1.1}
+.ruled{display:flex;flex-direction:column;flex:1;justify-content:space-between;margin-top:1.2mm}
+.ruled .rline{height:7.6mm;border-bottom:.35mm solid #BCC5D6}
+
+@media screen{
+  html,body{background:#E7EAF0}
+  body{font-size:9.2pt}
+  .print-bar{display:block;position:sticky;top:0;z-index:99;background:#1D2B4B;color:#fff;
+    padding:calc(9px + env(safe-area-inset-top)) 14px 10px;box-shadow:0 2px 10px rgba(20,30,60,.28);
+    font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','HB Body',sans-serif}
+  .pb-in{display:flex;align-items:center;gap:10px;max-width:780px;margin:0 auto}
+  .pb-name{min-width:0;font-size:13px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+  .pb-name b{font-weight:800}
+  .pb-name small{display:block;margin-top:1px;font-size:11px;font-weight:600;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pb-btn{margin-left:auto;flex:none;appearance:none;-webkit-appearance:none;border:0;border-radius:12px;
+    background:#FFC42E;color:#1D2B4B;font-family:inherit;font-size:14px;font-weight:800;letter-spacing:-.02em;
+    padding:11px 14px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.22)}
+  .pb-btn:active{transform:translateY(1px);box-shadow:none}
+  .pb-btn[disabled]{opacity:.65}
+  .pb-hint{max-width:780px;margin:8px auto 0;font-size:11.5px;line-height:1.4;opacity:.78}
+  .pb-hint b{color:#FFC42E}
+  .sheet{display:flex;flex-direction:column;align-items:center;gap:14px;
+    padding:14px 8px calc(28px + env(safe-area-inset-bottom))}
+  .page{zoom:var(--fit,1);box-shadow:0 4px 18px rgba(29,43,75,.18)}
+}
+@media print{
+  .print-bar{display:none !important}
+  .sheet{display:block;padding:0;gap:0}
+  .page{zoom:1 !important;box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<div class="print-bar">
+  <div class="pb-in">
+    <div class="pb-name">🖨️ <b>하루 한 장 키즈 신문</b> 제2호
+      <small>2026년 12월 17일 목요일 · A4 2쪽</small></div>
+    <button type="button" class="pb-btn" id="printNow">🖨️ 바로 인쇄하기</button>
+  </div>
+  <div class="pb-hint">사파리에서 열면 바로 인쇄할 수 있어요 · 공유 → 프린트도 가능</div>
+</div><main class="sheet">
+  <section class="page p1">
+    <header class="mast">
+      <div class="mast-top">
+        <span class="tag"><span class="dot"></span>매일 아침 5분, 세상 읽기</span>
+        <span>2026년 12월 17일 목요일</span>
+      </div>
+      <div class="mast-main">
+        <div class="mast-title"><svg class="sun-ico" viewBox="0 0 48 48" aria-hidden="true">
+<circle cx="24" cy="24" r="11" fill="#FFC42E" stroke="#1D2B4B" stroke-width="2.6"/>
+<g stroke="#1D2B4B" stroke-width="2.8" stroke-linecap="round">
+<line x1="24" y1="3.5" x2="24" y2="9"/><line x1="24" y1="39" x2="24" y2="44.5"/>
+<line x1="3.5" y1="24" x2="9" y2="24"/><line x1="39" y1="24" x2="44.5" y2="24"/>
+<line x1="9.5" y1="9.5" x2="13.4" y2="13.4"/><line x1="34.6" y1="34.6" x2="38.5" y2="38.5"/>
+<line x1="38.5" y1="9.5" x2="34.6" y2="13.4"/><line x1="13.4" y1="34.6" x2="9.5" y2="38.5"/>
+</g>
+<circle cx="20" cy="23" r="1.5" fill="#1D2B4B"/><circle cx="28" cy="23" r="1.5" fill="#1D2B4B"/>
+<path d="M19.5 28 Q24 32 28.5 28" fill="none" stroke="#1D2B4B" stroke-width="2.2" stroke-linecap="round"/>
+</svg><span>하루 <span class="hl">한 장</span> 키즈 신문</span></div>
+        <div class="mast-issue"><span class="issue-badge">제2호</span></div>
+      </div>
+      <div class="mast-sub"><span>초등 4~6학년을 위한 오늘의 뉴스</span><span><b>1면</b> · 오늘의 뉴스</span></div>
+    </header>
+
+    <section class="top-news">
+      <span class="kicker">오늘의 톱뉴스 · 우주</span>
+      <h1 class="top-headline">빅뱅 뒤 11억 년…<em>가장 원시적인 은하</em> 찾았다</h1>
+      <p class="top-deck">탄소·산소가 태양의 수천~1만분의 1뿐인 ‘UMP-DLA-1’… 첫 별이 어떻게 태어났는지 알려 줄 단서예요.</p>
+      <div class="top-grid">
+        <figure class="top-fig">
+          <div class="shot top-shot"><img src="kids-assets/images/top-galaxy.jpg" alt="칠레의 높은 산 위 천문대가 별이 가득한 밤하늘에서 멀리 빛나는 어린 은하를 향해 있는 모습"></div>
+          <figcaption>▲ 칠레 안데스산맥의 천문대에서 126억 광년 밖 원시은하의 빛을 관측하는 상상도. (일러스트) <span class="src">출처: 연합뉴스·네이처(2026.12.17)</span></figcaption>
+        </figure>
+        <div class="top-body"><p class="p">독일 막스 플랑크 천문학 연구소 등 국제 연구팀이 빅뱅 뒤 <strong>약 11억 년</strong>이 지난 우주에서 원시은하 <strong>‘UMP-DLA-1’</strong>을 발견했어요. 17일 국제학술지 ‘네이처’에 실린 이 연구는 지금까지 본 은하 가운데 <strong>화학적으로 가장 원시적인</strong> 사례예요.</p>
+<p class="p">연구팀은 칠레 안데스산맥의 제미니 사우스 망원경으로 먼 퀘이사 30개를 관측하다가, 퀘이사 ‘J1941-4500’의 빛이 은하의 가스를 지나며 일부 흡수된 흔적을 찾아냈어요. 이 은하는 지구에서 <strong>126억 광년</strong> 떨어져 있고, 별은 <strong>1만 개도 안 될 만큼</strong> 작아요.</p>
+<p class="p">가스 속 탄소는 태양의 약 <strong>1만1천분의 1</strong>, 산소는 <strong>5천분의 1</strong>밖에 되지 않았어요. 별은 가스가 식어야 작게 쪼개져 만들어지는데, 탄소와 산소가 너무 적으니 태양보다 큰 별이 많이 태어났을 것으로 보여요.</p>
+<p class="p">연구팀은 앞으로 제임스 웹 우주망원경으로 이 은하를 더 자세히 살펴볼 계획이에요. 우주가 태어난 직후 <strong>첫 별이 어떤 환경에서 태어났는지</strong> 풀 열쇠가 될 전망이에요.</p></div>
+      </div>
+    </section>
+
+    <section class="news-row">
+      <article class="news-card ">
+        <span class="kicker teal">동물 · 자연</span>
+        <h2>수백만 마리 제왕나비, 멕시코 숲에 겨울을 차렸다</h2>
+        <div class="card-body">
+          <figure class="thumb">
+            <div class="shot"><img src="kids-assets/images/news-monarch.jpg" alt="멕시코 산림의 큰 나무들을 가득 덮고 하늘을 날아다니는 주황색 제왕나비 떼"></div>
+            <figcaption>▲ 제왕나비들이 멕시코 미초아칸주의 숲을 가득 덮고 있어요. (일러스트)</figcaption>
+          </figure>
+          <p class="p">캐나다와 미국에서 출발한 <strong>수백만 마리 제왕나비</strong>가 멕시코 미초아칸 주의 산림 보호구역에 도착했어요. 추운 겨울을 피해 <strong>4~5개월</strong> 머무는 ‘겨울 휴양지’예요.</p>
+<p class="p">나비들은 8월 말부터 9월 사이에 출발해 <strong>최대 4,800km</strong>를 날아왔어요. 그런데 이 나비들은 태어나서 <strong>한 번도 가 본 적 없는</strong> 숲의 정확한 자리를 찾아내요.</p>
+<p class="p">바람과 태양의 방향, 지구의 자기장을 느껴 길을 찾는 것으로 알려졌어요. 보호구역은 나비가 잘 지내는지 살피려고 올해 2월 <strong>센서 175개</strong>를 설치했어요. 전문가들은 가뭄으로 나비가 먹을 식물이 줄어든 점을 걱정해요.</p>
+          <span class="source">출처: BBC·뉴사이언티스트(2026.12.16)</span>
+        </div>
+      </article>
+      <article class="news-card coral">
+        <span class="kicker teal">스포츠</span>
+        <h2>이강인, 아틀레티코 이적 후 첫 <span class="nw">멀티 도움</span></h2>
+        <div class="card-body">
+          <figure class="thumb">
+            <div class="shot"><img src="kids-assets/images/news-lee.jpg" alt="빨간색과 흰색 줄무늬 유니폼을 입은 축구 선수가 왼발로 공을 차며 패스를 보내는 모습"></div>
+            <figcaption>▲ 이강인이 왼발로 감각적인 패스를 보내고 있어요. (일러스트)</figcaption>
+          </figure>
+          <p class="p">이강인이 17일(한국시간) 스페인 코파 델 레이(국왕컵) 32강에서 <strong>도움 2개</strong>를 올리며 팀의 <strong>5-0 대승</strong>을 이끌었어요. 지난 7월 아틀레티코 마드리드로 이적한 뒤 한 경기에서 공격포인트 2개를 올린 건 처음이에요.</p>
+<p class="p">전반 11분 오른쪽에서 올린 코너킥을 크리스티안 로메로가 헤더로 넣어 선제골을 도왔고, 후반 11분에는 수비수 사이를 가르는 패스로 아르나우 오르티스의 골을 도왔어요.</p>
+<p class="p">이날 오르티스는 <strong>4골</strong>을 몰아쳤고, 이강인은 시즌 공격포인트를 <strong>3골 4도움</strong>으로 늘렸어요. 아틀레티코는 16강에 올랐어요.</p>
+          <span class="source">출처: 연합뉴스·스포츠조선(2026.12.17)</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="bottom-row">
+      <div class="panel word-box">
+        <div class="panel-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3" fill="var(--teal)"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>오늘의 단어<small>3개</small></div>
+        <div class="words"><div class="word-item">
+          <div class="word-head"><b>원시은하</b><span class="han">原始銀河</span></div>
+          <div class="mean">우주가 생긴 뒤 아주 오랜 옛날, 초기에 만들어진 은하.</div>
+          <div class="ex">UMP-DLA-1은 빅뱅 뒤 11억 년이 지난 초기 우주의 원시은하예요.</div>
+        </div><div class="word-item">
+          <div class="word-head"><b>퀘이사</b></div>
+          <div class="mean">우주 멀리 있는 은하의 중심에서 엄청나게 밝은 빛을 내는 천체.</div>
+          <div class="ex">퀘이사의 빛이 은하의 가스를 지나며 흔적을 남겼어요.</div>
+        </div><div class="word-item">
+          <div class="word-head"><b>도움</b></div>
+          <div class="mean">축구에서 동료가 골을 넣도록 공을 넘겨 주는 것.</div>
+          <div class="ex">이강인이 한 경기에서 도움 2개를 올렸어요.</div>
+        </div></div>
+      </div>
+      <div class="panel idiom-box">
+        <div class="panel-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="var(--coral)"/><path d="M8 10.5h8M8 14h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>오늘의 사자성어</div>
+        <div class="idiom-han">溫故知新</div>
+        <div class="idiom-word">온고지신</div>
+        <p class="mean">옛것을 익히고 그것을 바탕으로 <strong>새것을 깨달음</strong>을 뜻해요.</p>
+        <p class="ex"><b>예</b> 126억 년 전 옛 우주를 연구해 오늘의 별과 은하를 더 잘 알게 되니 정말 온고지신이에요!</p>
+      </div>
+      <div class="panel chart-box">
+        <div class="panel-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="5" height="8" rx="1.4" fill="var(--coral)"/><rect x="10" y="8" width="5" height="13" rx="1.4" fill="var(--coral)" opacity=".75"/><rect x="17" y="4" width="5" height="17" rx="1.4" fill="var(--coral)" opacity=".5"/></svg>그래프로 보는 뉴스</div>
+        <div class="chart-sub">우주의 시간 속에서 본 UMP-DLA-1 은하</div>
+        <svg class="chart-svg" viewBox="0 0 276 150" role="img" aria-label="우주의 시간 속에서 본 UMP-DLA-1 은하 막대그래프">
+<line x1="82.0" y1="18" x2="82.0" y2="116" stroke="var(--line2)" stroke-width="1.4"/>
+<text x="82.0" y="136" text-anchor="middle" class="ck-tick">0</text>
+<line x1="126.5" y1="18" x2="126.5" y2="116" stroke="var(--line2)" stroke-width="1.4" stroke-dasharray="3 4"/>
+<text x="126.5" y="136" text-anchor="middle" class="ck-tick">35</text>
+<line x1="171.0" y1="18" x2="171.0" y2="116" stroke="var(--line2)" stroke-width="1.4" stroke-dasharray="3 4"/>
+<text x="171.0" y="136" text-anchor="middle" class="ck-tick">70</text>
+<line x1="215.5" y1="18" x2="215.5" y2="116" stroke="var(--line2)" stroke-width="1.4" stroke-dasharray="3 4"/>
+<text x="215.5" y="136" text-anchor="middle" class="ck-tick">105</text>
+<line x1="260.0" y1="18" x2="260.0" y2="116" stroke="var(--line2)" stroke-width="1.4" stroke-dasharray="3 4"/>
+<text x="260.0" y="136" text-anchor="middle" class="ck-tick">140</text>
+<text x="260" y="12" text-anchor="end" class="ck-unit">단위: 억 년</text>
+<text x="75" y="52" text-anchor="end" class="ck-label">이 은하의 빛</text>
+<rect x="82" y="30" width="14.0" height="30" rx="7" fill="var(--teal)"/>
+<text x="102.0" y="52" text-anchor="start" class="ck-val-out">11</text>
+<text x="75" y="100" text-anchor="end" class="ck-label">지금 우주</text>
+<rect x="82" y="78" width="175.5" height="30" rx="7" fill="var(--coral)"/>
+<text x="249.5" y="100" text-anchor="end" class="ck-val">138</text>
+</svg>
+        <div class="chart-total">빅뱅 뒤 <span>11억 년</span>이 지났을 때 출발한 빛이 <span>126억 광년</span>을 날아와 지금 망원경에 닿았어요.</div>
+        <div class="chart-note">빅뱅은 약 138억 년 전 · 출처: Nature·연합뉴스</div>
+      </div>
+    </section>
+
+    <footer class="pfoot">
+      <span>하루 한 장 키즈 신문 · 제2호 · 2026년 12월 17일 목요일</span>
+      <span>오늘의 뉴스는 2026년 12월 16~17일 보도 기준</span>
+    </footer>
+  </section>
+  <section class="page p2 last">
+    <header class="p2-head">
+      <span class="p2-badge">2면</span>
+      <span class="p2-title">상식과 놀이</span>
+      <span class="p2-right">하루 한 장 키즈 신문 · 제2호</span>
+    </header>
+
+    <section class="curiosity">
+      <div class="cur-text">
+        <span class="kicker teal">호기심 상식 · 우주</span>
+        <h2>126억 년 전 빛을 <em>오늘</em> 본다고?</h2>
+        <p class="p">우리 눈에 보이는 태양빛도 사실은 <strong>8분 20초 전</strong>에 태양을 떠난 빛이에요. 빛은 1초에 약 30만 km를 달리지만, 우주는 그보다 훨씬 넓기 때문이에요.</p>
+<p class="p">그래서 아주 강력한 망원경으로 <strong>126억 광년</strong> 떨어진 은하를 보면, 그 은하가 126억 년 전에 보낸 빛을 지금 보는 셈이에요. <strong>‘광년’은 빛이 1년 동안 가는 거리</strong>로 약 9조 4,600억 km예요.</p>
+<p class="p">망원경은 멀리서 오는 빛을 거대한 거울로 모아 크게 만들어요. 칠레 높은 산 위에 있는 망원경처럼 <strong>공기가 맑고 건조한 곳</strong>에 두면 별빛이 덜 흔들려 더 또렷하게 보여요.</p>
+<p class="p">하늘을 보는 일은 <strong>우주의 타임머신</strong>을 타는 것과 같아요. 오늘 발견한 원시은하도 126억 년 전 그 모습 그대로를 보여 주는 거예요.</p>
+        <div class="cur-callout">빛은 1초에 약 30만 km! 1초면 지구를 7바퀴 반이나 돌 수 있어요.</div>
+      </div>
+      <figure class="cur-fig">
+        <div class="shot"><img src="kids-assets/images/curiosity-telescope.jpg" alt="밤하늘 아래 언덕에서 소년이 망원경을 들여다보고, 하늘에는 아주 먼 은하에서 긴 빛의 띠가 망원경까지 이어지는 모습"></div>
+        <figcaption>망원경은 멀리 있는 천체일수록 그 천체의 오래전 모습을 보고 있어요. (일러스트)</figcaption>
+      </figure>
+    </section>
+
+    <section class="mid-row">
+      <div class="panel proverb-box">
+        <div class="panel-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="var(--teal)"/><path d="M8.5 11h7M8.5 14.5h4.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>오늘의 속담</div>
+        <div class="proverb-word">티끌 모아 태산</div>
+        <p class="mean">아주 작은 티끌이라도 모이면 큰 산이 된다는 뜻이에요. <strong>작은 일도 꾸준히 모으면 큰 성과</strong>를 이룰 수 있다는 것이지요.</p>
+        <p class="ex"><b>예</b> 별 1만 개도 안 되는 작은 은하가 우주의 첫 별을 푸는 큰 단서가 됐어요. 정말 ‘티끌 모아 태산’이네요!</p>
+        <div class="proverb-write">✏️ 속담을 한 번 따라 써 보세요
+          <div class="rline"></div><div class="rline"></div>
+        </div>
+      </div>
+      <div class="panel eng-box">
+        <div class="panel-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19c4-1 5-13 9-13 2.5 0 3 2.5 1 5-2 2.5-5 2-4 5 1 2.4 4 2 6 0" fill="none" stroke="var(--coral)" stroke-width="2.4" stroke-linecap="round"/></svg>영어 문장 쓰기<small>점선 글씨를 따라 써 보세요</small></div>
+        <div class="eng-hint">오늘 기사에서 뽑은 영어 문장 2개 · 점선 글씨를 한 번 따라 쓰고, 아래 빈 줄에 한 번 더 써 보세요.</div>
+        <div class="eng-rows">
+        <div class="eng-row">
+          <div class="eng-info">
+            <div class="eng-sent">The telescope sees light from long ago.</div>
+            <div class="eng-mean">뜻: 그 망원경은 아주 먼 옛날의 빛을 봐요. · 톱뉴스 · 126억 년 전 원시은하</div>
+          </div>
+          <div class="eng-write">
+            <div class="hw sent"><span class="trace">T<b>h</b>e<b> </b>t<b>e</b>l<b>e</b>s<b>c</b>o<b>p</b>e<b> </b>s<b>e</b>e<b>s</b> <b>l</b>i<b>g</b>h<b>t</b> <b>f</b>r<b>o</b>m<b> </b>l<b>o</b>n<b>g</b> <b>a</b>g<b>o</b>.</span></div>
+            <div class="hw sent blank"></div>
+          </div>
+        </div>
+        <div class="eng-row">
+          <div class="eng-info">
+            <div class="eng-sent">Monarch butterflies fly south for the winter.</div>
+            <div class="eng-mean">뜻: 제왕나비들은 겨울을 나러 남쪽으로 날아가요. · 단신 · 제왕나비의 겨울 여행</div>
+          </div>
+          <div class="eng-write">
+            <div class="hw sent"><span class="trace">M<b>o</b>n<b>a</b>r<b>c</b>h<b> </b>b<b>u</b>t<b>t</b>e<b>r</b>f<b>l</b>i<b>e</b>s<b> </b>f<b>l</b>y<b> </b>s<b>o</b>u<b>t</b>h<b> </b>f<b>o</b>r<b> </b>t<b>h</b>e<b> </b>w<b>i</b>n<b>t</b>e<b>r</b>.</span></div>
+            <div class="hw sent blank"></div>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="bottom-row2">
+      <div class="panel ox-box">
+        <div class="panel-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="6" fill="none" stroke="var(--coral)" stroke-width="2.4"/><path d="M14 8l6 8M20 8l-6 8" stroke="var(--coral)" stroke-width="2.4" stroke-linecap="round"/></svg>O·X 퀴즈<small>맞으면 O, 틀리면 X에 동그라미</small></div>
+        <div class="ox-hint">오늘 읽은 기사를 떠올리며 연필로 표시해 보세요.</div>
+        <div class="ox-list">
+          <div class="ox-item">
+            <span class="ox-num">1</span>
+            <span class="ox-q">UMP-DLA-1은 빅뱅 뒤 약 11억 년이 지난 우주에서 발견됐다.</span>
+            <span class="ox-marks"><span class="ox-mark o">O</span><span class="ox-mark x">X</span></span>
+          </div>
+          <div class="ox-item">
+            <span class="ox-num">2</span>
+            <span class="ox-q">UMP-DLA-1의 가스에는 탄소와 산소가 태양보다 아주 많다.</span>
+            <span class="ox-marks"><span class="ox-mark o">O</span><span class="ox-mark x">X</span></span>
+          </div>
+          <div class="ox-item">
+            <span class="ox-num">3</span>
+            <span class="ox-q">제왕나비는 캐나다와 미국에서 날아와 멕시코 숲에서 겨울을 난다.</span>
+            <span class="ox-marks"><span class="ox-mark o">O</span><span class="ox-mark x">X</span></span>
+          </div>
+          <div class="ox-item">
+            <span class="ox-num">4</span>
+            <span class="ox-q">이강인은 아틀레티코에서 한 경기에 도움 3개를 올렸다.</span>
+            <span class="ox-marks"><span class="ox-mark o">O</span><span class="ox-mark x">X</span></span>
+          </div></div>
+        <div class="ox-note">
+          <div class="answer-box">
+            <span class="ab-title">🙃 정답<br>거꾸로 뒤집어 보세요!</span>
+            <span class="ab-ans flip">1. O 2. X 3. O 4. X</span>
+          </div>
+        </div>
+      </div>
+      <div class="panel think-box">
+        <div class="panel-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 0 0-4 12.7V19h8v-3.3A7 7 0 0 0 12 3z" fill="var(--teal)"/><path d="M9.5 21.5h5" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"/></svg>생각 주머니<small>자유롭게 써 보세요</small></div>
+        <div class="think-list">
+          <div>
+            <div class="think-q"><span class="tq-num">Q1</span><span>126억 년 전 우주의 모습을 직접 볼 수 있다면, 무엇이 가장 궁금할까요?</span></div>
+            <div class="ruled" style="flex:none"><div class="rline"></div><div class="rline"></div><div class="rline"></div><div class="rline"></div></div>
+          </div>
+          <div>
+            <div class="think-q"><span class="tq-num">Q2</span><span>오늘 나온 세 가지 뉴스(우주·나비·축구) 중 가장 해 보고 싶은 일은 무엇인가요? 그 이유도 써 보세요.</span></div>
+            <div class="ruled" style="flex:none"><div class="rline"></div><div class="rline"></div><div class="rline"></div><div class="rline"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="pfoot">
+      <span>하루 한 장 키즈 신문 · 제2호 · 2026년 12월 17일 목요일</span>
+      <span>2면 · 상식과 놀이</span>
+    </footer>
+  </section>
+</main>
+
+<script>
+(function () {
+  /* 화면 폭에 맞춰 A4 쪽을 줄여 보여 줍니다 (@media screen 에서만 적용) */
+  function fit() {
+    var w = document.documentElement.clientWidth || window.innerWidth || 390;
+    var pageW = 210 * 96 / 25.4;              /* 210mm → 793.7px */
+    var z = Math.min(1, Math.max(0.2, (w - 16) / pageW));
+    document.documentElement.style.setProperty('--fit', z.toFixed(4));
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function () { setTimeout(fit, 120); });
+  fit();
+
+  /* 삽화 4장이 다 뜬 뒤에 인쇄합니다 */
+  function ready() {
+    var imgs = document.images;
+    for (var i = 0; i < imgs.length; i++) {
+      if (!imgs[i].complete || !imgs[i].naturalWidth) return false;
+    }
+    return true;
+  }
+  var btn = document.getElementById('printNow');
+  if (btn) btn.addEventListener('click', function () {
+    if (ready()) { window.print(); return; }
+    var label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = '그림 불러오는 중…';
+    var n = 0;
+    var t = setInterval(function () {
+      if (ready() || ++n > 40) {
+        clearInterval(t);
+        btn.disabled = false;
+        btn.textContent = label;
+        window.print();
+      }
+    }, 150);
+  });
+})();
+</script>
+
+</body>
+</html>
