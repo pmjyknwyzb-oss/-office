@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2B4B">
-<title>하루 한 장 키즈 신문 제5호 — 2026년 12월 20일 일요일</title>
+<title>하루 한 장 키즈 신문 제6호 — 2026년 12월 21일 월요일</title>
 <style>
 @font-face{font-family:'HB Display';src:url('kids-assets/fonts/jua.woff') format('woff');font-weight:400;font-display:swap}
 @font-face{font-family:'HB Head';src:url('kids-assets/fonts/dohyeon.woff') format('woff');font-weight:400;font-display:swap}
@@ -20,9 +20,12 @@ html,body{margin:0;padding:0;background:#fff}
 body{font-family:'Pretendard','HB Body','Noto Sans CJK KR',sans-serif;color:var(--ink);
   -webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:9.2pt;line-height:1.52}
 @page{size:A4 portrait;margin:0}
-.page{width:210mm;height:296.6mm;padding:8mm 9mm 5.5mm;background:var(--paper);position:relative;
+.page{width:210mm;height:296.6mm;padding:6.5mm 9mm 4.5mm;background:var(--paper);position:relative;
   overflow:hidden;display:flex;flex-direction:column;break-after:page;page-break-after:always}
 .page.last{break-after:auto;page-break-after:auto}
+.page > *{flex:none}
+.page > .bottom-row{flex:1 0 auto}
+.page > .pfoot{margin-top:auto}
 .page::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(circle at 100% 0%,rgba(255,196,46,.13),transparent 26%),
              radial-gradient(circle at 0% 100%,rgba(13,158,147,.09),transparent 24%)}
@@ -32,161 +35,178 @@ em{font-style:normal;color:var(--coral)}
 .nw{white-space:nowrap}
 
 /* ---------- 제호 ---------- */
-.mast{position:relative;z-index:1;display:flex;flex-direction:column;gap:1.6mm}
-.mast-top{display:flex;justify-content:space-between;align-items:center;font-size:8pt;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.mast{position:relative;z-index:1;display:flex;flex-direction:column;gap:1.2mm}
+.mast-top{display:flex;justify-content:space-between;align-items:center;font-size:7.6pt;color:var(--muted);font-weight:600;letter-spacing:.02em}
 .mast-top .tag{display:inline-flex;align-items:center;gap:1.4mm}
 .mast-top .dot{width:2.2mm;height:2.2mm;border-radius:50%;background:var(--coral);display:inline-block}
 .mast-main{display:flex;align-items:center;justify-content:space-between;gap:3mm;
-  border-top:1mm solid var(--ink);border-bottom:.35mm solid var(--ink);padding:1.5mm 0 1.4mm}
-.mast-title{font-family:'HB Display','Jua',sans-serif;font-size:27pt;line-height:1;letter-spacing:-.01em;display:flex;align-items:center;gap:2.4mm}
+  border-top:1mm solid var(--ink);border-bottom:.35mm solid var(--ink);padding:1.1mm 0 1mm}
+.mast-title{font-family:'HB Display','Jua',sans-serif;font-size:23.5pt;line-height:1;letter-spacing:-.01em;display:flex;align-items:center;gap:2.4mm}
 .mast-title .hl{color:var(--coral)}
-.mast-title .sun-ico{width:10.5mm;height:10.5mm;flex:none}
-.mast-issue{display:flex;align-items:center;gap:2.4mm}
-.issue-badge{background:var(--ink);color:#fff;font-family:'HB Head','Do Hyeon',sans-serif;font-size:12.5pt;
+.mast-title .sun-ico{width:9.5mm;height:9.5mm;flex:none}
+.mast-issue{display:flex;align-items:center;gap:2mm}
+.issue-badge{background:var(--ink);color:#fff;font-family:'HB Head','Do Hyeon',sans-serif;font-size:11.5pt;
   padding:1.2mm 3.4mm 1mm;border-radius:2mm;letter-spacing:.03em;transform:rotate(-2.5deg)}
-.mast-sub{display:flex;justify-content:space-between;align-items:center;font-size:8.2pt;color:var(--muted);font-weight:600}
+.ed-badge{color:#fff;font-family:'HB Head','Do Hyeon',sans-serif;font-size:10.5pt;
+  padding:1.2mm 3mm 1mm;border-radius:2mm;letter-spacing:.03em;transform:rotate(2deg)}
+.ed-badge.e5{background:var(--teal)}
+.ed-badge.m1{background:var(--coral)}
+.mast-sub{display:flex;justify-content:space-between;align-items:center;font-size:7.8pt;color:var(--muted);font-weight:600}
 .mast-sub b{color:var(--coral)}
 
 /* ---------- 1면 톱뉴스 ---------- */
-.top-news{position:relative;z-index:1;margin-top:2.4mm;display:flex;flex-direction:column;gap:1.2mm}
+.top-news{position:relative;z-index:1;margin-top:1.8mm;display:flex;flex-direction:column;gap:.85mm}
 .kicker{display:inline-flex;align-items:center;gap:1.4mm;font-family:'HB Head','Do Hyeon',sans-serif;font-size:10pt;color:#fff;
   background:var(--coral);border-radius:99mm;padding:.8mm 3mm .6mm;letter-spacing:.01em;align-self:flex-start}
 .kicker.teal{background:var(--teal)}
-.kicker.night{background:var(--ink)}
-.kicker.sun{color:var(--ink);background:var(--sun)}
-.top-headline{font-family:'HB Head','Do Hyeon',sans-serif;font-size:20pt;line-height:1.2;letter-spacing:-.01em;color:var(--ink);word-break:keep-all}
+.top-headline{font-family:'HB Head','Do Hyeon',sans-serif;font-size:18.5pt;line-height:1.2;letter-spacing:-.01em;color:var(--ink);word-break:keep-all}
 .top-headline em{color:var(--coral);border-bottom:.9mm solid var(--sun)}
-.top-deck{font-size:9.8pt;font-weight:700;color:#33446A}
-.top-grid{display:grid;grid-template-columns:91mm 1fr;gap:3.4mm;margin-top:.6mm}
+.top-deck{font-size:8.9pt;font-weight:700;color:#33446A;line-height:1.4}
+.top-grid{display:grid;grid-template-columns:86mm 1fr;gap:3mm;margin-top:.3mm}
 figure{margin:0}
 .shot{border-radius:2.6mm;overflow:hidden;border:.45mm solid var(--ink);background:#fff;box-shadow:1.3mm 1.3mm 0 rgba(29,43,75,.14)}
 .shot img{display:block;width:100%;height:100%;object-fit:cover}
-.top-shot{height:60mm}
+.top-shot{height:52mm}
 .top-shot img{object-position:50% 42%}
-figcaption{font-size:7.3pt;color:var(--muted);margin-top:.9mm;line-height:1.35}
+figcaption{font-size:7pt;color:var(--muted);margin-top:.7mm;line-height:1.32}
 .src{display:inline-block;margin-left:1mm;color:#8A94A8}
-.top-body{display:flex;flex-direction:column;gap:1.6mm}
-.top-body p{font-size:8.9pt;line-height:1.5;word-break:keep-all}
+.top-body{display:flex;flex-direction:column;gap:1.05mm}
+.top-body p{font-size:8.3pt;line-height:1.42;word-break:keep-all}
 
 /* ---------- 단신 2개 ---------- */
-.news-row{position:relative;z-index:1;margin-top:2.6mm;display:grid;grid-template-columns:1fr 1fr;gap:3.2mm}
-.news-card{background:var(--card);border:.4mm solid var(--line);border-radius:3.2mm;padding:2.5mm 3mm 2.5mm;
-  display:flex;flex-direction:column;gap:1.1mm;position:relative;overflow:hidden;box-shadow:0 1mm 0 rgba(29,43,75,.05)}
+.news-row{position:relative;z-index:1;margin-top:1.8mm;display:grid;grid-template-columns:1fr 1fr;gap:2.8mm}
+.news-card{background:var(--card);border:.4mm solid var(--line);border-radius:3.2mm;padding:2mm 2.8mm 1.9mm;
+  display:flex;flex-direction:column;gap:.7mm;position:relative;overflow:hidden;box-shadow:0 1mm 0 rgba(29,43,75,.05)}
 .news-card::before{content:"";position:absolute;left:0;top:0;right:0;height:1.3mm;background:var(--teal)}
 .news-card.coral::before{background:var(--coral)}
 .news-card .kicker{font-size:8.6pt;padding:.5mm 2.4mm .4mm}
-.news-card h2{font-family:'HB Head','Do Hyeon',sans-serif;font-size:13.4pt;line-height:1.2;letter-spacing:-.01em;word-break:keep-all}
-.news-card .card-body{font-size:8.3pt;line-height:1.47;word-break:keep-all}
+.news-card h2{font-family:'HB Head','Do Hyeon',sans-serif;font-size:12pt;line-height:1.2;letter-spacing:-.01em;word-break:keep-all}
+.news-card .card-body{font-size:7.9pt;line-height:1.42;word-break:keep-all}
 .news-card .card-body::after{content:"";display:block;clear:both}
-.news-card .card-body p + p{margin-top:1.1mm}
-.news-card .thumb{float:left;width:29mm;margin:.3mm 2.4mm .8mm 0}
-.news-card .thumb .shot{height:20mm;border-radius:2mm;box-shadow:.9mm .9mm 0 rgba(29,43,75,.13)}
-.news-card .thumb figcaption{font-size:6.4pt;line-height:1.3}
-.news-card .src{display:block;margin-left:0}
-.news-card .source{display:block;clear:both;font-size:6.9pt;color:#8A94A8;margin-top:1.4mm}
+.news-card .card-body p + p{margin-top:.75mm}
+.news-card .thumb{float:left;width:26mm;margin:.3mm 2.2mm .7mm 0}
+.news-card .thumb .shot{height:17.5mm;border-radius:2mm;box-shadow:.9mm .9mm 0 rgba(29,43,75,.13)}
+.news-card .thumb figcaption{font-size:6.3pt;line-height:1.3}
+.news-card .source{display:block;clear:both;font-size:6.7pt;color:#8A94A8;margin-top:.8mm}
 
-/* ---------- 아래 3칸 ---------- */
-.bottom-row{position:relative;z-index:1;margin-top:2.6mm;display:grid;grid-template-columns:70mm 50mm 1fr;gap:2.6mm}
-.panel{background:var(--card);border:.4mm solid var(--line);border-radius:3.2mm;padding:2.3mm 2.8mm;position:relative;overflow:hidden}
+/* ---------- 1면 아래 2칸: 어휘 + 그래프 ---------- */
+.bottom-row{position:relative;z-index:1;margin-top:1.8mm;display:grid;grid-template-columns:92mm 1fr;gap:2.6mm;flex:1 0 auto;min-height:0}
+.panel{background:var(--card);border:.4mm solid var(--line);border-radius:3.2mm;padding:2mm 2.6mm;position:relative;overflow:hidden}
 .panel-title{display:flex;align-items:center;gap:1.4mm;font-family:'HB Head','Do Hyeon',sans-serif;font-size:10.8pt;line-height:1}
 .panel-title .ico{width:6mm;height:6mm;flex:none}
 .panel-title small{font-family:'Pretendard','HB Body',sans-serif;font-size:7.2pt;color:var(--muted);font-weight:600;margin-left:auto}
-.words{display:flex;flex-direction:column;gap:1.3mm;margin-top:1.4mm}
-.word-item{border-top:.3mm dashed var(--line);padding-top:1.1mm}
+.words{display:flex;flex-direction:column;gap:1.6mm;margin-top:1mm;flex:1;justify-content:space-evenly}
+.word-item{border-top:.3mm dashed var(--line);padding-top:1.5mm}
 .word-item:first-child{border-top:0;padding-top:0}
 .word-head{display:flex;align-items:baseline;gap:1.4mm;flex-wrap:wrap}
-.word-head b{font-family:'HB Head','Do Hyeon',sans-serif;font-size:11pt;color:var(--ink);line-height:1.1}
-.word-head .han{font-size:7.6pt;color:var(--coral);font-weight:700}
-.word-item .mean{font-size:7.9pt;line-height:1.36;margin-top:.3mm}
-.word-item .ex{font-size:7.4pt;line-height:1.34;color:#46557A;margin-top:.25mm}
+.word-head b{font-family:'HB Head','Do Hyeon',sans-serif;font-size:12pt;color:var(--ink);line-height:1.1}
+.word-head .han{font-size:8pt;color:var(--coral);font-weight:700}
+.word-item .mean{font-size:8.3pt;line-height:1.46;margin-top:.3mm}
+.word-item .ex{font-size:7.8pt;line-height:1.4;color:#46557A;margin-top:.25mm}
 .word-item .ex::before{content:"예 ";color:var(--teal);font-weight:800}
-.idiom-han{font-size:8.6pt;color:var(--coral);font-weight:700;letter-spacing:.08em;margin-top:1.4mm}
-.idiom-word{font-family:'HB Head','Do Hyeon',sans-serif;font-size:16.5pt;line-height:1.1;color:var(--ink);letter-spacing:.02em}
-.idiom-box .mean{font-size:7.9pt;line-height:1.38;margin-top:1mm}
-.idiom-box .ex{font-size:7.4pt;line-height:1.36;color:#46557A;margin-top:1mm;background:var(--sun-soft);border-radius:1.8mm;padding:1mm 1.4mm}
-.idiom-box .ex b{color:var(--teal)}
-.chart-box .panel-title small{font-size:6.9pt}
-.chart-sub{font-size:7.9pt;color:var(--muted);font-weight:600;margin:.8mm 0 .6mm}
-.chart-svg{display:block;width:100%;height:auto}
-.ck-tick{font-size:9px;fill:#8A94A8;font-family:'Pretendard','HB Body',sans-serif}
-.ck-unit{font-size:8.5px;fill:#8A94A8;font-family:'Pretendard','HB Body',sans-serif}
-.ck-label{font-size:13px;font-weight:800;fill:#1D2B4B;font-family:'Pretendard','HB Body',sans-serif}
-.ck-val{font-size:14px;font-weight:800;fill:#fff;font-family:'Pretendard','HB Body',sans-serif}
-.ck-val-out{font-size:14px;font-weight:800;fill:var(--ink);font-family:'Pretendard','HB Body',sans-serif}
-.chart-total{margin-top:.5mm;background:var(--sun-soft);border-radius:1.8mm;padding:.9mm 1.5mm;font-size:7.6pt;font-weight:800;line-height:1.28}
+.chart-box{display:flex;flex-direction:column}
+.chart-sub{font-size:7.5pt;color:var(--muted);font-weight:600;margin:.6mm 0 .3mm}
+.chart-svg{display:block;width:100%;height:auto;margin:auto 0}
+.ck-tick{font-size:8.5px;fill:#8A94A8;font-family:'Pretendard','HB Body',sans-serif}
+.ck-unit{font-size:8px;fill:#8A94A8;font-family:'Pretendard','HB Body',sans-serif}
+.ck-label{font-size:11.5px;font-weight:800;fill:#1D2B4B;font-family:'Pretendard','HB Body',sans-serif}
+.ck-val{font-size:11.5px;font-weight:800;fill:#fff;font-family:'Pretendard','HB Body',sans-serif}
+.ck-val-out{font-size:11.5px;font-weight:800;fill:var(--ink);font-family:'Pretendard','HB Body',sans-serif}
+.chart-total{margin-top:auto;background:var(--sun-soft);border-radius:1.8mm;padding:.7mm 1.4mm;font-size:7.4pt;font-weight:800;line-height:1.3}
 .chart-total span{color:var(--coral)}
-.chart-note{font-size:7.4pt;color:var(--muted);margin-top:.6mm}
+.chart-note{font-size:6.8pt;color:var(--muted);margin-top:.4mm}
 
-.pfoot{position:relative;z-index:1;margin-top:auto;padding-top:1.6mm;border-top:.3mm solid var(--line);
+.pfoot{position:relative;z-index:1;margin-top:auto;padding-top:1.2mm;border-top:.3mm solid var(--line);
   display:flex;justify-content:space-between;align-items:center;font-size:7.2pt;color:#8A94A8}
 
 /* ---------- 2면 ---------- */
-.p2-head{position:relative;z-index:1;display:flex;align-items:center;gap:2.4mm;border-bottom:.8mm solid var(--ink);padding-bottom:1.8mm}
-.p2-badge{font-family:'HB Head','Do Hyeon',sans-serif;font-size:12pt;background:var(--teal);color:#fff;border-radius:2mm;padding:.8mm 3mm .6mm}
-.p2-head .p2-title{font-family:'HB Display','Jua',sans-serif;font-size:15pt;color:var(--ink)}
+.p2-head{position:relative;z-index:1;display:flex;align-items:center;gap:2.4mm;border-bottom:.8mm solid var(--ink);padding-bottom:1.6mm}
+.p2-badge{font-family:'HB Head','Do Hyeon',sans-serif;font-size:11.5pt;background:var(--teal);color:#fff;border-radius:2mm;padding:.8mm 3mm .6mm}
+.p2-head .p2-title{font-family:'HB Display','Jua',sans-serif;font-size:14.5pt;color:var(--ink)}
 .p2-head .p2-right{margin-left:auto;font-size:7.8pt;color:var(--muted);font-weight:600}
-.curiosity{position:relative;z-index:1;margin-top:3mm;display:grid;grid-template-columns:1fr 97mm;gap:4mm}
-.cur-text{display:flex;flex-direction:column;gap:1.6mm;min-width:0}
-.cur-text h2{font-family:'HB Head','Do Hyeon',sans-serif;font-size:21pt;line-height:1.2;margin-top:1.4mm}
+.curiosity{position:relative;z-index:1;margin-top:2.2mm;display:grid;grid-template-columns:1fr 73mm;gap:3.2mm}
+.cur-text{display:flex;flex-direction:column;gap:1.05mm;min-width:0}
+.cur-text h2{font-family:'HB Head','Do Hyeon',sans-serif;font-size:17pt;line-height:1.18;margin-top:.4mm}
 .cur-text h2 em{color:var(--teal)}
-.cur-text p{font-size:9.2pt;line-height:1.58;word-break:keep-all}
-.cur-callout{margin-top:.6mm;background:var(--teal-soft);border-left:1.4mm solid var(--teal);border-radius:0 2.4mm 2.4mm 0;
-  padding:1.8mm 2.4mm;font-size:8.4pt;font-weight:700;color:#0B5E58;line-height:1.45}
-.cur-fig .shot{height:63mm}
+.cur-text p{font-size:8.3pt;line-height:1.43;word-break:keep-all}
+.cur-callout{margin-top:.3mm;background:var(--teal-soft);border-left:1.3mm solid var(--teal);border-radius:0 2.2mm 2.2mm 0;
+  padding:1.1mm 2mm;font-size:7.8pt;font-weight:700;color:#0B5E58;line-height:1.38}
+.cur-fig .shot{height:44mm}
 .cur-fig .shot img{object-position:50% 50%}
+.cur-fig figcaption{font-size:6.5pt;line-height:1.3}
 
-.mid-row{position:relative;z-index:1;margin-top:3.2mm;display:grid;grid-template-columns:58mm 1fr;gap:3mm}
+.mid-row{position:relative;z-index:1;margin-top:2mm;display:grid;grid-template-columns:104mm 1fr;gap:2.6mm}
+.idiom-top{display:flex;align-items:baseline;gap:2mm;margin-top:.9mm}
+.idiom-word{font-family:'HB Head','Do Hyeon',sans-serif;font-size:15.5pt;line-height:1.1;color:var(--ink);letter-spacing:.04em}
+.idiom-han{font-size:9.8pt;color:var(--coral);font-weight:700;letter-spacing:.14em}
+.hun-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1mm;margin-top:.9mm}
+.hun-cell{background:var(--paper);border:.3mm solid var(--line);border-radius:1.8mm;text-align:center;padding:.3mm 0 .35mm}
+.hun-cell b{display:block;font-family:'HB Body';font-size:12pt;line-height:1.12;font-weight:700;color:var(--ink)}
+.hun-cell span{display:block;font-size:6.3pt;color:var(--muted);font-weight:700;line-height:1.15}
+.idiom-box .mean{font-size:7.5pt;line-height:1.34;margin-top:.8mm}
+.idiom-box .origin{font-size:7.1pt;line-height:1.32;color:#46557A;margin-top:.55mm}
+.idiom-box .origin b{color:var(--teal)}
+.idiom-box .ex{font-size:7.2pt;line-height:1.32;color:#46557A;margin-top:.6mm;background:var(--sun-soft);border-radius:1.8mm;padding:.6mm 1.3mm}
+.idiom-box .ex b{color:var(--teal);margin-right:.6mm}
+.trace-label{font-size:6.5pt;color:var(--muted);font-weight:700;margin-top:.9mm}
+.trace-row{display:flex;gap:1mm;margin-top:.65mm}
+.tcell{width:8.5mm;height:8.5mm;border:.35mm solid #B9C2D3;border-radius:1.2mm;background:#fff;
+  display:flex;align-items:center;justify-content:center;flex:none}
+.tcell.han span{font-family:'HB Body';font-size:13pt;line-height:1;color:#CBC4AF;font-weight:400}
+.tcell.ko span{font-family:'HB Trace';font-size:14pt;line-height:1;color:#B5AE99}
+.tcell.blank{background:var(--paper)}
+
 .proverb-box{display:flex;flex-direction:column}
-.proverb-word{font-family:'HB Head','Do Hyeon',sans-serif;font-size:16.5pt;line-height:1.18;margin-top:1.8mm;color:var(--ink)}
-.proverb-box .mean{font-size:8.4pt;line-height:1.46;margin-top:1.4mm}
-.proverb-box .ex{font-size:7.9pt;line-height:1.42;color:#46557A;margin-top:1.4mm;background:var(--coral-soft);border-radius:1.8mm;padding:1.2mm 1.6mm}
-.proverb-write{margin-top:auto;padding-top:2mm;font-size:7.4pt;color:var(--muted);font-weight:600}
-.proverb-write .rline{height:7.2mm;border-bottom:.35mm solid #BCC5D6}
-.proverb-write .rline:first-of-type{margin-top:1.2mm}
-.eng-box .eng-hint{font-size:7.6pt;color:var(--muted);margin:.6mm 0 1.4mm}
-.eng-rows{display:flex;flex-direction:column;gap:1.8mm}
-.eng-row{display:flex;flex-direction:column;gap:.9mm;border-top:.3mm dashed var(--line);padding-top:1.4mm}
-.eng-row:first-child{border-top:0;padding-top:0}
-.eng-info{display:flex;flex-direction:column;gap:.3mm}
-.eng-sent{font-family:'HB Head','Do Hyeon',sans-serif;font-size:11.2pt;line-height:1.16;color:var(--ink);letter-spacing:.005em;white-space:nowrap}
-.eng-mean{font-size:7.8pt;color:var(--muted);font-weight:600;line-height:1.3}
-.eng-mean b{color:var(--teal)}
-.eng-write{display:flex;flex-direction:column;gap:1.1mm}
-.hw{position:relative;height:8.3mm;border-top:.35mm dashed #BFC6D6;border-bottom:.5mm solid #8E9BB2;border-radius:1mm 1mm 0 0;
-  background:linear-gradient(to bottom,transparent 49.5%,#D9DEE8 49.5%,#D9DEE8 50.8%,transparent 50.8%);overflow:hidden}
+.proverb-word{font-family:'HB Head','Do Hyeon',sans-serif;font-size:14pt;line-height:1.2;margin-top:1.1mm;color:var(--ink);word-break:keep-all}
+.proverb-box .mean{font-size:7.8pt;line-height:1.38;margin-top:.9mm}
+.proverb-box .ex{font-size:7.4pt;line-height:1.36;color:#46557A;margin-top:.9mm;background:var(--coral-soft);border-radius:1.8mm;padding:.8mm 1.4mm}
+.proverb-box .ex b{color:var(--teal);margin-right:.6mm}
+.hw{position:relative;height:8mm;border-top:.35mm dashed #BFC6D6;border-bottom:.5mm solid #8E9BB2;border-radius:1mm 1mm 0 0;
+  background:linear-gradient(to bottom,transparent 49.9%,#D9DEE8 49.9%,#D9DEE8 51%,transparent 51%);overflow:hidden}
 .hw .trace{position:absolute;left:2mm;top:50%;transform:translateY(-52%);font-family:'HB Trace','Gaegu',cursive;
-  font-size:25pt;line-height:1;color:#B5AE99;letter-spacing:.06em;user-select:none;white-space:nowrap}
-.hw .trace b{color:#E7E1CF;font-weight:400}
-.hw.sent{height:7.6mm}
-.hw.sent .trace{font-size:15.5pt;letter-spacing:.01em;transform:translateY(-50%)}
-.hw.blank::after{content:"";position:absolute;left:2mm;right:2mm;top:50%;border-top:.3mm dotted #D9CBB2}
+  font-size:15.5pt;line-height:1;color:#B5AE99;letter-spacing:.02em;user-select:none;white-space:nowrap}
+.proverb-box .rline{height:8mm;border-bottom:.35mm solid #BCC5D6}
+.proverb-write{margin-top:auto;padding-top:1.1mm}
 
-.bottom-row2{position:relative;z-index:1;margin-top:3.2mm;display:grid;grid-template-columns:1.04fr 1fr;gap:3mm;flex:1;min-height:0}
-.ox-box{display:flex;flex-direction:column}
-.ox-hint{font-size:7.2pt;color:var(--muted);margin:.2mm 0 .7mm}
-.ox-list{display:flex;flex-direction:column;gap:.75mm}
-.ox-item{display:flex;align-items:center;gap:1.6mm;background:var(--paper);border:.35mm solid var(--line);border-radius:2.4mm;padding:.55mm 1.8mm}
-.ox-num{flex:none;width:5.4mm;height:5.4mm;border-radius:50%;background:var(--ink);color:#fff;font-family:'HB Head','Do Hyeon',sans-serif;
-  font-size:8.8pt;display:flex;align-items:center;justify-content:center;line-height:1}
-.ox-q{font-size:8.2pt;line-height:1.28;font-weight:600;flex:1;min-width:0}
-.ox-marks{display:flex;gap:1.1mm;flex:none}
-.ox-mark{width:6.4mm;height:6.4mm;border:.45mm solid var(--ink);border-radius:1.8mm;display:flex;align-items:center;justify-content:center;
-  font-family:'HB Head','Do Hyeon',sans-serif;font-size:11pt;line-height:1;background:#fff}
+.row-panel{position:relative;z-index:1;margin-top:2mm;padding:2.1mm 2.8mm}
+.vocab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm;margin-top:1.1mm}
+.v-item{background:var(--paper);border:.3mm solid var(--line);border-radius:2mm;padding:.8mm 1.4mm 1mm}
+.v-item .word-head b{font-size:10.5pt}
+.v-item .word-head .han{font-size:7.4pt}
+.v-item .mean{font-size:7.3pt;line-height:1.33;margin-top:.25mm}
+.v-item .ex{font-size:6.9pt;line-height:1.3;color:#46557A;margin-top:.2mm}
+.v-item .ex::before{content:"예 ";color:var(--teal);font-weight:800}
+.fill-strip{margin-top:1.2mm;background:var(--teal-soft);border-radius:2mm;padding:.8mm 1.6mm 1mm}
+.fill-title{font-family:'HB Head','Do Hyeon',sans-serif;font-size:8.4pt;color:#0B5E58;display:flex;align-items:center;gap:1.4mm}
+.fill-title small{font-family:'Pretendard','HB Body',sans-serif;font-size:6.6pt;color:#307F79;font-weight:700}
+.fill-list{display:flex;flex-direction:column;gap:.35mm;margin-top:.45mm}
+.fill-item{font-size:7.5pt;line-height:1.36;font-weight:600}
+.fill-item .blank{display:inline-block;min-width:18mm;border-bottom:.45mm solid var(--ink);height:3mm;vertical-align:middle;margin:0 .5mm}
+.fill-item .hint{color:var(--coral);font-weight:800;font-size:6.9pt}
+
+.ox-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5mm;margin-top:.9mm}
+.ox-cell{background:var(--paper);border:.35mm solid var(--line);border-radius:2mm;padding:.7mm 1.2mm;display:flex;flex-direction:column;gap:.35mm}
+.ox-head{display:flex;gap:1mm;align-items:flex-start}
+.ox-num{flex:none;width:4.5mm;height:4.5mm;border-radius:50%;background:var(--ink);color:#fff;font-family:'HB Head','Do Hyeon',sans-serif;
+  font-size:7.4pt;display:flex;align-items:center;justify-content:center;line-height:1;margin-top:.2mm}
+.ox-q{font-size:7.4pt;line-height:1.27;font-weight:600;word-break:keep-all}
+.ox-marks{display:flex;gap:1mm;margin-top:auto;padding-top:.3mm}
+.ox-mark{width:5.2mm;height:5.2mm;border:.4mm solid var(--ink);border-radius:1.6mm;display:flex;align-items:center;justify-content:center;
+  font-family:'HB Head','Do Hyeon',sans-serif;font-size:9pt;line-height:1;background:#fff}
 .ox-mark.o{border-color:var(--teal);color:var(--teal)}
 .ox-mark.x{border-color:var(--coral);color:var(--coral)}
-.ox-note{margin-top:auto;padding-top:.7mm;font-size:7.2pt;color:var(--muted);display:flex;align-items:center;gap:1.4mm;flex-wrap:wrap}
-.ox-note b{color:var(--ink)}
-.answer-box{border:.45mm solid var(--ink);border-radius:2mm;background:var(--sun-soft);padding:.6mm 1.5mm;display:flex;align-items:center;gap:1.5mm}
-.answer-box .ab-title{font-family:'HB Head','Do Hyeon',sans-serif;font-size:8.2pt;line-height:1.12;color:var(--ink);white-space:nowrap}
-.answer-box .ab-ans{font-size:7.8pt;font-weight:800;color:var(--ink);line-height:1.2}
-.answer-box .ab-ans span{color:var(--coral)}
+.ox-answer{margin-top:1.1mm;border:.45mm solid var(--ink);border-radius:2mm;background:var(--sun-soft);padding:.6mm 1.6mm;
+  display:flex;align-items:center;gap:2mm}
+.ox-answer .ab-title{font-family:'HB Head','Do Hyeon',sans-serif;font-size:8pt;line-height:1.15;color:var(--ink);white-space:nowrap}
+.ox-answer .ab-ans{font-size:7.6pt;font-weight:800;color:var(--ink);line-height:1.25}
+.ox-answer .ab-ans span{color:var(--coral)}
 .flip{display:inline-block;transform:rotate(180deg)}
-.think-box{display:flex;flex-direction:column}
-.think-list{display:flex;flex-direction:column;gap:1.8mm;flex:1}
-.think-q{font-size:8.9pt;font-weight:700;line-height:1.42;display:flex;gap:1.6mm}
-.think-q .tq-num{flex:none;font-family:'HB Head','Do Hyeon',sans-serif;color:var(--coral);font-size:11pt;line-height:1.1}
-.ruled{display:flex;flex-direction:column;flex:1;justify-content:space-between;margin-top:1.2mm}
-.ruled .rline{height:6.6mm;border-bottom:.35mm solid #BCC5D6}
+
+.think-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.6mm;margin-top:.9mm}
+.think-q{font-size:7.9pt;font-weight:700;line-height:1.38;display:flex;gap:1.3mm;word-break:keep-all}
+.think-q .tq-num{flex:none;font-family:'HB Head','Do Hyeon',sans-serif;color:var(--coral);font-size:9.5pt;line-height:1.2}
+.ruled{margin-top:.5mm}
+.ruled .rline{height:5.6mm;border-bottom:.35mm solid #BCC5D6}
 
 @media screen{
   html,body{background:#E7EAF0}
@@ -194,10 +214,14 @@ figcaption{font-size:7.3pt;color:var(--muted);margin-top:.9mm;line-height:1.35}
   .print-bar{display:block;position:sticky;top:0;z-index:99;background:#1D2B4B;color:#fff;
     padding:calc(9px + env(safe-area-inset-top)) 14px 10px;box-shadow:0 2px 10px rgba(20,30,60,.28);
     font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','HB Body',sans-serif}
-  .pb-in{display:flex;align-items:center;gap:10px;max-width:780px;margin:0 auto}
+  .pb-in{display:flex;align-items:center;gap:8px;max-width:780px;margin:0 auto;flex-wrap:wrap}
   .pb-name{min-width:0;font-size:13px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
   .pb-name b{font-weight:800}
   .pb-name small{display:block;margin-top:1px;font-size:11px;font-weight:600;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pb-tabs{display:flex;gap:4px;background:rgba(255,255,255,.14);border-radius:11px;padding:3px}
+  .pb-tab{appearance:none;-webkit-appearance:none;border:0;border-radius:9px;background:transparent;color:#fff;
+    font-family:inherit;font-size:12.5px;font-weight:800;padding:7px 10px;cursor:pointer;white-space:nowrap}
+  .pb-tab.on{background:#fff;color:#1D2B4B}
   .pb-btn{margin-left:auto;flex:none;appearance:none;-webkit-appearance:none;border:0;border-radius:12px;
     background:#FFC42E;color:#1D2B4B;font-family:inherit;font-size:14px;font-weight:800;letter-spacing:-.02em;
     padding:11px 14px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.22)}
@@ -205,12 +229,14 @@ figcaption{font-size:7.3pt;color:var(--muted);margin-top:.9mm;line-height:1.35}
   .pb-btn[disabled]{opacity:.65}
   .pb-hint{max-width:780px;margin:8px auto 0;font-size:11.5px;line-height:1.4;opacity:.78}
   .pb-hint b{color:#FFC42E}
+  .edition[hidden]{display:none !important}
   .sheet{display:flex;flex-direction:column;align-items:center;gap:14px;
     padding:14px 8px calc(28px + env(safe-area-inset-bottom))}
   .page{zoom:var(--fit,1);box-shadow:0 4px 18px rgba(29,43,75,.18)}
 }
 @media print{
   .print-bar{display:none !important}
+  .edition[hidden]{display:none !important}
   .sheet{display:block;padding:0;gap:0}
   .page{zoom:1 !important;box-shadow:none}
 }
@@ -220,17 +246,23 @@ figcaption{font-size:7.3pt;color:var(--muted);margin-top:.9mm;line-height:1.35}
 
 <div class="print-bar">
   <div class="pb-in">
-    <div class="pb-name">🖨️ <b>하루 한 장 키즈 신문</b> 제5호
-      <small>2026년 12월 20일 일요일 · A4 2쪽</small></div>
+    <div class="pb-name">🖨️ <b>하루 한 장 키즈 신문</b> 제6호
+      <small id="pbSub">초등 5학년판 · A4 2쪽</small></div>
+    <div class="pb-tabs" role="tablist" aria-label="판 선택">
+      <button type="button" class="pb-tab" data-ed="e5" role="tab">초5판</button>
+      <button type="button" class="pb-tab" data-ed="m1" role="tab">중1판</button>
+    </div>
     <button type="button" class="pb-btn" id="printNow">🖨️ 바로 인쇄하기</button>
   </div>
-  <div class="pb-hint">사파리에서 열면 바로 인쇄할 수 있어요 · 공유 → 프린트도 가능</div>
-</div><main class="sheet">
+  <div class="pb-hint">초5판·중1판을 골라 <b>바로 인쇄하기</b>를 누르세요 · 공유 → 프린트도 가능</div>
+</div>
+<div class="edition" data-ed="e5">
+<main class="sheet">
   <section class="page p1">
     <header class="mast">
       <div class="mast-top">
         <span class="tag"><span class="dot"></span>매일 아침 5분, 세상 읽기</span>
-        <span>2026년 12월 20일 일요일</span>
+        <span>2026년 12월 21일 월요일</span>
       </div>
       <div class="mast-main">
         <div class="mast-title"><svg class="sun-ico" viewBox="0 0 48 48" aria-hidden="true">
@@ -244,234 +276,473 @@ figcaption{font-size:7.3pt;color:var(--muted);margin-top:.9mm;line-height:1.35}
 <circle cx="20" cy="23" r="1.5" fill="#1D2B4B"/><circle cx="28" cy="23" r="1.5" fill="#1D2B4B"/>
 <path d="M19.5 28 Q24 32 28.5 28" fill="none" stroke="#1D2B4B" stroke-width="2.2" stroke-linecap="round"/>
 </svg><span>하루 <span class="hl">한 장</span> 키즈 신문</span></div>
-        <div class="mast-issue"><span class="issue-badge">제5호</span></div>
+        <div class="mast-issue"><span class="issue-badge">제6호</span><span class="ed-badge e5">초5판</span></div>
       </div>
-      <div class="mast-sub"><span>초등 4~6학년을 위한 오늘의 뉴스</span><span><b>1면</b> · 오늘의 뉴스</span></div>
+      <div class="mast-sub"><span>초등 5학년을 위한 오늘의 뉴스</span><span><b>1면</b> · 오늘의 뉴스</span></div>
     </header>
 
     <section class="top-news">
-      <span class="kicker">오늘의 톱뉴스 · 생명과학</span>
-      <h1 class="top-headline">물 한 잔에 목마름이 싹!…<em>150년 수수께끼</em> 풀었어요</h1>
-      <p class="top-deck">물을 마시자마자 목이 안 마른다는 게 신기하죠? 서울대 연구진이 물을 삼킬 때 목구멍에서 생기는 느낌이 뇌의 갈증 세포를 바로 잠재운다는 사실을 밝혔어요.</p>
+      <span class="kicker">오늘의 톱뉴스 · 경제</span>
+      <h1 class="top-headline">상장 한 달 만에 <em>나스닥100</em> 합류…AI 회사 앤트로픽</h1>
+      <p class="top-deck">미국 증시에 상장된 큰 회사 100곳을 모은 ‘나스닥100’ 명단이 오늘 새로 바뀌어요. AI 챗봇 ‘클로드’를 만든 앤트로픽이 이 명단에 이름을 올렸어요.</p>
       <div class="top-grid">
         <figure class="top-fig">
-          <div class="shot top-shot"><img src="kids-assets/images/top-thirst.jpg" alt="밝은 주방에서 노란 스웨터를 입은 여자아이가 물잔을 들고 웃고 있고, 목구멍에서 머릿속 뇌까지 파란 빛 신호가 올라가는 모습"></div>
-          <figcaption>▲ 물을 삼키면 목구멍의 자극이 뇌의 갈증 세포에 신호를 보내 목마름을 잠시 멈추게 해요. (일러스트) <span class="src">출처: YTN·조선비즈(2026.12.17~20)</span></figcaption>
+          <div class="shot top-shot"><img src="kids-assets/images/top-anthropic.jpg" alt="해 뜨는 증권거래소 건물 앞에서 별 배지를 단 귀여운 AI 로봇이 계단을 올라가고, 큰 전광판에 초록색 막대그래프와 100개의 황금 별 고리가 빛나며 사람들이 환호하는 모습"></div>
+          <figcaption>▲ 앤트로픽이 나스닥100의 ‘100곳 명단’에 새로 들어갔어요. (일러스트) <span class="src">출처: 나스닥·ZDNet(2026.12.11~13)</span></figcaption>
         </figure>
-        <div class="top-body"><p class="p">물을 마시면 목이 금세 안 마르죠? 그런데 마신 물이 몸에 흡수되려면 시간이 꽤 걸려요. <strong>흡수되기 전에 갈증이 사라지는 이유</strong>를 서울대 <strong>김성연 교수</strong> 연구진이 밝혀 국제 학술지 <strong>Neuron</strong>에 실었어요.</p>
-<p class="p">갈증은 몸의 물과 <strong>염분</strong> 균형이 어긋나면 생겨요. 1855년 프랑스 과학자들은 물이 흡수되기 전에 입이나 소화기관에서 갈증을 줄이는 신호가 생긴다는 걸 알았지만, 무엇이 그 신호를 만드는지는 150년 넘게 풀지 못했어요.</p>
-<p class="p">연구진은 생쥐 실험으로 답을 찾았어요. 물을 <strong>삼킬 때 목구멍(인두) 안쪽 벽이 눌리고 근육이 수축</strong>하는데, 이 압력을 단백질 <strong>PIEZO2</strong>가 감지해 <strong>전기 신호</strong>로 바꾸고, 신호가 뇌의 <strong>갈증 중추</strong>에 닿는 순간 갈증 세포의 활동이 뚝 떨어졌어요.</p>
-<p class="p">밥을 먹을 때도 삼킴이 일어나는데 왜 갈증은 안 가실까요? 답은 <strong>삼킴의 박자</strong>였어요. 생쥐는 물을 마실 때 1초에 약 <strong>1.6번</strong>, 밥을 먹을 때는 약 <strong>0.3번</strong> 삼켰어요. 삼킴이 촘촘히 이어질 때만 뇌가 ‘물을 마시는 중’이라고 알아차린 거예요. 사람도 물을 네 모금 나눠 삼키면 갈증이 더 많이 줄었대요.</p></div>
+        <div class="top-body"><p class="p">미국 증시를 이끄는 <strong>나스닥100</strong>은 나스닥에 상장된 회사 가운데 덩치가 큰 100곳의 주가를 모아 만든 목록이에요. 이 목록은 해마다 12월에 한 번씩 새로 짜는데, <strong>오늘(21일) 미국 증시가 문을 열기 전부터</strong> 새 명단이 쓰여요.</p>
+<p class="p">새로 들어간 회사는 AI 회사 <strong>앤트로픽</strong>을 비롯해 <strong>제너럴모터스</strong>, <strong>힐튼</strong>, <strong>킴벌리클라크</strong>, <strong>메드라인</strong> 5곳이에요. 앤트로픽은 지난달 19일 나스닥에 처음 상장했는데, <strong>상장한 지 한 달 만에</strong> 100곳 목록에 든 거예요.</p>
+<p class="p">반대로 <strong>코어위브</strong>를 비롯한 5곳은 목록에서 빠졌어요. 코어위브는 AI가 일할 때 필요한 클라우드 컴퓨터를 빌려주는 회사로, 지난 6월에 들어왔다가 반년 만에 빠졌어요.</p>
+<p class="p">목록에 들면 왜 좋을까요? 나스닥100을 따라 투자하는 <strong>펀드</strong>(여러 사람의 돈을 모아 대신 굴려 주는 곳)가 많아서, 새로 들어온 회사의 주식을 사야 하거든요. 이 목록을 따라 움직이는 돈이 <strong>8,000억 달러</strong>가 넘어요.</p></div>
       </div>
     </section>
 
     <section class="news-row">
       <article class="news-card ">
-        <span class="kicker teal">날씨 · 기상</span>
-        <h2>이번 겨울 가장 춥다…강원 <span class="nw">30cm 폭설</span>, 대구도 눈</h2>
+        <span class="kicker teal">세계 · 에너지</span>
+        <h2>좁은 바다에서 <span class="nw">유조선 4척</span> 잇따라 폭발</h2>
         <div class="card-body">
           <figure class="thumb">
-            <div class="shot"><img src="kids-assets/images/news-snow.jpg" alt="눈이 소복이 쌓인 한국 동네 길을 두꺼운 파란 패딩과 노란 목도리를 한 아이가 눈사람 옆을 조심히 걷는 모습"></div>
-            <figcaption>▲ 눈이 쌓인 동네 길. 오늘은 미끄럼 사고를 조심해야 해요. (일러스트)</figcaption>
+            <div class="shot"><img src="kids-assets/images/news-hormuz.jpg" alt="좁은 바다길 사이로 빨간 큰 유조선이 지나가고, 배 위에서 연기가 피어오르며 작은 소방 배들이 물을 뿌리는 모습"></div>
+            <figcaption>▲ 좁은 해협을 지나던 유조선에서 연기가 피어올랐어요. (일러스트)</figcaption>
           </figure>
-          <p class="p">일요일인 오늘(20일)은 전국이 대체로 흐리고 <strong>동쪽을 중심으로 비나 눈</strong>이 내려요. 서울 아침이 영하 6도까지 떨어지는 등 <strong>이번 겨울 가장 추운 날</strong> 중 하루예요.</p>
-<p class="p"><strong>강원 남부 산지</strong>에는 30cm가 넘는 폭설이, <strong>경북 북동 산지</strong> 5~15cm, 강원 동해안 3~8cm, 경북 중·북부 내륙 2~7cm의 눈이 쌓이겠어요. 평소 눈이 드문 <strong>대구</strong>에도 1~5cm가 예보됐어요.</p>
-<p class="p">기온이 낮아 길이 얼면 <strong>도로 살얼음</strong>이 생길 수 있어요. 따뜻하게 입고, 내일(21일) 아침까지 이어지는 눈길에서는 천천히 걸어요.</p>
-          <span class="source">출처: 연합뉴스·기상청(2026.12.19~20)</span>
+          <p class="p">지난 19일 이란과 오만 사이의 좁은 바다 <strong>호르무즈 해협</strong>에서 기름을 실은 <strong>유조선 4척</strong>이 잇따라 폭발했어요. 이란 혁명수비대는 규칙을 어기고 다른 배에 기름을 옮겨 싣던 중이었다고 밝혔어요.</p>
+<p class="p">이 바다는 세계로 수출되는 석유의 <strong>5분의 1</strong>쯤이 지나가는 중요한 길목이에요. 공격이 이어지자 기름값이 크게 흔들렸어요.</p>
+<p class="p">브렌트유는 16일 86달러였다가 이틀 만에 <strong>90달러</strong>까지 올랐고, 18일엔 90.02달러로 마감했어요. 기름값이 오르면 버스나 트럭이 쓰는 기름값도 따라 올라 물건값이 비싸질 수 있어요.</p>
+          <span class="source">출처: 연합뉴스(2026.12.19~20)</span>
         </div>
       </article>
       <article class="news-card coral">
-        <span class="kicker teal">스포츠 · 축구</span>
-        <h2>1년 만에 설욕! 밴쿠버, <span class="nw">창단 첫 MLS컵 우승</span></h2>
+        <span class="kicker teal">스포츠 · 골프</span>
+        <h2>실내에서 티샷! 홍현지, <span class="nw">상금 10억 원</span> 대회 우승</h2>
         <div class="card-body">
           <figure class="thumb">
-            <div class="shot"><img src="kids-assets/images/news-mls.jpg" alt="밤하늘 아래 불을 밝힌 커다란 축구장에서 흰색과 파란색 유니폼을 입은 선수들이 금빛 트로피를 함께 들어 올리며 기뻐하는 모습"></div>
-            <figcaption>▲ 밴쿠버 선수들이 홈구장에서 우승 트로피를 들어 올리는 모습. (일러스트)</figcaption>
+            <div class="shot"><img src="kids-assets/images/news-golf.jpg" alt="밝은 실내 골프장에서 노란 셔츠를 입은 여자 골퍼가 스크린 속 잔디를 향해 스윙하고, 옆에 금빛 트로피와 환호하는 사람들이 보이는 모습"></div>
+            <figcaption>▲ 홍현지가 마지막 홀 버디로 우승을 확정했어요. (일러스트)</figcaption>
           </figure>
-          <p class="p">캐나다 프로축구팀 <strong>밴쿠버 화이트캡스</strong>가 19일(한국시간) 홈구장 <strong>BC 플레이스</strong>에서 열린 2026 MLS컵 결승에서 뉴잉글랜드 레볼루션을 <span class="nw"><strong>1-0</strong></span>으로 꺾고 <strong>창단 첫 우승</strong>을 차지했어요.</p>
-<p class="p">결승골은 후반 18분 교체 출전한 <strong>마티아스 라보르다</strong>가 넣었어요. 밴쿠버는 지난해 결승에서 인터 마이애미에 1-3으로 진 뒤 1년 만에 설욕하며 역대 17번째 우승팀이 됐어요. <strong>5만 4,620명</strong>이 홈구장을 가득 채웠어요.</p>
-<p class="p">독일 축구 영웅 <strong>토마스 뮐러</strong>도 팀과 함께 MLS컵을 들어 올리며 월드컵과 MLS컵을 모두 우승한 선수가 됐어요. 뉴잉글랜드는 여섯 번째 결승에서도 준우승했어요.</p>
-          <span class="source">출처: 연합뉴스·MLS(2026.12.19)</span>
+          <p class="p">한국 골프 선수 <strong>홍현지</strong>가 20일 중국 청두에서 열린 <strong>골프존 차이나 오픈</strong>에서 우승했어요. 이 대회에서 <strong>한국 선수가 우승한 것은 처음</strong>이에요.</p>
+<p class="p">이 대회는 실내 골프장 <strong>시티골프</strong>에서 열렸어요. 티샷과 아이언샷은 큰 화면 속 잔디 위에서 치고, 그린 주변의 짧은 샷은 <strong>진짜 잔디</strong>에서 쳐요.</p>
+<p class="p">홍현지는 마지막 18번 홀에서 <strong>버디</strong>를 잡아 최종 합계 <strong>6언더파</strong>로 정상에 올랐어요. 우승 상금은 약 <strong>10억 원</strong>이에요. 임성재와 황유민도 이 대회에 나왔지만 공동 5위에 머물렀어요.</p>
+          <span class="source">출처: 동아일보(2026.12.20)</span>
         </div>
       </article>
     </section>
 
     <section class="bottom-row">
       <div class="panel word-box">
-        <div class="panel-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3" fill="var(--teal)"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>오늘의 단어<small>3개</small></div>
+        <div class="panel-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3" fill="var(--teal)"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>뉴스 속 핵심 어휘·한자어<small>3개</small></div>
         <div class="words"><div class="word-item">
-          <div class="word-head"><b>갈증</b><span class="han">渴症</span></div>
-          <div class="mean">몸속의 물과 염분 균형이 어긋나 목이 마르고 물을 마시고 싶어지는 느낌.</div>
-          <div class="ex">물을 몇 모금 마시면 갈증이 금세 가셔요.</div>
+          <div class="word-head"><b>지수</b><span class="han">指數</span></div>
+          <div class="mean">여러 회사의 주가를 한데 묶어 숫자로 나타낸 것. 오늘 기사의 나스닥100 지수가 그래요.</div>
+          <div class="ex">오늘 코스피 지수가 어제보다 올랐어요.</div>
         </div><div class="word-item">
-          <div class="word-head"><b>인두</b><span class="han">咽頭</span></div>
-          <div class="mean">목 안쪽에서 코와 입 뒤편을 지나 식도로 이어지는 부분. 목구멍이라고도 불러요.</div>
-          <div class="ex">음료를 삼킬 때 인두 안쪽 벽이 눌려요.</div>
+          <div class="word-head"><b>상장</b><span class="han">上場</span></div>
+          <div class="mean">회사가 주식을 증권시장에서 사고팔 수 있게 시장에 올리는 일.</div>
+          <div class="ex">앤트로픽은 지난달 19일 나스닥에 상장했어요.</div>
         </div><div class="word-item">
-          <div class="word-head"><b>PIEZO2</b></div>
-          <div class="mean">목구멍이 눌리는 압력을 감지해 전기 신호로 바꾸는 몸속 단백질.</div>
-          <div class="ex">PIEZO2가 삼킴의 압력을 뇌에 알려요.</div>
+          <div class="word-head"><b>유조선</b><span class="han">油槽船</span></div>
+          <div class="mean">기름을 큰 탱크에 실어 나르는 배.</div>
+          <div class="ex">유조선이 좁은 해협을 지나고 있어요.</div>
         </div></div>
-      </div>
-      <div class="panel idiom-box">
-        <div class="panel-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="var(--coral)"/><path d="M8 10.5h8M8 14h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>오늘의 사자성어</div>
-        <div class="idiom-han">飮水思源</div>
-        <div class="idiom-word">음수사원</div>
-        <p class="mean"><strong>물을 마실 때 그 물이 어디서 왔는지 생각하라</strong>는 뜻이에요. 고마운 일을 잊지 말라는 교훈이 담겨 있어요. ‘음(飮)’은 마시다, ‘수(水)’는 물, ‘사(思)’는 생각하다, ‘원(源)’은 근원이에요.</p>
-        <p class="ex"><b>예</b> 급식실에서 물을 마실 때 농부와 수도 직원의 수고를 떠올리면 음수사원이에요!</p>
       </div>
       <div class="panel chart-box">
         <div class="panel-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="5" height="8" rx="1.4" fill="var(--coral)"/><rect x="10" y="8" width="5" height="13" rx="1.4" fill="var(--coral)" opacity=".75"/><rect x="17" y="4" width="5" height="17" rx="1.4" fill="var(--coral)" opacity=".5"/></svg>그래프로 보는 뉴스</div>
-        <div class="chart-sub">물과 밥, 1초에 몇 번 삼킬까?</div>
-        <svg class="chart-svg" viewBox="0 0 276 150" role="img" aria-label="물과 밥, 1초에 몇 번 삼킬까? 막대그래프">
-<line x1="82.0" y1="18" x2="82.0" y2="116" stroke="var(--line2)" stroke-width="1.4"/>
-<text x="82.0" y="136" text-anchor="middle" class="ck-tick">0</text>
-<line x1="126.5" y1="18" x2="126.5" y2="116" stroke="var(--line2)" stroke-width="1.4" stroke-dasharray="3 4"/>
-<text x="126.5" y="136" text-anchor="middle" class="ck-tick">0.5</text>
-<line x1="171.0" y1="18" x2="171.0" y2="116" stroke="var(--line2)" stroke-width="1.4" stroke-dasharray="3 4"/>
-<text x="171.0" y="136" text-anchor="middle" class="ck-tick">1.0</text>
-<line x1="215.5" y1="18" x2="215.5" y2="116" stroke="var(--line2)" stroke-width="1.4" stroke-dasharray="3 4"/>
-<text x="215.5" y="136" text-anchor="middle" class="ck-tick">1.5</text>
-<line x1="260.0" y1="18" x2="260.0" y2="116" stroke="var(--line2)" stroke-width="1.4" stroke-dasharray="3 4"/>
-<text x="260.0" y="136" text-anchor="middle" class="ck-tick">2.0</text>
-<text x="260" y="12" text-anchor="end" class="ck-unit">단위: 회/초</text>
-<text x="75" y="52" text-anchor="end" class="ck-label">물 마실 때</text>
-<rect x="82" y="30" width="142.4" height="30" rx="7" fill="var(--teal)"/>
-<text x="216.4" y="52" text-anchor="end" class="ck-val">1.6</text>
-<text x="75" y="100" text-anchor="end" class="ck-label">밥 먹을 때</text>
-<rect x="82" y="78" width="26.7" height="30" rx="7" fill="var(--coral)"/>
-<text x="114.7" y="100" text-anchor="start" class="ck-val-out">0.3</text>
+        <div class="chart-sub">이달 브렌트유 값은 어떻게 바뀌었을까?</div>
+        <svg class="chart-svg" viewBox="0 0 276 156" role="img" aria-label="이달 브렌트유 값은 어떻게 바뀌었을까? 막대그래프">
+<line x1="84.0" y1="12" x2="84.0" y2="134" stroke="var(--line2)" stroke-width="1.4"/>
+<text x="84.0" y="148" text-anchor="middle" class="ck-tick">0</text>
+<line x1="120.0" y1="12" x2="120.0" y2="134" stroke="var(--line2)" stroke-width="1.4" stroke-dasharray="3 4"/>
+<text x="120.0" y="148" text-anchor="middle" class="ck-tick">20</text>
+<line x1="156.0" y1="12" x2="156.0" y2="134" stroke="var(--line2)" stroke-width="1.4" stroke-dasharray="3 4"/>
+<text x="156.0" y="148" text-anchor="middle" class="ck-tick">40</text>
+<line x1="192.0" y1="12" x2="192.0" y2="134" stroke="var(--line2)" stroke-width="1.4" stroke-dasharray="3 4"/>
+<text x="192.0" y="148" text-anchor="middle" class="ck-tick">60</text>
+<line x1="228.0" y1="12" x2="228.0" y2="134" stroke="var(--line2)" stroke-width="1.4" stroke-dasharray="3 4"/>
+<text x="228.0" y="148" text-anchor="middle" class="ck-tick">80</text>
+<line x1="264.0" y1="12" x2="264.0" y2="134" stroke="var(--line2)" stroke-width="1.4" stroke-dasharray="3 4"/>
+<text x="264.0" y="148" text-anchor="middle" class="ck-tick">100</text>
+<text x="264" y="7" text-anchor="end" class="ck-unit">단위: 달러/배럴</text>
+<text x="78" y="30.5" text-anchor="end" class="ck-label">12/1</text>
+<rect x="84" y="16" width="170.6" height="22" rx="6" fill="var(--teal)"/>
+<text x="248.6" y="30.5" text-anchor="end" class="ck-val">94.79</text>
+<text x="78" y="61.5" text-anchor="end" class="ck-label">12/7</text>
+<rect x="84" y="47" width="167.3" height="22" rx="6" fill="var(--teal)"/>
+<text x="245.3" y="61.5" text-anchor="end" class="ck-val">92.96</text>
+<text x="78" y="92.5" text-anchor="end" class="ck-label">12/16</text>
+<rect x="84" y="78" width="155.1" height="22" rx="6" fill="var(--coral)"/>
+<text x="233.1" y="92.5" text-anchor="end" class="ck-val">86.18</text>
+<text x="78" y="123.5" text-anchor="end" class="ck-label">12/18</text>
+<rect x="84" y="109" width="162.0" height="22" rx="6" fill="var(--teal)"/>
+<text x="240.0" y="123.5" text-anchor="end" class="ck-val">90.02</text>
 </svg>
-        <div class="chart-total">물을 마실 때는 1초에 약 <span>1.6번</span>, 밥을 먹을 때는 약 0.3번 삼켜요. <span>약 5배</span> 차이!</div>
-        <div class="chart-note">생쥐 실험 기준 · 출처: Neuron(2026.12.17)</div>
+        <div class="chart-total">16일 <span>86.18달러</span>까지 내려갔다가, 18일엔 <span>90.02달러</span>로 다시 올랐어요.</div>
+        <div class="chart-note">2월 인도분 브렌트유 종가 · 출처: 연합뉴스·ICE(2026.12)</div>
       </div>
     </section>
 
     <footer class="pfoot">
-      <span>하루 한 장 키즈 신문 · 제5호 · 2026년 12월 20일 일요일</span>
-      <span>오늘의 뉴스는 2026년 12월 17~20일 보도 기준</span>
+      <span>하루 한 장 키즈 신문 · 제6호 · 초5판 · 2026년 12월 21일 월요일</span>
+      <span>오늘의 뉴스는 2026년 12월 11~20일 보도 기준</span>
     </footer>
   </section>
   <section class="page p2 last">
     <header class="p2-head">
       <span class="p2-badge">2면</span>
-      <span class="p2-title">상식과 놀이</span>
-      <span class="p2-right">하루 한 장 키즈 신문 · 제5호</span>
+      <span class="p2-title">상식과 한자</span>
+      <span class="p2-right">하루 한 장 키즈 신문 · 제6호 · 초5판</span>
     </header>
 
     <section class="curiosity">
       <div class="cur-text">
-        <span class="kicker teal">호기심 상식 · 겨울 과학</span>
-        <h2>눈은 왜 하얗고<br><em>여섯 갈래</em>일까?</h2>
-        <p class="p">오늘은 전국 곳곳에 눈이 내리는 추운 일요일이에요. 장갑 위에 내려앉은 <strong>눈 결정</strong>. 왜 항상 <strong>하얗게</strong> 보이고, 자세히 보면 <strong>여섯 갈래</strong>일까요?</p>
-<p class="p">눈 결정은 <strong>물 분자</strong>가 얼면서 만들어져요. 물 분자는 산소와 수소가 ‘V’자 모양으로 붙어 있는데, 얼면 이웃한 분자들과 <strong>육각형 규칙</strong>을 이루며 차곡차곡 쌓여요. 그래서 눈 결정의 가지는 여섯 방향으로 뻗어 나가요.</p>
-<p class="p">하얗게 보이는 까닭은 얼음이 <strong>투명</strong>하기 때문이에요. 눈송이는 작은 얼음 알갱이 수백 개가 모여 있어서 빛이 수많은 면에 부딪혀 이리저리 반사돼요. 모든 색의 빛이 섞이면 우리 눈에는 하얗게 보여요. 설탕이나 소금이 하얗게 보이는 것도 같은 이유랍니다.</p>
-<p class="p">재미있는 건, 눈 결정마다 모양이 다르다는 거예요. 자라는 동안 지나는 <strong>기온과 습도</strong>가 조금씩 다르면 가지가 나는 방식도 달라져요. 보통 영하 15도쯤에서 별처럼 예쁜 가지 모양이 잘 만들어져요. 오늘 장갑 위에 내려앉은 눈꽃을 살펴봐요!</p>
-        <div class="cur-callout">눈 결정은 물 분자가 육각형으로 쌓인 모양을 본떠 여섯 갈래로 자라요. 장갑 위 눈꽃을 자세히 들여다보세요!</div>
+        <span class="kicker teal">호기심 상식 · 지구 과학</span>
+        <h2>내일이 <em>동지</em>…왜 이날 밤이 가장 길까?</h2>
+        <p class="p">내일(22일)은 24절기 가운데 <strong>동지(冬至)</strong>예요. 한국천문연구원에 따르면 올해 동지는 <strong>22일 오전 5시 50분</strong>에 들어요. 이날은 북반구에서 <strong>밤이 가장 길고 낮이 가장 짧은 날</strong>이에요.</p>
+<p class="p">왜 그럴까요? 지구는 <strong>23.5도</strong>쯤 기울어진 채 태양 둘레를 돌아요. 동지에는 북반구가 태양 반대쪽을 향해 기울어져서 해가 아주 낮게, 짧게 걸려요. 서울 기준 낮의 길이는 <strong>9시간 30분</strong>쯤밖에 되지 않아요.</p>
+<p class="p">하지만 동지가 지나면 밤은 조금씩 짧아지고 낮은 조금씩 길어져요. 그래서 옛사람들은 동지를 ‘해가 다시 살아나는 날’로 여겼어요. 올해 동지는 음력 11월 14일이라 <strong>팥죽</strong>을 쑤어 먹는 해예요.</p>
+<p class="p">오늘 밤은 1년 중 가장 오래 별을 볼 수 있는 밤이에요. 잠들기 전에 창밖 하늘을 한 번 올려다봐요!</p>
+        <div class="cur-callout">동지(冬至)는 22일 오전 5시 50분! 이날 밤이 1년 중 가장 길고, 다음 날부터 낮이 다시 길어져요.</div>
       </div>
       <figure class="cur-fig">
-        <div class="shot"><img src="kids-assets/images/curiosity-snow.jpg" alt="빨간 털장갑 위에 올려진 크고 반짝이는 육각 별 모양 눈 결정. 뒤로 눈 덮인 소나무 숲과 따뜻한 불빛이 비치는 마을 집이 보이는 모습"></div>
-        <figcaption>눈 결정은 물 분자가 육각형으로 배열되면서 여섯 갈래로 자라요. (일러스트)</figcaption>
+        <div class="shot"><img src="kids-assets/images/curiosity-solstice.jpg" alt="지구가 살짝 기울어진 채 태양 빛을 받고 있고, 한쪽은 별과 눈이 내리는 겨울 밤, 눈 덮인 지붕 위에서 두꺼운 겨울옷을 입은 아이가 밤하늘을 올려다보는 모습"></div>
+        <figcaption>동지에는 북반구가 태양 반대쪽으로 기울어져 해가 낮게, 짧게 떠요. (일러스트) 출처: 한국천문연구원·세계일보(2026.12.17)</figcaption>
       </figure>
     </section>
 
     <section class="mid-row">
+      <div class="panel idiom-box">
+        <div class="panel-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="var(--coral)"/><path d="M8 10.5h8M8 14h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>오늘의 사자성어<small>한자·한글 따라 쓰기</small></div>
+        <div class="idiom-top"><span class="idiom-word">일취월장</span><span class="idiom-han">日就月將</span></div>
+        <div class="hun-row"><div class="hun-cell"><b>日</b><span>날 일</span></div><div class="hun-cell"><b>就</b><span>나아갈 취</span></div><div class="hun-cell"><b>月</b><span>달 월</span></div><div class="hun-cell"><b>將</b><span>나아갈 장</span></div></div>
+        <p class="mean"><strong>날이 갈수록 달라지고 달이 갈수록 발전한다</strong>는 뜻이에요. 배움이나 실력이 부지런히 쌓여 빠르게 자라는 모습을 말해요.</p>
+        <p class="origin"><b>유래</b> 중국 옛 시집 《시경》의 ‘경지’ 편에 나오는 말이에요. 옛사람들은 학문을 게을리하지 않도록 ‘날마다 나아가고 달마다 장성하라’며 스스로를 다잡았어요.</p>
+        <p class="ex"><b>예</b>매일 10분씩 단어를 외우니 일취월장하는 것이 느껴져요!</p>
+        <div class="trace-label">✏️ 회색 글자를 따라 쓰고, 옆 빈 네모칸에 한 번 더 써 보세요.</div>
+        <div class="trace-row"><div class="tcell han"><span>日</span></div><div class="tcell han"><span>就</span></div><div class="tcell han"><span>月</span></div><div class="tcell han"><span>將</span></div><div class="tcell blank"></div><div class="tcell blank"></div><div class="tcell blank"></div><div class="tcell blank"></div></div>
+        <div class="trace-row"><div class="tcell ko"><span>일</span></div><div class="tcell ko"><span>취</span></div><div class="tcell ko"><span>월</span></div><div class="tcell ko"><span>장</span></div><div class="tcell blank"></div><div class="tcell blank"></div><div class="tcell blank"></div><div class="tcell blank"></div></div>
+      </div>
       <div class="panel proverb-box">
         <div class="panel-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="var(--teal)"/><path d="M8.5 11h7M8.5 14.5h4.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>오늘의 속담</div>
-        <div class="proverb-word">우물을 파도<br>한 우물을 파라</div>
-        <p class="mean">여러 일을 어설프게 벌이지 말고 <strong>한 가지를 끝까지 꾸준히</strong> 하라는 뜻이에요.</p>
-        <p class="ex"><b>예</b> 지난해 준우승의 아쉬움을 이겨 낸 밴쿠버처럼, 우물을 파도 한 우물을 파는 마음으로 꾸준히 노력해요!</p>
-        <div class="proverb-write">✏️ 속담을 한 번 따라 써 보세요
-          <div class="rline"></div><div class="rline"></div>
+        <div class="proverb-word">천 리 길도<br>한 걸음부터</div>
+        <p class="mean">아무리 먼 길도 <strong>한 걸음부터 시작해야</strong> 도착할 수 있다는 뜻이에요. 큰일도 작은 첫걸음에서 시작해요.</p>
+        <p class="ex"><b>예</b>앤트로픽도 작은 회사에서 출발했어요. 천 리 길도 한 걸음부터니까요!</p>
+        <div class="proverb-write">
+          <div class="trace-label" style="margin-top:0">✏️ 점선 글씨를 따라 쓰고, 아래 줄에 한 번 더 써 보세요.</div>
+          <div class="hw"><span class="trace">천 리 길도 한 걸음부터</span></div>
+          <div class="rline"></div>
+          <div class="rline"></div>
         </div>
-      </div>
-      <div class="panel eng-box">
-        <div class="panel-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19c4-1 5-13 9-13 2.5 0 3 2.5 1 5-2 2.5-5 2-4 5 1 2.4 4 2 6 0" fill="none" stroke="var(--coral)" stroke-width="2.4" stroke-linecap="round"/></svg>영어 문장 쓰기<small>점선 글씨를 따라 써 보세요</small></div>
-        <div class="eng-hint">오늘 기사에서 뽑은 영어 문장 2개 · 점선 글씨를 한 번 따라 쓰고, 아래 빈 줄에 한 번 더 써 보세요.</div>
-        <div class="eng-rows">
-        <div class="eng-row">
-          <div class="eng-info">
-            <div class="eng-sent">Drink water when you are thirsty.</div>
-            <div class="eng-mean">뜻: 목이 마를 때 물을 마셔요. · 톱뉴스 · 갈증</div>
-          </div>
-          <div class="eng-write">
-            <div class="hw sent"><span class="trace">D<b>r</b>i<b>n</b>k<b> </b>w<b>a</b>t<b>e</b>r<b> </b>w<b>h</b>e<b>n</b> <b>y</b>o<b>u</b> <b>a</b>r<b>e</b> <b>t</b>h<b>i</b>r<b>s</b>t<b>y</b>.</span></div>
-            <div class="hw sent blank"></div>
-          </div>
-        </div>
-        <div class="eng-row">
-          <div class="eng-info">
-            <div class="eng-sent">It is cold and snowy today.</div>
-            <div class="eng-mean">뜻: 오늘은 춥고 눈이 와요. · 단신 · 날씨</div>
-          </div>
-          <div class="eng-write">
-            <div class="hw sent"><span class="trace">I<b>t</b> <b>i</b>s<b> </b>c<b>o</b>l<b>d</b> <b>a</b>n<b>d</b> <b>s</b>n<b>o</b>w<b>y</b> <b>t</b>o<b>d</b>a<b>y</b>.</span></div>
-            <div class="hw sent blank"></div>
-          </div>
-        </div></div>
       </div>
     </section>
 
-    <section class="bottom-row2">
-      <div class="panel ox-box">
-        <div class="panel-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="6" fill="none" stroke="var(--coral)" stroke-width="2.4"/><path d="M14 8l6 8M20 8l-6 8" stroke="var(--coral)" stroke-width="2.4" stroke-linecap="round"/></svg>O·X 퀴즈<small>맞으면 O, 틀리면 X에 동그라미</small></div>
-        <div class="ox-hint">오늘 읽은 기사를 떠올리며 연필로 표시해 보세요.</div>
-        <div class="ox-list">
-          <div class="ox-item">
-            <span class="ox-num">1</span>
-            <span class="ox-q">물을 삼키면 목구멍 자극이 갈증을 멈춘다.</span>
-            <span class="ox-marks"><span class="ox-mark o">O</span><span class="ox-mark x">X</span></span>
-          </div>
-          <div class="ox-item">
-            <span class="ox-num">2</span>
-            <span class="ox-q">밥을 먹을 때가 물 마실 때보다 자주 삼킨다.</span>
-            <span class="ox-marks"><span class="ox-mark o">O</span><span class="ox-mark x">X</span></span>
-          </div>
-          <div class="ox-item">
-            <span class="ox-num">3</span>
-            <span class="ox-q">오늘 강원 남부 산지엔 30cm 넘는 눈이 온다.</span>
-            <span class="ox-marks"><span class="ox-mark o">O</span><span class="ox-mark x">X</span></span>
-          </div>
-          <div class="ox-item">
-            <span class="ox-num">4</span>
-            <span class="ox-q">밴쿠버는 두 해 연속 MLS컵에서 우승했다.</span>
-            <span class="ox-marks"><span class="ox-mark o">O</span><span class="ox-mark x">X</span></span>
-          </div></div>
-        <div class="ox-note">
-          <div class="answer-box">
-            <span class="ab-title">🙃 정답<br>거꾸로 뒤집어 보세요!</span>
-            <span class="ab-ans flip">1. O 2. X 3. O 4. X</span>
-          </div>
-        </div>
+    <section class="panel row-panel vocab-panel">
+      <div class="panel-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9l5 5v11H5z" fill="var(--teal)"/><path d="M8.5 12h7M8.5 15.5h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>오늘의 어휘·한자어 정리<small>본문에 나온 어려운 낱말 3개</small></div>
+      <div class="vocab-grid"><div class="v-item">
+          <div class="word-head"><b>편입</b><span class="han">編入</span></div>
+          <div class="mean">이미 정해진 곳에 새로 끼어 들어감.</div>
+          <div class="ex">앤트로픽이 나스닥100에 편입됐어요.</div>
+        </div><div class="v-item">
+          <div class="word-head"><b>해협</b><span class="han">海峽</span></div>
+          <div class="mean">두 육지 사이에 좁게 이어진 바닷길.</div>
+          <div class="ex">호르무즈 해협은 석유가 지나는 길목이에요.</div>
+        </div><div class="v-item">
+          <div class="word-head"><b>상금</b><span class="han">賞金</span></div>
+          <div class="mean">상을 받은 사람에게 상으로 주는 돈.</div>
+          <div class="ex">홍현지는 우승 상금으로 10억 원을 받았어요.</div>
+        </div></div>
+      <div class="fill-strip">
+        <div class="fill-title">✏️ 빈칸 채우기 미니 퀴즈<small>괄호 안 한자를 보고 빈칸에 알맞은 낱말을 써 보세요.</small></div>
+        <div class="fill-list"><div class="fill-item">1. 앤트로픽이 상장 한 달 만에 나스닥100에 <span class="blank"></span>됐어요. <span class="hint">(編入)</span></div><div class="fill-item">2. 호르무즈 <span class="blank"></span>은 두 육지 사이의 좁은 바닷길이에요. <span class="hint">(海峽)</span></div><div class="fill-item">3. 홍현지는 우승 <span class="blank"></span>으로 약 10억 원을 받았어요. <span class="hint">(賞金)</span></div></div>
       </div>
-      <div class="panel think-box">
-        <div class="panel-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 0 0-4 12.7V19h8v-3.3A7 7 0 0 0 12 3z" fill="var(--teal)"/><path d="M9.5 21.5h5" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"/></svg>생각 주머니<small>자유롭게 써 보세요</small></div>
-        <div class="think-list">
-          <div>
-            <div class="think-q"><span class="tq-num">Q1</span><span>물을 마실 때 목구멍 속에서는 어떤 일이 일어날까요? 오늘 기사를 읽고 순서대로 써 보세요.</span></div>
-            <div class="ruled" style="flex:none"><div class="rline"></div><div class="rline"></div><div class="rline"></div></div>
-          </div>
-          <div>
-            <div class="think-q"><span class="tq-num">Q2</span><span>오늘 눈이 많이 온다면 어떤 놀이를 하고 싶나요? 눈길에서 안전하게 걷는 방법도 함께 써 보세요.</span></div>
-            <div class="ruled" style="flex:none"><div class="rline"></div><div class="rline"></div><div class="rline"></div></div>
-          </div>
+    </section>
+
+    <section class="panel row-panel ox-panel">
+      <div class="panel-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="6" fill="none" stroke="var(--coral)" stroke-width="2.4"/><path d="M14 8l6 8M20 8l-6 8" stroke="var(--coral)" stroke-width="2.4" stroke-linecap="round"/></svg>O·X 퀴즈<small>맞으면 O, 틀리면 X에 동그라미</small></div>
+      <div class="ox-grid"><div class="ox-cell">
+          <div class="ox-head"><span class="ox-num">1</span><span class="ox-q">나스닥100은 나스닥에 상장된 100곳의 회사를 모은 목록이다.</span></div>
+          <div class="ox-marks"><span class="ox-mark o">O</span><span class="ox-mark x">X</span></div>
+        </div><div class="ox-cell">
+          <div class="ox-head"><span class="ox-num">2</span><span class="ox-q">앤트로픽은 나스닥에 상장하자마자 바로 나스닥100에 들어갔다.</span></div>
+          <div class="ox-marks"><span class="ox-mark o">O</span><span class="ox-mark x">X</span></div>
+        </div><div class="ox-cell">
+          <div class="ox-head"><span class="ox-num">3</span><span class="ox-q">동지에는 낮이 가장 짧고 밤이 가장 길다.</span></div>
+          <div class="ox-marks"><span class="ox-mark o">O</span><span class="ox-mark x">X</span></div>
+        </div><div class="ox-cell">
+          <div class="ox-head"><span class="ox-num">4</span><span class="ox-q">홍현지는 골프 대회 우승 상금으로 약 10억 원을 받았다.</span></div>
+          <div class="ox-marks"><span class="ox-mark o">O</span><span class="ox-mark x">X</span></div>
+        </div></div>
+      <div class="ox-answer">
+        <span class="ab-title">🙃 정답 · 거꾸로 뒤집어 보세요!</span>
+        <span class="ab-ans flip">1. O 2. X 3. O 4. O</span>
+      </div>
+    </section>
+
+    <section class="panel row-panel think-panel">
+      <div class="panel-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 0 0-4 12.7V19h8v-3.3A7 7 0 0 0 12 3z" fill="var(--teal)"/><path d="M9.5 21.5h5" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"/></svg>생각 주머니<small>자유롭게 써 보세요</small></div>
+      <div class="think-grid">
+        <div>
+          <div class="think-q"><span class="tq-num">Q1</span><span>만약 내가 회사 사장이라면 어떤 회사를 나스닥100에 넣고 싶나요? 그 이유도 써 보세요.</span></div>
+          <div class="ruled"><div class="rline"></div><div class="rline"></div><div class="rline"></div></div>
+        </div>
+        <div>
+          <div class="think-q"><span class="tq-num">Q2</span><span>내일은 동짓날이에요. 우리 집에서 밤을 길게 즐길 수 있는 방법을 두 가지 써 보세요.</span></div>
+          <div class="ruled"><div class="rline"></div><div class="rline"></div><div class="rline"></div></div>
         </div>
       </div>
     </section>
 
     <footer class="pfoot">
-      <span>하루 한 장 키즈 신문 · 제5호 · 2026년 12월 20일 일요일</span>
-      <span>2면 · 상식과 놀이</span>
+      <span>하루 한 장 키즈 신문 · 제6호 · 초5판 · 2026년 12월 21일 월요일</span>
+      <span>2면 · 상식과 한자</span>
+    </footer>
+  </section></main>
+</div>
+<div class="edition" data-ed="m1">
+<main class="sheet">
+  <section class="page p1">
+    <header class="mast">
+      <div class="mast-top">
+        <span class="tag"><span class="dot"></span>매일 아침 5분, 세상 읽기</span>
+        <span>2026년 12월 21일 월요일</span>
+      </div>
+      <div class="mast-main">
+        <div class="mast-title"><svg class="sun-ico" viewBox="0 0 48 48" aria-hidden="true">
+<circle cx="24" cy="24" r="11" fill="#FFC42E" stroke="#1D2B4B" stroke-width="2.6"/>
+<g stroke="#1D2B4B" stroke-width="2.8" stroke-linecap="round">
+<line x1="24" y1="3.5" x2="24" y2="9"/><line x1="24" y1="39" x2="24" y2="44.5"/>
+<line x1="3.5" y1="24" x2="9" y2="24"/><line x1="39" y1="24" x2="44.5" y2="24"/>
+<line x1="9.5" y1="9.5" x2="13.4" y2="13.4"/><line x1="34.6" y1="34.6" x2="38.5" y2="38.5"/>
+<line x1="38.5" y1="9.5" x2="34.6" y2="13.4"/><line x1="13.4" y1="34.6" x2="9.5" y2="38.5"/>
+</g>
+<circle cx="20" cy="23" r="1.5" fill="#1D2B4B"/><circle cx="28" cy="23" r="1.5" fill="#1D2B4B"/>
+<path d="M19.5 28 Q24 32 28.5 28" fill="none" stroke="#1D2B4B" stroke-width="2.2" stroke-linecap="round"/>
+</svg><span>하루 <span class="hl">한 장</span> 키즈 신문</span></div>
+        <div class="mast-issue"><span class="issue-badge">제6호</span><span class="ed-badge m1">중1판</span></div>
+      </div>
+      <div class="mast-sub"><span>중학교 1학년을 위한 오늘의 뉴스</span><span><b>1면</b> · 오늘의 뉴스</span></div>
+    </header>
+
+    <section class="top-news">
+      <span class="kicker">오늘의 톱뉴스 · 경제</span>
+      <h1 class="top-headline">앤트로픽, 상장 한 달 만에 <em>나스닥100</em> 입성…오늘 새 명단 적용</h1>
+      <p class="top-deck">나스닥은 해마다 12월 나스닥100 구성 종목을 새로 짠다. 올해는 AI 기업 앤트로픽 등 5곳이 들어오고 코어위브 등 5곳이 빠지며, 새 구성은 오늘(<span class='nw'>21일</span>) 개장 전부터 적용된다.</p>
+      <div class="top-grid">
+        <figure class="top-fig">
+          <div class="shot top-shot"><img src="kids-assets/images/top-anthropic.jpg" alt="해 뜨는 증권거래소 건물 앞에서 별 배지를 단 귀여운 AI 로봇이 계단을 올라가고, 큰 전광판에 초록색 막대그래프와 100개의 황금 별 고리가 빛나며 사람들이 환호하는 모습"></div>
+          <figcaption>▲ 나스닥100은 상장사 가운데 시가총액이 큰 비금융 기업 100곳을 묶은 지수다. (일러스트) <span class="src">출처: 나스닥·ZDNet·로이터(2026.12.11~14)</span></figcaption>
+        </figure>
+        <div class="top-body"><p class="p"><strong>나스닥100</strong>은 나스닥에 상장된 <strong>비금융 기업</strong> 가운데 시가총액이 큰 100곳의 주가를 묶어 만든 지수다. 매년 12월 연례 개편(리밸런싱)으로 명단을 다시 짜는데, 지난 11일 나스닥이 발표한 새 명단이 <strong>21일(현지시간) 개장 전부터</strong> 적용된다.</p>
+<p class="p">새로 편입되는 곳은 <strong>앤트로픽</strong>(종목명 ANT), 제너럴모터스, 힐튼, 킴벌리클라크, 메드라인 5곳이다. 챗봇 클로드를 만든 앤트로픽은 지난달 19일 공모가 83달러(희망 범위 70~78달러)로 상장했는데, 심사를 기다리지 않고 들어가는 <strong>신속 편입 규정</strong>을 적용받아 상장 약 한 달 만에 지수에 합류했다.</p>
+<p class="p">반대로 <strong>코어위브</strong>, 앨나일람 파마슈티컬스, 덱스컴, 마이크로칩테크놀로지, 올드도미니언 프레이트라인 5곳이 빠진다. AI 클라우드 업체 코어위브는 지난 6월 정기 변경으로 들어온 지 반년 만에 제외됐다.</p>
+<p class="p">편입이 중요한 까닭은 ‘따라 사는 돈’ 때문이다. 나스닥100을 추종하는 ETF와 펀드가 200개가 넘고, 운용자산은 8,000억 달러(약 1,060조 원)를 넘는다. 편입되면 이 상품들이 앤트로픽 주식을 사야 해 수요가 늘어난다. 다만 상장 뒤 주가가 크게 출렁인 만큼, 편입이 곧 주가 상승을 보장하지는 않는다.</p></div>
+      </div>
+    </section>
+
+    <section class="news-row">
+      <article class="news-card ">
+        <span class="kicker teal">세계 · 에너지</span>
+        <h2>호르무즈서 <span class="nw">유조선 4척</span> 폭발…이틀 새 유가 7% 넘게 급등</h2>
+        <div class="card-body">
+          <figure class="thumb">
+            <div class="shot"><img src="kids-assets/images/news-hormuz.jpg" alt="좁은 바다길 사이로 빨간 큰 유조선이 지나가고, 배 위에서 연기가 피어오르며 작은 소방 배들이 물을 뿌리는 모습"></div>
+            <figcaption>▲ 호르무즈 해협에서 폭발·화재가 난 유조선을 소방정이 진화하고 있다. (일러스트)</figcaption>
+          </figure>
+          <p class="p">이란 혁명수비대는 19일 호르무즈 해협 동부에서 다른 배와 <strong>선박 대 선박</strong>으로 원유를 옮겨 싣던 유조선 4척이 폭발·화재했다고 밝혔다. 이 해협은 세계 해상 원유 수송의 약 5분의 1이 지나는 길목이다.</p>
+<p class="p">로이터에 따르면 이란은 전날 하루 동안 중동 해역에서 유조선 8척을 공격했는데, 2월 전쟁 이후 하루 기준 최다였다. 공급 차질 우려에 브렌트유는 16~17일 이틀간 <strong>7.8%</strong> 뛰어 18일 90.02달러에 마감했고, WTI는 81.25달러였다.</p>
+<p class="p">다만 국제에너지기구(IEA)는 내년 세계 원유 공급이 수요보다 하루 250만 배럴 많을 것으로 본다. JP모건은 중동 원유 수출이 계속 이어지고 있다며 유가가 더 오르지 않은 까닭을 설명했다.</p>
+          <span class="source">출처: 연합뉴스·뉴스1(2026.12.17~20)</span>
+        </div>
+      </article>
+      <article class="news-card coral">
+        <span class="kicker teal">스포츠 · 골프</span>
+        <h2>홍현지, 마지막 홀 버디…<span class="nw">골프존 차이나 오픈</span> 첫 한국인 우승</h2>
+        <div class="card-body">
+          <figure class="thumb">
+            <div class="shot"><img src="kids-assets/images/news-golf.jpg" alt="밝은 실내 골프장에서 노란 셔츠를 입은 여자 골퍼가 스크린 속 잔디를 향해 스윙하고, 옆에 금빛 트로피와 환호하는 사람들이 보이는 모습"></div>
+            <figcaption>▲ 홍현지가 최종 라운드 마지막 홀 버디로 우승을 확정했다. (일러스트)</figcaption>
+          </figure>
+          <p class="p">홍현지는 20일 중국 청두의 골프존 시티골프 3호 청두점에서 열린 2026 골프존 차이나 오픈 최종 라운드에서 2타를 줄여 최종 합계 <strong>6언더파 282타</strong>로 우승했다. 우승 상금은 500만 위안(<strong>약 10억 원</strong>)이다.</p>
+<p class="p">공동 선두로 마지막 18번 홀에 들어간 홍현지는 버디를 잡아 승부를 끝냈다. 이 대회 <strong>첫 한국인 우승</strong>이다. 총상금 2,000만 위안(약 40억 원) 규모로 5개 권역 167명이 출전했고, 임성재·황유민·김찬우는 2오버파로 공동 5위에 그쳤다.</p>
+<p class="p">이 대회는 스크린 골프와 실제 필드를 섞은 <strong>시티골프</strong>로 열린다. 티샷과 아이언샷은 스크린에서, 그린 주변 쇼트 게임은 실제 퍼팅 그린에서 한다.</p>
+          <span class="source">출처: 동아일보(2026.12.20)</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="bottom-row">
+      <div class="panel word-box">
+        <div class="panel-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3" fill="var(--teal)"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>뉴스 속 핵심 어휘·한자어<small>3개</small></div>
+        <div class="words"><div class="word-item">
+          <div class="word-head"><b>지수</b><span class="han">指數</span></div>
+          <div class="mean">여러 종목의 주가를 한데 묶어 기준 시점과 견주어 숫자로 나타낸 것.</div>
+          <div class="ex">나스닥100 지수는 100곳의 주가를 묶어 만든 지수예요.</div>
+        </div><div class="word-item">
+          <div class="word-head"><b>시가총액</b><span class="han">時價總額</span></div>
+          <div class="mean">회사의 주식 모두를 지금 시세로 팔면 받을 수 있는 돈의 총액.</div>
+          <div class="ex">시가총액이 큰 회사가 나스닥100에 들어가요.</div>
+        </div><div class="word-item">
+          <div class="word-head"><b>편입</b><span class="han">編入</span></div>
+          <div class="mean">이미 짜여 있는 목록이나 조직 안에 새로 끼어 들어감.</div>
+          <div class="ex">앤트로픽이 상장 한 달 만에 나스닥100에 편입됐어요.</div>
+        </div></div>
+      </div>
+      <div class="panel chart-box">
+        <div class="panel-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="5" height="8" rx="1.4" fill="var(--coral)"/><rect x="10" y="8" width="5" height="13" rx="1.4" fill="var(--coral)" opacity=".75"/><rect x="17" y="4" width="5" height="17" rx="1.4" fill="var(--coral)" opacity=".5"/></svg>그래프로 보는 뉴스</div>
+        <div class="chart-sub">12월 브렌트유 선물 종가 (달러/배럴)</div>
+        <svg class="chart-svg" viewBox="0 0 276 156" role="img" aria-label="12월 브렌트유 선물 종가 (달러/배럴) 막대그래프">
+<line x1="84.0" y1="12" x2="84.0" y2="134" stroke="var(--line2)" stroke-width="1.4"/>
+<text x="84.0" y="148" text-anchor="middle" class="ck-tick">0</text>
+<line x1="120.0" y1="12" x2="120.0" y2="134" stroke="var(--line2)" stroke-width="1.4" stroke-dasharray="3 4"/>
+<text x="120.0" y="148" text-anchor="middle" class="ck-tick">20</text>
+<line x1="156.0" y1="12" x2="156.0" y2="134" stroke="var(--line2)" stroke-width="1.4" stroke-dasharray="3 4"/>
+<text x="156.0" y="148" text-anchor="middle" class="ck-tick">40</text>
+<line x1="192.0" y1="12" x2="192.0" y2="134" stroke="var(--line2)" stroke-width="1.4" stroke-dasharray="3 4"/>
+<text x="192.0" y="148" text-anchor="middle" class="ck-tick">60</text>
+<line x1="228.0" y1="12" x2="228.0" y2="134" stroke="var(--line2)" stroke-width="1.4" stroke-dasharray="3 4"/>
+<text x="228.0" y="148" text-anchor="middle" class="ck-tick">80</text>
+<line x1="264.0" y1="12" x2="264.0" y2="134" stroke="var(--line2)" stroke-width="1.4" stroke-dasharray="3 4"/>
+<text x="264.0" y="148" text-anchor="middle" class="ck-tick">100</text>
+<text x="264" y="7" text-anchor="end" class="ck-unit">단위: 달러/배럴</text>
+<text x="78" y="30.5" text-anchor="end" class="ck-label">12/1</text>
+<rect x="84" y="16" width="170.6" height="22" rx="6" fill="var(--teal)"/>
+<text x="248.6" y="30.5" text-anchor="end" class="ck-val">94.79</text>
+<text x="78" y="61.5" text-anchor="end" class="ck-label">12/7</text>
+<rect x="84" y="47" width="167.3" height="22" rx="6" fill="var(--teal)"/>
+<text x="245.3" y="61.5" text-anchor="end" class="ck-val">92.96</text>
+<text x="78" y="92.5" text-anchor="end" class="ck-label">12/16</text>
+<rect x="84" y="78" width="155.1" height="22" rx="6" fill="var(--coral)"/>
+<text x="233.1" y="92.5" text-anchor="end" class="ck-val">86.18</text>
+<text x="78" y="123.5" text-anchor="end" class="ck-label">12/18</text>
+<rect x="84" y="109" width="162.0" height="22" rx="6" fill="var(--teal)"/>
+<text x="240.0" y="123.5" text-anchor="end" class="ck-val">90.02</text>
+</svg>
+        <div class="chart-total">1일 94.79달러 → 16일 86.18달러로 하락, 유조선 피격 뒤 이틀 만에 <span>+7.8%</span> 반등해 18일 90.02달러</div>
+        <div class="chart-note">2월 인도분 브렌트유 종가 · 출처: 연합뉴스·ICE(2026.12.1~18)</div>
+      </div>
+    </section>
+
+    <footer class="pfoot">
+      <span>하루 한 장 키즈 신문 · 제6호 · 중1판 · 2026년 12월 21일 월요일</span>
+      <span>오늘의 뉴스는 2026년 12월 11~20일 보도 기준</span>
     </footer>
   </section>
-</main>
+  <section class="page p2 last">
+    <header class="p2-head">
+      <span class="p2-badge">2면</span>
+      <span class="p2-title">상식과 한자</span>
+      <span class="p2-right">하루 한 장 키즈 신문 · 제6호 · 중1판</span>
+    </header>
+
+    <section class="curiosity">
+      <div class="cur-text">
+        <span class="kicker teal">호기심 상식 · 지구 과학</span>
+        <h2>내일(22일) 동지, <em>밤이 가장 긴 날</em>인 이유</h2>
+        <p class="p">한국천문연구원에 따르면 올해 <strong>동지(冬至)</strong>는 12월 22일 오전 5시 50분에 든다. 태양이 하늘에서 지나는 길인 <strong>황도</strong> 위에서 춘분점 0도, 하지 90도, 추분 180도, 동지 270도가 되는 순간이다.</p>
+<p class="p">동지는 24절기 가운데 스물두 번째로, 태양의 남중 고도가 가장 낮은 날이다. 지구의 자전축이 약 <strong>23.5도</strong> 기울어진 채 공전하기 때문에, 동지에는 북반구가 태양 반대쪽을 향해 기울어 일조 시간이 가장 짧다. 서울 기준 낮 길이는 <strong>9시간 30분 안팎</strong>이다.</p>
+<p class="p">동지는 음력 11월(동짓달)에 드는데, 음력 날짜에 따라 초순이면 <strong>애동지</strong>, 중순이면 <strong>중동지</strong>, 하순이면 <strong>노동지</strong>라 부른다. 올해는 음력 11월 14일로 중동지라 <strong>팥죽</strong>을 쑤어 먹는다. (애동지인 해에는 팥시루떡을 해 먹는다.)</p>
+<p class="p">동지가 지나면 낮은 조금씩 길어지지만, 가장 추운 시기는 그 뒤 1~2월이다. 지구가 받은 열이 식는 데 시간이 걸리기 때문이다. 동지 날짜가 해마다 21일과 22일을 오가는 것도 절입 시각 차이 때문이다.</p>
+        <div class="cur-callout">동지(冬至) · 2026년 12월 22일(화) 오전 5시 50분 · 황경 270도 · 올해는 중동지라 팥죽을 쑤어요!</div>
+      </div>
+      <figure class="cur-fig">
+        <div class="shot"><img src="kids-assets/images/curiosity-solstice.jpg" alt="지구가 살짝 기울어진 채 태양 빛을 받고 있고, 한쪽은 별과 눈이 내리는 겨울 밤, 눈 덮인 지붕 위에서 두꺼운 겨울옷을 입은 아이가 밤하늘을 올려다보는 모습"></div>
+        <figcaption>지구 자전축이 약 23.5도 기울어져 있어, 동지에는 북반구가 태양 반대쪽으로 기울어진다. (일러스트) 출처: 한국천문연구원·세계일보(2026.12.17)</figcaption>
+      </figure>
+    </section>
+
+    <section class="mid-row">
+      <div class="panel idiom-box">
+        <div class="panel-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="var(--coral)"/><path d="M8 10.5h8M8 14h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>오늘의 사자성어<small>한자·한글 따라 쓰기</small></div>
+        <div class="idiom-top"><span class="idiom-word">괄목상대</span><span class="idiom-han">刮目相對</span></div>
+        <div class="hun-row"><div class="hun-cell"><b>刮</b><span>비빌 괄</span></div><div class="hun-cell"><b>目</b><span>눈 목</span></div><div class="hun-cell"><b>相</b><span>서로 상</span></div><div class="hun-cell"><b>對</b><span>대할 대</span></div></div>
+        <p class="mean"><strong>눈을 비비고 다시 볼 만큼</strong> 상대의 실력이나 됨됨이가 크게 달라졌다는 뜻이에요.</p>
+        <p class="origin"><b>유래</b> 중국의 《삼국지》와 《자치통감》에 나와요. 오나라 장수 여몽은 손권의 권유로 열심히 공부했어요. 노숙이 그를 만나 놀라자, 여몽이 “선비가 헤어졌다가 다시 만나면 눈을 비비고 새로 봐야 합니다”라고 답했어요.</p>
+        <p class="ex"><b>예</b>한 학기 동안 꾸준히 공부한 동생의 실력이 괄목상대할 만큼 늘었다.</p>
+        <div class="trace-label">✏️ 회색 글자를 따라 쓰고, 옆 빈 네모칸에 한 번 더 써 보세요.</div>
+        <div class="trace-row"><div class="tcell han"><span>刮</span></div><div class="tcell han"><span>目</span></div><div class="tcell han"><span>相</span></div><div class="tcell han"><span>對</span></div><div class="tcell blank"></div><div class="tcell blank"></div><div class="tcell blank"></div><div class="tcell blank"></div></div>
+        <div class="trace-row"><div class="tcell ko"><span>괄</span></div><div class="tcell ko"><span>목</span></div><div class="tcell ko"><span>상</span></div><div class="tcell ko"><span>대</span></div><div class="tcell blank"></div><div class="tcell blank"></div><div class="tcell blank"></div><div class="tcell blank"></div></div>
+      </div>
+      <div class="panel proverb-box">
+        <div class="panel-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="var(--teal)"/><path d="M8.5 11h7M8.5 14.5h4.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>오늘의 관용어</div>
+        <div class="proverb-word">하늘의<br>별 따기</div>
+        <p class="mean"><strong>아주 어렵거나 이루기 힘든 일</strong>을 비유적으로 이르는 말이에요.</p>
+        <p class="ex"><b>예</b>예전에는 상장한 지 한 달 된 회사가 나스닥100에 드는 건 하늘의 별 따기였어요.</p>
+        <div class="proverb-write">
+          <div class="trace-label" style="margin-top:0">✏️ 점선 글씨를 따라 쓰고, 아래 줄에 한 번 더 써 보세요.</div>
+          <div class="hw"><span class="trace">하늘의 별 따기</span></div>
+          <div class="rline"></div>
+          <div class="rline"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel row-panel vocab-panel">
+      <div class="panel-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9l5 5v11H5z" fill="var(--teal)"/><path d="M8.5 12h7M8.5 15.5h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>오늘의 어휘·한자어 정리<small>본문에 나온 어려운 낱말 3개</small></div>
+      <div class="vocab-grid"><div class="v-item">
+          <div class="word-head"><b>개편</b><span class="han">改編</span></div>
+          <div class="mean">있던 것을 새로 고쳐 다시 짜임.</div>
+          <div class="ex">오늘부터 나스닥100의 새 명단이 적용돼요.</div>
+        </div><div class="v-item">
+          <div class="word-head"><b>해협</b><span class="han">海峽</span></div>
+          <div class="mean">두 육지 사이에 좁게 이어진 바닷길.</div>
+          <div class="ex">호르무즈 해협은 세계 원유 수송의 길목이에요.</div>
+        </div><div class="v-item">
+          <div class="word-head"><b>급등</b><span class="han">急騰</span></div>
+          <div class="mean">값이나 몫이 갑자기 빠르게 오름.</div>
+          <div class="ex">브렌트유가 이틀 동안 7.8% 급등했어요.</div>
+        </div></div>
+      <div class="fill-strip">
+        <div class="fill-title">✏️ 빈칸 채우기 미니 퀴즈<small>괄호 안 한자를 보고 빈칸에 알맞은 낱말을 써 보세요.</small></div>
+        <div class="fill-list"><div class="fill-item">1. 매년 12월 나스닥100은 연례 <span class="blank"></span>으로 새 명단을 짜요. <span class="hint">(改編)</span></div><div class="fill-item">2. 호르무즈 <span class="blank"></span>은 세계 해상 원유 수송의 약 5분의 1이 지나는 길목이에요. <span class="hint">(海峽)</span></div><div class="fill-item">3. 유조선 피격 뒤 브렌트유가 이틀 동안 7.8% <span class="blank"></span>했어요. <span class="hint">(急騰)</span></div></div>
+      </div>
+    </section>
+
+    <section class="panel row-panel ox-panel">
+      <div class="panel-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="6" fill="none" stroke="var(--coral)" stroke-width="2.4"/><path d="M14 8l6 8M20 8l-6 8" stroke="var(--coral)" stroke-width="2.4" stroke-linecap="round"/></svg>O·X 퀴즈<small>맞으면 O, 틀리면 X에 동그라미</small></div>
+      <div class="ox-grid"><div class="ox-cell">
+          <div class="ox-head"><span class="ox-num">1</span><span class="ox-q">나스닥100은 거래소에 상장된 금융회사들로만 채워진다.</span></div>
+          <div class="ox-marks"><span class="ox-mark o">O</span><span class="ox-mark x">X</span></div>
+        </div><div class="ox-cell">
+          <div class="ox-head"><span class="ox-num">2</span><span class="ox-q">코어위브는 나스닥100에 들어온 지 반년 만에 빠졌다.</span></div>
+          <div class="ox-marks"><span class="ox-mark o">O</span><span class="ox-mark x">X</span></div>
+        </div><div class="ox-cell">
+          <div class="ox-head"><span class="ox-num">3</span><span class="ox-q">브렌트유는 유조선 피격 뒤 이틀 동안 7.8% 올랐다.</span></div>
+          <div class="ox-marks"><span class="ox-mark o">O</span><span class="ox-mark x">X</span></div>
+        </div><div class="ox-cell">
+          <div class="ox-head"><span class="ox-num">4</span><span class="ox-q">2026년 동지는 음력 11월 초순에 드는 애동지다.</span></div>
+          <div class="ox-marks"><span class="ox-mark o">O</span><span class="ox-mark x">X</span></div>
+        </div></div>
+      <div class="ox-answer">
+        <span class="ab-title">🙃 정답 · 거꾸로 뒤집어 보세요!</span>
+        <span class="ab-ans flip">1. X 2. O 3. O 4. X</span>
+      </div>
+    </section>
+
+    <section class="panel row-panel think-panel">
+      <div class="panel-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 0 0-4 12.7V19h8v-3.3A7 7 0 0 0 12 3z" fill="var(--teal)"/><path d="M9.5 21.5h5" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"/></svg>생각 주머니<small>자유롭게 써 보세요</small></div>
+      <div class="think-grid">
+        <div>
+          <div class="think-q"><span class="tq-num">Q1</span><span>지수에 편입되면 따라 사는 돈이 늘어난다. 그런데도 ‘편입 = 주가 상승’이 위험한 생각인 이유를 써 보세요.</span></div>
+          <div class="ruled"><div class="rline"></div><div class="rline"></div><div class="rline"></div></div>
+        </div>
+        <div>
+          <div class="think-q"><span class="tq-num">Q2</span><span>동지가 해마다 12월 21일과 22일을 오가는 까닭을 내 말로 설명해 보세요.</span></div>
+          <div class="ruled"><div class="rline"></div><div class="rline"></div><div class="rline"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="pfoot">
+      <span>하루 한 장 키즈 신문 · 제6호 · 중1판 · 2026년 12월 21일 월요일</span>
+      <span>2면 · 상식과 한자</span>
+    </footer>
+  </section></main>
+</div>
 
 <script>
 (function () {
   /* 화면 폭에 맞춰 A4 쪽을 줄여 보여 줍니다 (@media screen 에서만 적용) */
   function fit() {
     var w = document.documentElement.clientWidth || window.innerWidth || 390;
-    var pageW = 210 * 96 / 25.4;              /* 210mm → 793.7px */
+    var pageW = 210 * 96 / 25.4;
     var z = Math.min(1, Math.max(0.2, (w - 16) / pageW));
     document.documentElement.style.setProperty('--fit', z.toFixed(4));
   }
@@ -479,9 +750,28 @@ figcaption{font-size:7.3pt;color:var(--muted);margin-top:.9mm;line-height:1.35}
   window.addEventListener('orientationchange', function () { setTimeout(fit, 120); });
   fit();
 
-  /* 삽화 4장이 다 뜬 뒤에 인쇄합니다 */
+  /* 초5판 / 중1판 탭 전환 (?edition=m1 로 바로 열기) */
+  var tabs = document.querySelectorAll('.pb-tab');
+  var eds = document.querySelectorAll('.edition');
+  var nameSub = document.getElementById('pbSub');
+  var SUB = { e5: '초등 5학년판 · A4 2쪽', m1: '중학교 1학년판 · A4 2쪽' };
+  function showEd(code) {
+    if (code !== 'm1') code = 'e5';
+    eds.forEach(function (el) { el.hidden = el.getAttribute('data-ed') !== code; });
+    tabs.forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-ed') === code); });
+    if (nameSub && SUB[code]) nameSub.textContent = SUB[code];
+    try { history.replaceState(null, '', '?edition=' + code); } catch (e) {}
+    fit();
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { showEd(t.getAttribute('data-ed')); });
+  });
+  var m = /[?&]edition=(m1|e5)/.exec(location.search || '');
+  showEd(m ? m[1] : 'e5');
+
+  /* 보이는 판의 삽화가 다 뜬 뒤에 인쇄합니다 */
   function ready() {
-    var imgs = document.images;
+    var imgs = document.querySelectorAll('.edition:not([hidden]) img');
     for (var i = 0; i < imgs.length; i++) {
       if (!imgs[i].complete || !imgs[i].naturalWidth) return false;
     }
